@@ -1,3 +1,5 @@
+import { Tag } from '../../src/entries/tag';
+import { Card } from '../../src/entries/card';
 import { useDemoLocale } from '../locale';
 import { useState } from 'react';
 import { Button } from '../../src/entries/button';
@@ -17,11 +19,11 @@ export default function Example() {
       </div>
       <div className="animation-demo__stage">
         <Wobble key={replay} active duration={900}>
-          <article className="animation-demo__card">
-            <span className="animation-demo__badge">{dt("动画预览")}</span>
+          <Card className="animation-demo__card">
+            <Tag variant="primary">{dt("动画预览")}</Tag>
             <strong>{dt("新功能已上线")}</strong>
             <p>{dt("轻轻摇摆，让值得关注的内容更醒目。")}</p>
-          </article>
+          </Card>
         </Wobble>
       </div>
     </div>

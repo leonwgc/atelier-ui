@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
 import { Avatar } from '../../src/entries/avatar';
 
 const swatch =
@@ -24,16 +25,14 @@ export function SizeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        size{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="size"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Avatar name="Luna Chen" size={choices[choice]} />
     </>
   );

@@ -84,6 +84,8 @@ This catalog follows the public exports in `src/index.ts`.
 | ColorPicker | Select and read color values |
 | DatePicker | Select a date |
 | Input | Single-line text input |
+| InputPassword | Mask a password and toggle its visibility |
+| InputSearch | Submit a search by button or Enter |
 | InputNumber | Enter numbers with range and step constraints |
 | InputOTP | Enter verification codes in separate cells |
 | Mentions | Mention members within text |

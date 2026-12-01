@@ -3,7 +3,7 @@ import ConfigProviderDemo from './ConfigProviderDemo';
 import { useState, type ReactNode } from 'react';
 import { CodeBlock, PageHeading } from './shared';
 import {
-  Button, Flex, Grid, GridCol, Icon, InputOTP, Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSider, useMessage, useNotification, Result, Space,
+  Button, Tag, Flex, Grid, GridCol, Icon, InputOTP, Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSider, useMessage, useNotification, Result, Space,
 } from '../src';
 
 export type AdditionalPageId =
@@ -32,24 +32,26 @@ export const additionalComponents: ComponentPageMeta[] = [
 export function ActionIcons() {
   return <div><Icon name="search" title="搜索" /><Icon name="plus" size={24} /></div>;
 }`,
-    rows: [['name', "'plus' | 'search' | 'check' | 'close' | 'arrow-right' | 'info' | 'more'", 'required'], ['size', 'number', '20'], ['title', 'string', '—']],
+    rows: [['name', "'plus' | 'search' | 'check' | 'close' | 'arrow-right' | 'info' | 'more' | 'edit' | 'copy' | 'trash' | 'home' | 'folder' | 'users' | 'settings' | 'chat' | 'help'", 'required'], ['size', 'number', '20'], ['title', 'string', '—']],
     preview: <div className="additional-icon-preview"><Icon name="search" title="搜索" /><Icon name="plus" size={24} /><Icon name="check" size={24} /><Icon name="arrow-right" size={24} /></div>,
   },
   {
     id: 'flex', title: 'Flex 弹性布局', icon: '↔', group: '布局组件', description: '使用常见的 Flexbox 属性快速对齐和排列内容。',
     code: `import { Button } from 'atelier-ui/button';
+import { Tag } from 'atelier-ui/tag';
 import { Flex } from 'atelier-ui/flex';
 
 export function Toolbar() {
   return (
     <Flex gap={12} justify="space-between">
       <strong>项目</strong>
-      <button type="button">筛选</button>
+      <Button size="sm">筛选</Button>
+      <Tag variant="primary">全部项目</Tag>
     </Flex>
   );
 }`,
     rows: [['vertical', 'boolean', 'false'], ['gap', 'number | string', '12'], ['align', 'CSSProperties[alignItems]', 'center'], ['justify', 'CSSProperties[justifyContent]', 'flex-start'], ['wrap', 'boolean', 'false']],
-    preview: <Flex className="additional-flex-preview" justify="space-between"><strong>项目工作区</strong><Button size="sm">筛选</Button><TagLike>全部项目</TagLike></Flex>,
+    preview: <Flex className="additional-flex-preview" justify="space-between"><strong>项目工作区</strong><Button size="sm">筛选</Button><Tag variant="primary">全部项目</Tag></Flex>,
   },
   {
     id: 'space', title: 'Space 间距', icon: '↔', group: '布局组件', description: '为一组相邻元素提供统一、可换行的间距。',
@@ -188,8 +190,6 @@ export default function Example() {
     preview: <ConfigProviderDemo />,
   },
 ];
-
-function TagLike({ children }: { children: ReactNode }) { return <span className="additional-tag-like">{children}</span>; }
 
 export function isAdditionalPageId(id: string): id is AdditionalPageId {
   return additionalComponents.some((item) => item.id === id);

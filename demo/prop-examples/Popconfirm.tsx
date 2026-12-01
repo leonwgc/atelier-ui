@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Popconfirm } from '../../src/entries/popconfirm';
 
 export function TitleExample() {
   return (
     <Popconfirm title="Project settings">
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popconfirm>
   );
 }
@@ -12,7 +15,7 @@ export function TitleExample() {
 export function DescriptionExample() {
   return (
     <Popconfirm title="Remove Aurora?" description="Aurora Studio">
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popconfirm>
   );
 }
@@ -20,7 +23,7 @@ export function DescriptionExample() {
 export function IconExample() {
   return (
     <Popconfirm title="Remove Aurora?" icon="✦">
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popconfirm>
   );
 }
@@ -30,7 +33,7 @@ export function OnConfirmExample() {
   return (
     <>
       <Popconfirm title="Remove Aurora?" onConfirm={() => setResult('onConfirm')}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
       <output aria-live="polite">{result || '—'}</output>
     </>
@@ -42,7 +45,7 @@ export function OnCancelExample() {
   return (
     <>
       <Popconfirm title="Remove Aurora?" onCancel={() => setResult('onCancel')}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
       <output aria-live="polite">{result || '—'}</output>
     </>
@@ -52,7 +55,7 @@ export function OnCancelExample() {
 export function OkTextExample() {
   return (
     <Popconfirm title="Remove Aurora?" okText="Publish">
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popconfirm>
   );
 }
@@ -60,7 +63,7 @@ export function OkTextExample() {
 export function CancelTextExample() {
   return (
     <Popconfirm title="Remove Aurora?" cancelText="Keep draft">
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popconfirm>
   );
 }
@@ -70,18 +73,16 @@ export function OkTypeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        okType{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="okType"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Popconfirm title="Remove Aurora?" okType={choices[choice]}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
     </>
   );
@@ -91,12 +92,11 @@ export function ShowCancelExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showCancel
-      </label>
+      </Checkbox>
       <Popconfirm title="Remove Aurora?" showCancel={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
     </>
   );
@@ -111,7 +111,7 @@ export function ErrorTextExample() {
       }}
       errorText="Please retry"
     >
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popconfirm>
   );
 }
@@ -129,7 +129,7 @@ export function ClassNameExample() {
     <>
       <style>{'.studio-accent { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Popconfirm title="Remove Aurora?" className="studio-accent">
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
     </>
   );
@@ -139,12 +139,11 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <Popconfirm title="Remove Aurora?" disabled={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
     </>
   );
@@ -154,11 +153,11 @@ export function OpenExample() {
   const [shown, setShown] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Open / close
-      </button>
+      </Button>
       <Popconfirm title="Remove Aurora?" onOpenChange={setShown} open={shown}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
     </>
   );
@@ -168,12 +167,11 @@ export function DefaultOpenExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         defaultOpen
-      </label>
+      </Checkbox>
       <Popconfirm title="Remove Aurora?" defaultOpen={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
     </>
   );
@@ -184,7 +182,7 @@ export function OnOpenChangeExample() {
   return (
     <>
       <Popconfirm title="Remove Aurora?" onOpenChange={(value) => setResult(JSON.stringify(value))}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
       <output aria-live="polite">{result || '—'}</output>
     </>
@@ -209,18 +207,16 @@ export function PlacementExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        placement{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="placement"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Popconfirm title="Remove Aurora?" placement={choices[choice]}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
     </>
   );
@@ -229,7 +225,7 @@ export function PlacementExample() {
 export function MouseEnterDelayExample() {
   return (
     <Popconfirm title="Remove Aurora?" mouseEnterDelay={650}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popconfirm>
   );
 }
@@ -237,7 +233,7 @@ export function MouseEnterDelayExample() {
 export function MouseLeaveDelayExample() {
   return (
     <Popconfirm title="Remove Aurora?" mouseLeaveDelay={900}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popconfirm>
   );
 }
@@ -247,7 +243,7 @@ export function OverlayClassNameExample() {
     <>
       <style>{'.studio-popup { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Popconfirm title="Remove Aurora?" overlayClassName="studio-popup">
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popconfirm>
     </>
   );
@@ -256,7 +252,7 @@ export function OverlayClassNameExample() {
 export function OverlayStyleExample() {
   return (
     <Popconfirm title="Remove Aurora?" overlayStyle={{ border: '2px solid rebeccapurple' }}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popconfirm>
   );
 }

@@ -35,3 +35,8 @@ export function OnChangeExample() {
     </>
   );
 }
+
+export function IndeterminateExample() {
+  const [partial, setPartial] = useState(true);
+  return <Checkbox indeterminate={partial} onChange={() => setPartial(false)}>Select all</Checkbox>;
+}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Pagination } from '../../src/entries/pagination';
 
 export function CurrentExample() {
@@ -94,10 +95,9 @@ export function ShowSizeChangerExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showSizeChanger
-      </label>
+      </Checkbox>
       <Pagination
         current={page}
         total={80}

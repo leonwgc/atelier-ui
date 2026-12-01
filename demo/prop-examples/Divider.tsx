@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Divider } from '../../src/entries/divider';
 
 export function OrientationExample() {
@@ -6,16 +8,14 @@ export function OrientationExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        orientation{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="orientation"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <div>
         Aurora <Divider orientation={choices[choice]}>Studio</Divider> Orion
       </div>
@@ -27,10 +27,9 @@ export function DashedExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         dashed
-      </label>
+      </Checkbox>
       <Divider dashed={enabled}>Studio</Divider>
     </>
   );
@@ -40,10 +39,9 @@ export function PlainExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         plain
-      </label>
+      </Checkbox>
       <Divider plain={enabled}>Studio</Divider>
     </>
   );

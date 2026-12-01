@@ -1,4 +1,7 @@
 import { useState, useRef } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Carousel, type CarouselRef } from '../../src/entries/carousel';
 
 const items = ['Aurora', 'Orion', 'Vega'];
@@ -21,10 +24,9 @@ export function AutoplayExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         autoplay
-      </label>
+      </Checkbox>
       <Carousel items={items} autoplay={enabled} />
     </>
   );
@@ -38,10 +40,9 @@ export function PauseOnHoverExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         pauseOnHover
-      </label>
+      </Checkbox>
       <Carousel items={items} autoplay pauseOnHover={enabled} />
     </>
   );
@@ -52,16 +53,14 @@ export function EffectExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        effect{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="effect"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Carousel items={items} effect={choices[choice]} />
     </>
   );
@@ -71,10 +70,9 @@ export function DotsExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         dots
-      </label>
+      </Checkbox>
       <Carousel items={items} dots={enabled} />
     </>
   );
@@ -85,16 +83,14 @@ export function DotPositionExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        dotPosition{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="dotPosition"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Carousel items={items} dotPosition={choices[choice]} />
     </>
   );
@@ -104,10 +100,9 @@ export function ArrowsExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         arrows
-      </label>
+      </Checkbox>
       <Carousel items={items} arrows={enabled} />
     </>
   );
@@ -117,10 +112,9 @@ export function InfiniteExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         infinite
-      </label>
+      </Checkbox>
       <Carousel items={items} infinite={enabled} />
     </>
   );
@@ -130,10 +124,9 @@ export function DraggableExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         draggable
-      </label>
+      </Checkbox>
       <Carousel items={items} draggable={enabled} />
     </>
   );
@@ -194,9 +187,9 @@ export function RefExample() {
   const list = useRef<CarouselRef>(null);
   return (
     <>
-      <button type="button" onClick={() => list.current?.next()}>
+      <Button type="button" onClick={() => list.current?.next()}>
         →
-      </button>
+      </Button>
       <Carousel items={items} ref={list} />
     </>
   );

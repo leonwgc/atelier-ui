@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Collapse } from '../../src/entries/collapse';
 
 const items = [
@@ -18,10 +19,9 @@ export function AccordionExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         accordion
-      </label>
+      </Checkbox>
       <Collapse items={items} accordion={enabled} />
     </>
   );

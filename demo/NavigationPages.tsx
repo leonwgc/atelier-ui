@@ -1,7 +1,7 @@
 import { useDemoLocale, translateDemoValue } from './locale';
 import { useRef, useState, type ReactNode } from 'react';
 import {
-  Affix, Anchor, BackTop, Button, Dropdown, FloatButton, FloatButtonGroup, Menu, Popconfirm, Popover, Tag, Tour,
+  Affix, Anchor, BackTop, Button, Icon, Input, Dropdown, FloatButton, FloatButtonGroup, Menu, Popconfirm, Popover, Tag, Tour,
   type DropdownItem, type MenuItem, type TourStep,
 } from '../src';
 import { ApiTable, ExampleCard, PageHeading } from './shared';
@@ -21,24 +21,15 @@ interface NavigationPageMeta {
   rows: string[][];
 }
 
-const EditIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>;
-const CopyIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>;
-const TrashIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /></svg>;
-const HomeIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1Z" /></svg>;
-const FolderIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></svg>;
-const UsersIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4.5-6.2" /></svg>;
-const SettingsIcon = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>;
-const ChatIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z" /></svg>;
-const HelpIcon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" /></svg>;
 
 const projectActions: DropdownItem[] = [
-  { key: 'edit', label: '编辑项目', icon: <EditIcon />, extra: '⌘E' },
-  { key: 'duplicate', label: '复制项目', icon: <CopyIcon />, extra: '⌘D' },
+  { key: 'edit', label: '编辑项目', icon: <Icon name="edit" size={16} />, extra: '⌘E' },
+  { key: 'duplicate', label: '复制项目', icon: <Icon name="copy" size={16} />, extra: '⌘D' },
   { key: 'divider-1', type: 'divider' },
   { key: 'share', type: 'group', label: '分享', children: [{ key: 'link', label: '复制链接' }, { key: 'invite', label: '邀请成员' }] },
   { key: 'divider-2', type: 'divider' },
   { key: 'archive', label: '归档项目', disabled: true },
-  { key: 'delete', label: '删除项目', icon: <TrashIcon />, danger: true },
+  { key: 'delete', label: '删除项目', icon: <Icon name="trash" size={16} />, danger: true },
 ];
 
 function BasicDropdown() {
@@ -59,18 +50,18 @@ function BasicDropdown() {
 }
 
 const workspaceMenu: MenuItem[] = [
-  { key: 'home', label: '工作台', icon: <HomeIcon /> },
-  { key: 'projects', label: '项目', icon: <FolderIcon />, children: [
+  { key: 'home', label: '工作台', icon: <Icon name="home" size={16} /> },
+  { key: 'projects', label: '项目', icon: <Icon name="folder" size={16} />, children: [
     { key: 'all', label: '全部项目' },
     { key: 'mine', label: '我负责的' },
     { key: 'archived', label: '已归档', disabled: true },
   ] },
-  { key: 'members', label: '成员', icon: <UsersIcon />, children: [
+  { key: 'members', label: '成员', icon: <Icon name="users" size={16} />, children: [
     { key: 'group-teams', type: 'group', label: '团队', children: [{ key: 'design', label: '设计部' }, { key: 'engineering', label: '工程部' }] },
     { key: 'invite', label: '邀请成员' },
   ] },
   { key: 'divider', type: 'divider' },
-  { key: 'settings', label: '设置', icon: <SettingsIcon /> },
+  { key: 'settings', label: '设置', icon: <Icon name="settings" size={16} /> },
 ];
 
 function InlineMenu() {
@@ -170,21 +161,21 @@ function FloatButtons() {
 
   const [open, setOpen] = useState(false);
   return <div className="demo-float-stage">
-    <div className="demo-float-cell"><FloatButton inline tooltip={dt("帮助")} icon={<HelpIcon />} /><span className="demo-hint">{dt("默认")}</span></div>
-    <div className="demo-float-cell"><FloatButton inline type="primary" shape="square" icon={<ChatIcon />} description={dt("反馈")} badge={{ count: 5 }} /><span className="demo-hint">{dt("主色 · 方形 · 徽标")}</span></div>
+    <div className="demo-float-cell"><FloatButton inline tooltip={dt("帮助")} icon={<Icon name="help" size={20} />} /><span className="demo-hint">{dt("默认")}</span></div>
+    <div className="demo-float-cell"><FloatButton inline type="primary" shape="square" icon={<Icon name="chat" size={20} />} description={dt("反馈")} badge={{ count: 5 }} /><span className="demo-hint">{dt("主色 · 方形 · 徽标")}</span></div>
     <div className="demo-float-cell">
       <FloatButtonGroup inline shape="square">
-        <FloatButton icon={<HelpIcon />} tooltip={dt("帮助")} />
-        <FloatButton icon={<ChatIcon />} tooltip={dt("反馈")} badge={{ dot: true }} />
-        <FloatButton icon={<SettingsIcon />} tooltip={dt("设置")} />
+        <FloatButton icon={<Icon name="help" size={20} />} tooltip={dt("帮助")} />
+        <FloatButton icon={<Icon name="chat" size={20} />} tooltip={dt("反馈")} badge={{ dot: true }} />
+        <FloatButton icon={<Icon name="settings" size={16} />} tooltip={dt("设置")} />
       </FloatButtonGroup>
       <span className="demo-hint">{dt("静态分组")}</span>
     </div>
     <div className="demo-float-cell demo-float-cell--tall">
       <FloatButtonGroup inline trigger="click" type="primary" open={open} onOpenChange={setOpen} tooltip={dt("快捷操作")}>
-        <FloatButton icon={<EditIcon />} tooltip={dt("新建文档")} />
-        <FloatButton icon={<UsersIcon />} tooltip={dt("邀请成员")} />
-        <FloatButton icon={<ChatIcon />} tooltip={dt("发起讨论")} />
+        <FloatButton icon={<Icon name="edit" size={16} />} tooltip={dt("新建文档")} />
+        <FloatButton icon={<Icon name="users" size={16} />} tooltip={dt("邀请成员")} />
+        <FloatButton icon={<Icon name="chat" size={20} />} tooltip={dt("发起讨论")} />
       </FloatButtonGroup>
       <span className="demo-hint">{dt("点击展开菜单")}</span>
     </div>
@@ -199,7 +190,7 @@ function PopoverExamples() {
   return <div className="component-row" style={{ gap: 18 }}>
     <Popover title={dt("分享项目")} content={dt("复制链接并邀请团队成员加入。")}><Button>{dt("点击触发")}</Button></Popover>
     <Popover trigger="hover" placement="top" content={dt("悬停时显示，离开后延迟关闭。")}><Button variant="tertiary">{dt("悬停触发")}</Button></Popover>
-    <Popover trigger="focus" placement="right" arrow={false} content={dt("聚焦输入框时显示提示。")}><input className="demo-plain-input" placeholder={dt("聚焦触发")} aria-label={dt("聚焦触发示例")} /></Popover>
+    <Popover trigger="focus" placement="right" arrow={false} content={dt("聚焦输入框时显示提示。")}><Input placeholder={dt("聚焦触发")} aria-label={dt("聚焦触发示例")} /></Popover>
     <Popover open={open} onOpenChange={setOpen} placement="bottom-end" title={dt("受控弹层")} content={<div className="demo-popover-body"><p>{dt("可以在内容中放置任意交互元素。")}</p><div className="component-row"><Button size="sm" onClick={() => setOpen(false)}>{dt("关闭")}</Button><Button size="sm" variant="primary" onClick={() => setOpen(false)}>{dt("知道了")}</Button></div></div>}>
       <Button variant="primary">{dt("受控 · 富内容")}</Button>
     </Popover>
@@ -253,16 +244,18 @@ export function ProjectActions() {
     id: 'menu', title: 'Menu 导航菜单', icon: '☰', group: '导航组件', eyebrow: 'NAVIGATION', badge: 'Menu', description: '支持内嵌展开、水平与垂直弹出三种模式，可折叠为图标栏，提供深色主题与完整键盘导航。',
     examples: [
       { title: '内嵌模式与折叠', description: '子菜单以动画展开；折叠后仅显示图标，子菜单改为悬浮弹出。', preview: <InlineMenu />, code: `import { useState } from 'react';
+import { Button } from 'atelier-ui/button';
+import { Icon } from 'atelier-ui/icon';
 import { Menu, type MenuItem } from 'atelier-ui/menu';
 
 const items: MenuItem[] = [
-  { key: 'home', label: '工作台', icon: <HomeIcon /> },
-  { key: 'projects', label: '项目', icon: <FolderIcon />, children: [
+  { key: 'home', label: '工作台', icon: <Icon name="home" size={16} /> },
+  { key: 'projects', label: '项目', icon: <Icon name="folder" size={16} />, children: [
     { key: 'all', label: '全部项目' },
     { key: 'mine', label: '我负责的' },
   ] },
   { key: 'divider', type: 'divider' },
-  { key: 'settings', label: '设置', icon: <SettingsIcon /> },
+  { key: 'settings', label: '设置', icon: <Icon name="settings" size={16} /> },
 ];
 
 export function WorkspaceMenu() {
@@ -271,7 +264,7 @@ export function WorkspaceMenu() {
   return (
     <>
       <Menu items={items} selectedKey={selected} onSelect={setSelected} defaultOpenKeys={['projects']} collapsed={collapsed} />
-      <button type="button" onClick={() => setCollapsed((value) => !value)}>切换折叠</button>
+      <Button type="button" onClick={() => setCollapsed((value) => !value)}>切换折叠</Button>
     </>
   );
 }` },
@@ -393,20 +386,21 @@ export function Onboarding() {
   },
   {
     id: 'floatButton', title: 'FloatButton 悬浮按钮', icon: '↗', group: '基础组件', eyebrow: 'GENERAL', badge: 'FloatButton', description: '固定在视口角落的快捷操作，支持主色与方形样式、徽标、分组展开菜单以及回到顶部。',
-    examples: [{ title: '形态、分组与回到顶部', description: '示例以 inline 方式内嵌展示；页面滚动超过 200px 后右下角会出现 BackTop。', preview: <FloatButtons />, code: `import { BackTop, FloatButton, FloatButtonGroup } from 'atelier-ui/float-button';
+    examples: [{ title: '形态、分组与回到顶部', description: '示例以 inline 方式内嵌展示；页面滚动超过 200px 后右下角会出现 BackTop。', preview: <FloatButtons />, code: `import { Icon } from 'atelier-ui/icon';
+import { BackTop, FloatButton, FloatButtonGroup } from 'atelier-ui/float-button';
 
 export function QuickActions() {
   return (
     <>
-      <FloatButton tooltip="帮助" icon={<HelpIcon />} />
-      <FloatButton type="primary" shape="square" icon={<ChatIcon />} description="反馈" badge={{ count: 5 }} />
+      <FloatButton tooltip="帮助" icon={<Icon name="help" size={20} />} />
+      <FloatButton type="primary" shape="square" icon={<Icon name="chat" size={20} />} description="反馈" badge={{ count: 5 }} />
       <FloatButtonGroup shape="square">
-        <FloatButton icon={<HelpIcon />} tooltip="帮助" />
-        <FloatButton icon={<ChatIcon />} tooltip="反馈" badge={{ dot: true }} />
+        <FloatButton icon={<Icon name="help" size={20} />} tooltip="帮助" />
+        <FloatButton icon={<Icon name="chat" size={20} />} tooltip="反馈" badge={{ dot: true }} />
       </FloatButtonGroup>
       <FloatButtonGroup trigger="click" type="primary" tooltip="快捷操作">
-        <FloatButton icon={<EditIcon />} tooltip="新建文档" />
-        <FloatButton icon={<UsersIcon />} tooltip="邀请成员" />
+        <FloatButton icon={<Icon name="edit" size={16} />} tooltip="新建文档" />
+        <FloatButton icon={<Icon name="users" size={16} />} tooltip="邀请成员" />
       </FloatButtonGroup>
       <BackTop visibilityHeight={200} />
     </>
@@ -418,6 +412,7 @@ export function QuickActions() {
     id: 'popover', title: 'Popover 气泡卡片', icon: '▱', group: '反馈组件', eyebrow: 'FEEDBACK', badge: 'Popover', description: '在触发元素附近展示带标题的浮层，支持点击 / 悬停 / 聚焦触发、八种位置、箭头与受控模式。',
     examples: [{ title: '触发方式与位置', preview: <PopoverExamples />, code: `import { useState } from 'react';
 import { Button } from 'atelier-ui/button';
+import { Input } from 'atelier-ui/input';
 import { Popover } from 'atelier-ui/popover';
 
 export function ShareDetails() {
@@ -426,7 +421,7 @@ export function ShareDetails() {
     <>
       <Popover title="分享项目" content="复制链接并邀请团队成员加入。"><Button>点击触发</Button></Popover>
       <Popover trigger="hover" placement="top" content="悬停时显示。"><Button variant="tertiary">悬停触发</Button></Popover>
-      <Popover trigger="focus" placement="right" arrow={false} content="聚焦时显示。"><input placeholder="聚焦触发" /></Popover>
+      <Popover trigger="focus" placement="right" arrow={false} content="聚焦时显示。"><Input aria-label="聚焦触发示例" placeholder="聚焦触发" /></Popover>
       <Popover
         open={open}
         onOpenChange={setOpen}

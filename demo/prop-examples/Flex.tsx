@@ -1,14 +1,14 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Flex } from '../../src/entries/flex';
 
 export function VerticalExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         vertical
-      </label>
+      </Checkbox>
       <Flex vertical={enabled}>
         <span>Aurora</span>
         <span>Orion</span>
@@ -52,10 +52,9 @@ export function WrapExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         wrap
-      </label>
+      </Checkbox>
       <div style={{ maxWidth: 100 }}>
         <Flex wrap={enabled}>
           <span>Aurora</span>

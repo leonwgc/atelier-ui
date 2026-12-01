@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
 import { Result } from '../../src/entries/result';
 
 export function StatusExample() {
@@ -6,16 +8,14 @@ export function StatusExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        status{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="status"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Result title="Published" status={choices[choice]} />
     </>
   );
@@ -30,5 +30,5 @@ export function SubTitleExample() {
 }
 
 export function ExtraExample() {
-  return <Result title="Published" extra={<button type="button">Details</button>} />;
+  return <Result title="Published" extra={<Button type="button">Details</Button>} />;
 }

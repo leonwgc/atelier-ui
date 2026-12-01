@@ -1,4 +1,6 @@
 import { useState, useRef } from 'react';
+import { Button } from '../../src/entries/button';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Listy, type ListyRef } from '../../src/entries/listy';
 
 const projects = Array.from({ length: 32 }, (_, index) => ({ id: index + 1, name: `Studio ${index + 1}` }));
@@ -44,10 +46,9 @@ export function DynamicHeightExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         dynamicHeight
-      </label>
+      </Checkbox>
       <Listy items={projects} renderItem={(project) => project.name} height={144} dynamicHeight={enabled} />
     </>
   );
@@ -129,10 +130,9 @@ export function SplitExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         split
-      </label>
+      </Checkbox>
       <Listy items={projects} renderItem={(project) => project.name} height={144} split={enabled} />
     </>
   );
@@ -142,9 +142,9 @@ export function RefExample() {
   const list = useRef<ListyRef>(null);
   return (
     <>
-      <button type="button" onClick={() => list.current?.scrollTo(20)}>
+      <Button type="button" onClick={() => list.current?.scrollTo(20)}>
         →
-      </button>
+      </Button>
       <Listy items={projects} renderItem={(project) => project.name} height={144} ref={list} />
     </>
   );

@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { QRCode } from '../../src/entries/qrcode';
 
 const swatch =
@@ -20,16 +23,14 @@ export function TypeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        type{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="type"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <QRCode value="Aurora Studio" type={choices[choice]} />
     </>
   );
@@ -40,16 +41,14 @@ export function ErrorLevelExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        errorLevel{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="errorLevel"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <QRCode value="Aurora Studio" errorLevel={choices[choice]} />
     </>
   );
@@ -75,10 +74,9 @@ export function BorderedExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         bordered
-      </label>
+      </Checkbox>
       <QRCode value="Aurora Studio" bordered={enabled} />
     </>
   );
@@ -93,16 +91,14 @@ export function StatusExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        status{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="status"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <QRCode value="Aurora Studio" status={choices[choice]} />
     </>
   );
@@ -123,7 +119,7 @@ export function StatusRenderExample() {
     <QRCode
       value="Aurora Studio"
       status="expired"
-      statusRender={(status, { onRefresh }) => <button onClick={onRefresh}>{status} ↻</button>}
+      statusRender={(status, { onRefresh }) => <Button onClick={onRefresh}>{status} ↻</Button>}
     />
   );
 }

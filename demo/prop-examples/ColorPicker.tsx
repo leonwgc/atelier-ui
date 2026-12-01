@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { ColorPicker } from '../../src/entries/color-picker';
 
 export function ValueExample() {
@@ -35,16 +38,14 @@ export function FormatExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        format{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="format"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <ColorPicker defaultValue="#685cf6" format={choices[choice]} />
     </>
   );
@@ -54,10 +55,9 @@ export function ShowAlphaExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showAlpha
-      </label>
+      </Checkbox>
       <ColorPicker defaultValue="#685cf6" showAlpha={enabled} />
     </>
   );
@@ -67,10 +67,9 @@ export function ShowTextExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showText
-      </label>
+      </Checkbox>
       <ColorPicker defaultValue="#685cf6" showText={enabled} />
     </>
   );
@@ -84,10 +83,9 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <ColorPicker defaultValue="#685cf6" disabled={enabled} />
     </>
   );
@@ -97,10 +95,9 @@ export function AllowClearExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         allowClear
-      </label>
+      </Checkbox>
       <ColorPicker defaultValue="#27816a" allowClear={enabled} />
     </>
   );
@@ -111,16 +108,14 @@ export function SizeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        size{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="size"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <ColorPicker defaultValue="#685cf6" size={choices[choice]} />
     </>
   );
@@ -131,16 +126,14 @@ export function StatusExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        status{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="status"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <ColorPicker defaultValue="#685cf6" status={choices[choice]} />
     </>
   );
@@ -166,9 +159,9 @@ export function OpenExample() {
   const [shown, setShown] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Open / close
-      </button>
+      </Button>
       <ColorPicker defaultValue="#685cf6" onOpenChange={setShown} open={shown} />
     </>
   );
@@ -202,16 +195,14 @@ export function PlacementExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        placement{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="placement"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <ColorPicker defaultValue="#685cf6" placement={choices[choice]} />
     </>
   );

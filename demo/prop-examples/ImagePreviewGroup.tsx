@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
 import { ImagePreviewGroup, Image } from '../../src/entries/image';
 
 const swatch =
@@ -56,9 +57,9 @@ export function VisibleExample() {
   const [shown, setShown] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Open / close
-      </button>
+      </Button>
       <ImagePreviewGroup onVisibleChange={setShown} visible={shown}>
         <>
           <Image src={swatch} alt="Violet" width={80} />

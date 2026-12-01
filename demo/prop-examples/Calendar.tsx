@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Calendar, type CalendarMode } from '../../src/entries/calendar';
 
 export function ValueExample() {
@@ -50,16 +53,14 @@ export function DefaultModeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        defaultMode{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="defaultMode"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Calendar defaultMode={choices[choice]} />
     </>
   );
@@ -100,16 +101,14 @@ export function FirstDayOfWeekExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        firstDayOfWeek{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="firstDayOfWeek"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Calendar firstDayOfWeek={choices[choice]} />
     </>
   );
@@ -123,10 +122,9 @@ export function ShowTodayExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showToday
-      </label>
+      </Checkbox>
       <Calendar showToday={enabled} />
     </>
   );
@@ -136,9 +134,9 @@ export function HeaderRenderExample() {
   return (
     <Calendar
       headerRender={({ value, onChange }) => (
-        <button onClick={() => onChange(new Date(value.getFullYear(), value.getMonth() + 1, 1))}>
+        <Button onClick={() => onChange(new Date(value.getFullYear(), value.getMonth() + 1, 1))}>
           {value.toLocaleDateString()} →
-        </button>
+        </Button>
       )}
     />
   );

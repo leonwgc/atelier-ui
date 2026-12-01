@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Descriptions } from '../../src/entries/descriptions';
 
 const items = [
@@ -22,10 +23,9 @@ export function BorderedExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         bordered
-      </label>
+      </Checkbox>
       <Descriptions items={items} bordered={enabled} />
     </>
   );

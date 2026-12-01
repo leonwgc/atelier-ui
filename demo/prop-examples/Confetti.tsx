@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
 import { Confetti } from '../../src/entries/confetti';
 
 export function ChildrenExample() {
@@ -13,9 +14,9 @@ export function ActiveExample() {
   const [playing, setPlaying] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setPlaying((current) => !current)}>
+      <Button type="button" onClick={() => setPlaying((current) => !current)}>
         Play / stop
-      </button>
+      </Button>
       <Confetti active={playing}>★</Confetti>
     </>
   );

@@ -1,14 +1,14 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Skeleton } from '../../src/entries/skeleton';
 
 export function ActiveExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         active
-      </label>
+      </Checkbox>
       <Skeleton active={enabled} />
     </>
   );
@@ -18,10 +18,9 @@ export function AvatarExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         avatar
-      </label>
+      </Checkbox>
       <Skeleton avatar={enabled} />
     </>
   );
@@ -31,10 +30,9 @@ export function TitleExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         title
-      </label>
+      </Checkbox>
       <Skeleton title={enabled} />
     </>
   );

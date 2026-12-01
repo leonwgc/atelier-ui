@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Dropdown } from '../../src/entries/dropdown';
 
 const items = [
@@ -9,7 +12,7 @@ const items = [
 export function ItemsExample() {
   return (
     <Dropdown items={[...items, { key: 'closed', label: 'Archive', disabled: true }]}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Dropdown>
   );
 }
@@ -19,7 +22,7 @@ export function OnSelectExample() {
   return (
     <>
       <Dropdown items={items} onSelect={(key) => setResult(key)}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
       <output aria-live="polite">{result || '—'}</output>
     </>
@@ -30,12 +33,11 @@ export function ShowArrowExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showArrow
-      </label>
+      </Checkbox>
       <Dropdown items={items} showArrow={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -45,12 +47,11 @@ export function MatchTriggerWidthExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         matchTriggerWidth
-      </label>
+      </Checkbox>
       <Dropdown items={items} matchTriggerWidth={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -61,7 +62,7 @@ export function MenuClassNameExample() {
     <>
       <style>{'.studio-popup { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Dropdown items={items} menuClassName="studio-popup">
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -80,7 +81,7 @@ export function ClassNameExample() {
     <>
       <style>{'.studio-accent { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Dropdown items={items} className="studio-accent">
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -91,18 +92,16 @@ export function TriggerExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        trigger{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="trigger"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Dropdown items={items} trigger={choices[choice]}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -126,18 +125,16 @@ export function PlacementExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        placement{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="placement"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Dropdown items={items} placement={choices[choice]}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -147,11 +144,11 @@ export function OpenExample() {
   const [shown, setShown] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Open / close
-      </button>
+      </Button>
       <Dropdown items={items} onOpenChange={setShown} open={shown}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -161,12 +158,11 @@ export function DefaultOpenExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         defaultOpen
-      </label>
+      </Checkbox>
       <Dropdown items={items} defaultOpen={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -177,7 +173,7 @@ export function OnOpenChangeExample() {
   return (
     <>
       <Dropdown items={items} onOpenChange={(value) => setResult(JSON.stringify(value))}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
       <output aria-live="polite">{result || '—'}</output>
     </>
@@ -187,7 +183,7 @@ export function OnOpenChangeExample() {
 export function MouseEnterDelayExample() {
   return (
     <Dropdown items={items} trigger="hover" mouseEnterDelay={650}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Dropdown>
   );
 }
@@ -195,7 +191,7 @@ export function MouseEnterDelayExample() {
 export function MouseLeaveDelayExample() {
   return (
     <Dropdown items={items} trigger="hover" mouseLeaveDelay={900}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Dropdown>
   );
 }
@@ -204,12 +200,11 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <Dropdown items={items} disabled={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -220,7 +215,7 @@ export function OverlayClassNameExample() {
     <>
       <style>{'.studio-popup { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Dropdown items={items} overlayClassName="studio-popup">
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Dropdown>
     </>
   );
@@ -229,7 +224,7 @@ export function OverlayClassNameExample() {
 export function OverlayStyleExample() {
   return (
     <Dropdown items={items} overlayStyle={{ border: '2px solid rebeccapurple' }}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Dropdown>
   );
 }

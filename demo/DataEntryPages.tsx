@@ -1,12 +1,25 @@
 import { useDemoLocale, translateDemoValue } from './locale';
 import { useState, type ReactNode } from 'react';
 import {
-  AutoComplete, Cascader, ColorPicker, InputNumber, Mentions, Rate, Segmented, Select, Slider, TimePicker, Transfer, TreeSelect,
+  Avatar, Button, AutoComplete, Cascader, ColorPicker, InputNumber, Mentions, Rate, Segmented, Select, Slider, TimePicker, Transfer, TreeSelect,
   type AutoCompleteOption, type CascaderOption, type SelectOption, type TransferItem, type TreeSelectNode,
 } from '../src';
 import { ApiTable, ExampleCard, PageHeading } from './shared';
 
-export type DataEntryPageId = 'select' | 'autoComplete' | 'inputNumber' | 'rate' | 'slider' | 'segmented' | 'timePicker' | 'colorPicker' | 'mentions' | 'cascader' | 'treeSelect' | 'transfer';
+import CheckboxPreview from './form-examples/Checkbox';
+import checkboxCode from './form-examples/Checkbox.tsx?example';
+import RadioPreview from './form-examples/Radio';
+import radioCode from './form-examples/Radio.tsx?example';
+import SwitchPreview from './form-examples/Switch';
+import switchCode from './form-examples/Switch.tsx?example';
+import TextareaPreview from './form-examples/Textarea';
+import textareaCode from './form-examples/Textarea.tsx?example';
+import InputSearchPreview from './form-examples/InputSearch';
+import inputSearchCode from './form-examples/InputSearch.tsx?example';
+import InputPasswordPreview from './form-examples/InputPassword';
+import inputPasswordCode from './form-examples/InputPassword.tsx?example';
+
+export type DataEntryPageId = 'checkbox' | 'radio' | 'switch' | 'textarea' | 'inputSearch' | 'inputPassword' | 'select' | 'autoComplete' | 'inputNumber' | 'rate' | 'slider' | 'segmented' | 'timePicker' | 'colorPicker' | 'mentions' | 'cascader' | 'treeSelect' | 'transfer';
 
 interface Example { title: string; description?: string; code: string; preview: ReactNode }
 interface DataEntryPageMeta {
@@ -94,8 +107,8 @@ function CustomSelect() {
       options={localizedRoles}
       defaultValue="designer"
       popupClassName="demo-select-popup"
-      optionRender={(option, { selected }) => <span className="demo-option"><span className="demo-option__avatar" aria-hidden="true">{option.label.slice(0, 1)}</span><span className="demo-option__body"><strong>{option.label}</strong>{option.description && <small>{option.description}</small>}</span>{selected && <span className="demo-option__mark">✓</span>}</span>}
-      popupRender={(menu) => <>{menu}<div className="at-popup__footer demo-popup-footer"><span>{dt("找不到合适的角色？")}</span><button type="button" onClick={() => window.alert(dt("新建角色"))}>{dt("新建角色")}</button></div></>}
+      optionRender={(option, { selected }) => <span className="demo-option"><Avatar size="sm" name={option.label} aria-hidden="true" /><span className="demo-option__body"><strong>{option.label}</strong>{option.description && <small>{option.description}</small>}</span>{selected && <span className="demo-option__mark">✓</span>}</span>}
+      popupRender={(menu) => <>{menu}<div className="at-popup__footer demo-popup-footer"><span>{dt("找不到合适的角色？")}</span><Button size="sm" type="button" onClick={() => window.alert(dt("新建角色"))}>{dt("新建角色")}</Button></div></>}
     />
   </div>;
 }
@@ -121,7 +134,7 @@ function StyledAutoComplete() {
       popupClassName="demo-dark-popup"
       popupMatchSelectWidth={false}
       popupStyle={{ minWidth: 320 }}
-      optionRender={(option, { active }) => <span className={`demo-member ${active ? 'demo-member--active' : ''}`}><span className="demo-member__avatar">{option.value.slice(0, 1)}</span><span className="demo-member__body"><strong>{option.value}</strong><small>{option.description}</small></span></span>}
+      optionRender={(option, { active }) => <span className={`demo-member ${active ? 'demo-member--active' : ''}`}><Avatar size="sm" name={option.value} aria-hidden="true" /><span className="demo-member__body"><strong>{option.value}</strong><small>{option.description}</small></span></span>}
       popupRender={(menu) => <><div className="demo-dark-popup__title">{dt("团队成员")}</div>{menu}<div className="demo-dark-popup__footer">{dt("↑ ↓ 切换 · Enter 选择 · Esc 关闭")}</div></>}
     />
     <AutoComplete label={dt("不匹配时的提示")} options={[dt("设计评审"), dt("发布计划"), dt("周会纪要")]} notFoundContent={dt("没有找到相关文档")} placeholder={dt("搜索文档")} status="warning" hint={dt("status=warning 时边框会变为警示色")} />
@@ -252,6 +265,42 @@ function BasicTransfer() {
 
 export const dataEntryPages: DataEntryPageMeta[] = [
   {
+    id: 'checkbox', title: 'Checkbox 复选框', icon: '☑', group: '数据录入', badge: 'Checkbox',
+    description: '独立勾选或组合多项，全选框可显示部分选中状态。',
+    examples: [{ title: '全选与部分选中', preview: <CheckboxPreview />, code: checkboxCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
+    rows: [['checked / defaultChecked', 'boolean', '—'], ['indeterminate', 'boolean', 'false'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—'], ['disabled', 'boolean', 'false'], ['children', 'ReactNode', '—'], ['CheckboxGroup.options', 'CheckboxOption[]', 'required'], ['CheckboxGroup.value / defaultValue', 'string[]', '— / []'], ['CheckboxGroup.onChange', '(values: string[]) => void', '—'], ['CheckboxGroup.name', 'string', '—'], ['CheckboxGroup.disabled', 'boolean', 'false']],
+  },
+  {
+    id: 'radio', title: 'Radio 单选框', icon: '◉', group: '数据录入', badge: 'Radio',
+    description: '在一组选项中选择一个值，支持方向键切换。',
+    examples: [{ title: '工作区角色', preview: <RadioPreview />, code: radioCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
+    rows: [['checked / defaultChecked', 'boolean', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—'], ['disabled', 'boolean', 'false'], ['children', 'ReactNode', '—'], ['RadioGroup.options', 'RadioOption[]', 'required'], ['RadioGroup.value / defaultValue', 'string', '—'], ['RadioGroup.name', 'string', '自动生成'], ['RadioGroup.onChange', '(value: string) => void', '—'], ['RadioGroup.disabled', 'boolean', 'false']],
+  },
+  {
+    id: 'switch', title: 'Switch 开关', icon: '◐', group: '数据录入', badge: 'Switch',
+    description: '用于立即生效的二元设置。',
+    examples: [{ title: '开启产品更新', preview: <SwitchPreview />, code: switchCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
+    rows: [['checked / defaultChecked', 'boolean', '—'], ['checkedChildren / unCheckedChildren', 'ReactNode', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—'], ['disabled', 'boolean', 'false']],
+  },
+  {
+    id: 'textarea', title: 'Textarea 多行输入', icon: '▤', group: '数据录入', badge: 'Textarea',
+    description: '适合备注、描述等较长内容。',
+    examples: [{ title: '项目简介', preview: <TextareaPreview />, code: textareaCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
+    rows: [['label / hint / error', 'string', '—'], ['value / defaultValue', 'string', '—'], ['rows', 'number', '2'], ['onChange', 'ChangeEventHandler<HTMLTextAreaElement>', '—'], ['maxLength', 'number', '—'], ['disabled / readOnly', 'boolean', 'false']],
+  },
+  {
+    id: 'inputSearch', title: 'InputSearch 搜索框', icon: '⌕', group: '数据录入', badge: 'InputSearch',
+    description: '输入关键词，点击搜索按钮或按回车查看结果。',
+    examples: [{ title: '搜索组件', preview: <InputSearchPreview />, code: inputSearchCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
+    rows: [['onSearch', '(query: string) => void', '—'], ['buttonLabel', 'string', '搜索图标'], ['loading', 'boolean', 'false'], ['value / defaultValue', 'InputProps["value"]', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—']],
+  },
+  {
+    id: 'inputPassword', title: 'InputPassword 密码框', icon: '∗', group: '数据录入', badge: 'InputPassword',
+    description: '默认遮蔽输入内容，可切换密码可见性。',
+    examples: [{ title: '密码可见性', preview: <InputPasswordPreview />, code: inputPasswordCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
+    rows: [['visible / defaultVisible', 'boolean', '— / false'], ['onVisibleChange', '(visible: boolean) => void', '—'], ['value / defaultValue', 'InputProps["value"]', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—']],
+  },
+  {
     id: 'select', title: 'Select 选择器', icon: '⌄', group: '数据录入', badge: 'Select', description: '自绘的下拉选择器，支持搜索、多选、分组、自定义选项与弹层内容。',
     examples: [
       { title: '基础用法', description: '受控与非受控、清除与禁用。', preview: <ControlledSelect />, code: `import { useState } from 'react';
@@ -292,7 +341,8 @@ export function ChannelPicker() {
     </>
   );
 }` },
-      { title: '分组、自定义选项与弹层', description: '通过 optionRender 与 popupRender 定制下拉内容。', preview: <CustomSelect />, code: `import { Select } from 'atelier-ui/select';
+      { title: '分组、自定义选项与弹层', description: '通过 optionRender 与 popupRender 定制下拉内容。', preview: <CustomSelect />, code: `import { Button } from 'atelier-ui/button';
+import { Select } from 'atelier-ui/select';
 
 const grouped = [
   { label: '设计', options: [{ label: '产品设计师', value: 'designer' }, { label: '品牌设计师', value: 'brand' }] },
@@ -316,7 +366,7 @@ export function GroupedRoles() {
           <>
             {menu}
             <div className="at-popup__footer">
-              <button type="button">新建角色</button>
+              <Button size="sm" type="button">新建角色</Button>
             </div>
           </>
         )}
@@ -347,7 +397,8 @@ export function OwnerSearch() {
     </>
   );
 }` },
-      { title: '自定义弹层风格', description: 'popupClassName、popupStyle、optionRender 与 popupRender 组合出完全不同的视觉。', preview: <StyledAutoComplete />, code: `import { AutoComplete } from 'atelier-ui/auto-complete';
+      { title: '自定义弹层风格', description: 'popupClassName、popupStyle、optionRender 与 popupRender 组合出完全不同的视觉。', preview: <StyledAutoComplete />, code: `import { Avatar } from 'atelier-ui/avatar';
+import { AutoComplete } from 'atelier-ui/auto-complete';
 
 const members = [
   { value: '林知夏', description: 'lin@atelier.design · 设计' },
@@ -364,7 +415,7 @@ export function MemberSearch() {
       popupStyle={{ minWidth: 320 }}
       optionRender={(option, { active }) => (
         <span className={active ? 'member member--active' : 'member'}>
-          <span className="member__avatar">{option.value.slice(0, 1)}</span>
+          <Avatar size="sm" name={option.value} aria-hidden="true" />
           <span><strong>{option.value}</strong><small>{option.description}</small></span>
         </span>
       )}
@@ -624,5 +675,6 @@ export function DataEntryPage({ id }: { id: DataEntryPageId }) {
     <PageHeading eyebrow="DATA ENTRY" title={page.title} description={page.description} badge={page.badge} />
     {page.examples.map((example) => <ExampleCard key={example.title} title={example.title} description={example.description} code={example.code}>{example.preview}</ExampleCard>)}
     <ApiTable rows={page.rows} />
+    {(id === 'inputSearch' || id === 'inputPassword') && <a href="#/inputs">{dt('查看 Input 通用属性及示例')}</a>}
   </>;
 }

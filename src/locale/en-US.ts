@@ -18,6 +18,8 @@ export const enUSMessages: LocaleMessages = {
   "common.noOptions": "No matching options",
   "common.searchOptions": "Search options",
   "common.searchResults": "Search results",
+  "input.search": "Search",
+  "input.showPassword": "Show password",
   "common.search": "Search…",
   "common.expand": "Expand",
   "common.collapse": "Collapse",

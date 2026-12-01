@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Slider } from '../../src/entries/slider';
 
 export function ValueExample() {
@@ -50,10 +52,9 @@ export function RangeExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         range
-      </label>
+      </Checkbox>
       <Slider defaultValue={[20, 65]} label="Volume" range={enabled} />
     </>
   );
@@ -68,16 +69,14 @@ export function TooltipExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        tooltip{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="tooltip"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Slider defaultValue={35} label="Volume" tooltip={choices[choice]} />
     </>
   );
@@ -91,10 +90,9 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <Slider defaultValue={35} label="Volume" disabled={enabled} />
     </>
   );
@@ -104,10 +102,9 @@ export function VerticalExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         vertical
-      </label>
+      </Checkbox>
       <Slider defaultValue={35} label="Volume" vertical={enabled} />
     </>
   );
@@ -118,16 +115,14 @@ export function SizeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        size{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="size"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Slider defaultValue={35} label="Volume" size={choices[choice]} />
     </>
   );
@@ -141,10 +136,9 @@ export function ShowValueExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showValue
-      </label>
+      </Checkbox>
       <Slider defaultValue={35} label="Volume" showValue={enabled} />
     </>
   );
@@ -154,10 +148,9 @@ export function IncludedExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         included
-      </label>
+      </Checkbox>
       <Slider defaultValue={35} label="Volume" included={enabled} />
     </>
   );

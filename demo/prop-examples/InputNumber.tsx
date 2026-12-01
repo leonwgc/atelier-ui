@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { InputNumber } from '../../src/entries/input-number';
 
 export function ValueExample() {
@@ -41,16 +43,14 @@ export function SizeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        size{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="size"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <InputNumber defaultValue={12} label="Seats" size={choices[choice]} />
     </>
   );
@@ -61,16 +61,14 @@ export function StatusExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        status{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="status"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <InputNumber defaultValue={12} label="Seats" status={choices[choice]} />
     </>
   );
@@ -101,16 +99,14 @@ export function ControlsExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        controls{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="controls"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <InputNumber defaultValue={12} label="Seats" controls={choices[choice]} />
     </>
   );
@@ -120,10 +116,9 @@ export function KeyboardExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         keyboard
-      </label>
+      </Checkbox>
       <InputNumber defaultValue={12} label="Seats" keyboard={enabled} />
     </>
   );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { TypingAnimation } from '../../src/entries/typing-animation';
 
 export function WordsExample() {
@@ -21,10 +22,9 @@ export function LoopExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         loop
-      </label>
+      </Checkbox>
       <TypingAnimation words={['Aurora', 'Orion', 'Vega']} loop={enabled} />
     </>
   );
@@ -34,10 +34,9 @@ export function CursorExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         cursor
-      </label>
+      </Checkbox>
       <TypingAnimation words={['Aurora', 'Orion', 'Vega']} cursor={enabled} />
     </>
   );

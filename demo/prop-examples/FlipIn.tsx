@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
 import { FlipIn } from '../../src/entries/flip-in';
 
 export function ChildrenExample() {
@@ -14,16 +15,14 @@ export function DirectionExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        direction{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="direction"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <FlipIn direction={choices[choice]}>Aurora Studio</FlipIn>
     </>
   );

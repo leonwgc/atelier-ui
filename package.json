@@ -26,6 +26,16 @@
       "import": "./dist/input.js",
       "require": "./dist/input.cjs"
     },
+    "./input-password": {
+      "types": "./dist/entries/input-password.d.ts",
+      "import": "./dist/input-password.js",
+      "require": "./dist/input-password.cjs"
+    },
+    "./input-search": {
+      "types": "./dist/entries/input-search.d.ts",
+      "import": "./dist/input-search.js",
+      "require": "./dist/input-search.cjs"
+    },
     "./input-otp": {
       "types": "./dist/entries/input-otp.d.ts",
       "import": "./dist/input-otp.js",

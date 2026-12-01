@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Cascader } from '../../src/entries/cascader';
 
 const branches = [
@@ -44,16 +47,14 @@ export function ExpandTriggerExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        expandTrigger{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="expandTrigger"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Cascader options={branches} expandTrigger={choices[choice]} />
     </>
   );
@@ -63,10 +64,9 @@ export function ChangeOnSelectExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         changeOnSelect
-      </label>
+      </Checkbox>
       <Cascader options={branches} changeOnSelect={enabled} />
     </>
   );
@@ -76,10 +76,9 @@ export function ShowSearchExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showSearch
-      </label>
+      </Checkbox>
       <Cascader options={branches} showSearch={enabled} />
     </>
   );
@@ -97,10 +96,9 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <Cascader options={branches} disabled={enabled} />
     </>
   );
@@ -110,10 +108,9 @@ export function AllowClearExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         allowClear
-      </label>
+      </Checkbox>
       <Cascader options={branches} defaultValue={['studio', 'orion']} allowClear={enabled} />
     </>
   );
@@ -124,16 +121,14 @@ export function SizeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        size{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="size"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Cascader options={branches} size={choices[choice]} />
     </>
   );
@@ -144,16 +139,14 @@ export function StatusExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        status{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="status"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Cascader options={branches} status={choices[choice]} />
     </>
   );
@@ -175,9 +168,9 @@ export function OpenExample() {
   const [shown, setShown] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Open / close
-      </button>
+      </Button>
       <Cascader options={branches} onOpenChange={setShown} open={shown} />
     </>
   );
@@ -211,16 +204,14 @@ export function PlacementExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        placement{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="placement"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Cascader options={branches} placement={choices[choice]} />
     </>
   );

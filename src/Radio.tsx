@@ -1,4 +1,4 @@
-import { forwardRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useId, useState, type AriaAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 import './styles/theme.css';
 import './styles/radio.css';
 import { cx } from './utils';
@@ -9,7 +9,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio({ c
 });
 
 export interface RadioOption { label: ReactNode; value: string; disabled?: boolean }
-export interface RadioGroupProps {
+export interface RadioGroupProps extends Pick<AriaAttributes, 'aria-label' | 'aria-labelledby'> {
   options: RadioOption[];
   value?: string;
   defaultValue?: string;
@@ -19,8 +19,9 @@ export interface RadioGroupProps {
   className?: string;
 }
 
-export function RadioGroup({ options, value, defaultValue, onChange, name, disabled, className }: RadioGroupProps) {
+export function RadioGroup({ options, value, defaultValue, onChange, name, disabled, className, ...aria }: RadioGroupProps) {
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+  const generatedName = useId();
   const selectedValue = value ?? uncontrolledValue;
-  return <div className={cx('at-choice-group', className)} role="radiogroup">{options.map((option) => <Radio key={option.value} name={name} value={option.value} checked={selectedValue === option.value} disabled={disabled || option.disabled} onChange={() => { if (value == null) setUncontrolledValue(option.value); onChange?.(option.value); }}>{option.label}</Radio>)}</div>;
+  return <div className={cx('at-choice-group', className)} role="radiogroup" {...aria}>{options.map((option) => <Radio key={option.value} name={name ?? generatedName} value={option.value} checked={selectedValue === option.value} disabled={disabled || option.disabled} onChange={() => { if (value == null) setUncontrolledValue(option.value); onChange?.(option.value); }}>{option.label}</Radio>)}</div>;
 }

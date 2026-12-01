@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Upload } from '../../src/entries/upload';
 
 export function AcceptExample() {
@@ -9,10 +10,9 @@ export function MultipleExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         multiple
-      </label>
+      </Checkbox>
       <Upload multiple={enabled} />
     </>
   );
@@ -22,10 +22,9 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <Upload disabled={enabled} />
     </>
   );

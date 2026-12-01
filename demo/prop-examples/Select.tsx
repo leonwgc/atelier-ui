@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Select, type SelectValue } from '../../src/entries/select';
 
 const options = [
@@ -16,16 +18,14 @@ export function SizeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        size{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="size"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Select options={options} size={choices[choice]} />
     </>
   );
@@ -36,16 +36,14 @@ export function StatusExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        status{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="status"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Select options={options} status={choices[choice]} />
     </>
   );
@@ -71,10 +69,9 @@ export function SearchableExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         searchable
-      </label>
+      </Checkbox>
       <Select options={options} searchable={enabled} />
     </>
   );
@@ -84,10 +81,9 @@ export function MultipleExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         multiple
-      </label>
+      </Checkbox>
       <Select options={options} multiple={enabled} />
     </>
   );
@@ -97,10 +93,9 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <Select options={options} disabled={enabled} />
     </>
   );
@@ -110,10 +105,9 @@ export function AllowClearExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         allowClear
-      </label>
+      </Checkbox>
       <Select options={options} defaultValue="orion" allowClear={enabled} />
     </>
   );
@@ -178,9 +172,9 @@ export function OpenExample() {
   const [shown, setShown] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Open / close
-      </button>
+      </Button>
       <Select options={options} onOpenChange={setShown} open={shown} />
     </>
   );
@@ -190,10 +184,9 @@ export function DefaultOpenExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         defaultOpen
-      </label>
+      </Checkbox>
       <Select options={options} defaultOpen={enabled} />
     </>
   );
@@ -227,16 +220,14 @@ export function PlacementExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        placement{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="placement"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Select options={options} placement={choices[choice]} />
     </>
   );
@@ -259,10 +250,9 @@ export function PopupMatchSelectWidthExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         popupMatchSelectWidth
-      </label>
+      </Checkbox>
       <Select options={options} popupMatchSelectWidth={enabled} />
     </>
   );

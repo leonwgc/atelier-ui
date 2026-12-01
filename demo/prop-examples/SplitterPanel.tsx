@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { SplitterPanel, Splitter } from '../../src/entries/splitter';
 
 export function SizeExample() {
@@ -41,10 +42,9 @@ export function ResizableExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         resizable
-      </label>
+      </Checkbox>
       <Splitter>
         <SplitterPanel resizable={enabled}>Aurora Studio</SplitterPanel>
         <SplitterPanel>Orion</SplitterPanel>

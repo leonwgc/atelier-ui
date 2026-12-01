@@ -1,8 +1,9 @@
+import { Input } from '../../src/entries/input';
 import { FormProvider, useForm, useFormContext } from '../../src/entries/form';
 
 function StudioField() {
   const form = useFormContext<{ studio: string }>();
-  return <input aria-label="Studio" {...form.register('studio')} />;
+  return <Input label="Studio" {...form.register('studio')} />;
 }
 
 export function ControlExample() {

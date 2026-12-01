@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
 import { ConfigProvider } from '../../src/entries/config-provider';
 import { Pagination } from '../../src/entries/pagination';
 import { Button } from '../../src/entries/button';
@@ -9,16 +10,14 @@ export function ColorSchemeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        colorScheme{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="colorScheme"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <ConfigProvider colorScheme={choices[choice]}>
         <Button variant="primary">Aurora</Button>
       </ConfigProvider>
@@ -56,16 +55,14 @@ export function DirectionExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        direction{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="direction"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <ConfigProvider direction={choices[choice]}>
         <Pagination current={page} pageSize={10} total={24} onChange={setPage} />
       </ConfigProvider>
@@ -78,16 +75,14 @@ export function SizeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        size{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="size"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <ConfigProvider size={choices[choice]}>
         <Button>Studio</Button>
       </ConfigProvider>

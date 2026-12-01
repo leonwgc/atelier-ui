@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Transition } from '../../src/entries/transition';
 
 export function ChildrenExample() {
   const [shown, setShown] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <Transition in={shown}>
         <strong>Aurora Studio</strong>
       </Transition>
@@ -19,9 +22,9 @@ export function InExample() {
   const [shown, setShown] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <Transition in={shown}>Aurora Studio</Transition>
     </>
   );
@@ -31,9 +34,9 @@ export function TimeoutExample() {
   const [shown, setShown] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <Transition in={shown} timeout={900}>
         Aurora Studio
       </Transition>
@@ -46,13 +49,12 @@ export function AppearExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         appear
-      </label>
+      </Checkbox>
       <Transition in={shown} appear={enabled}>
         Aurora Studio
       </Transition>
@@ -65,13 +67,12 @@ export function MountOnEnterExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         mountOnEnter
-      </label>
+      </Checkbox>
       <Transition in={shown} mountOnEnter={enabled}>
         Aurora Studio
       </Transition>
@@ -84,13 +85,12 @@ export function UnmountOnExitExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         unmountOnExit
-      </label>
+      </Checkbox>
       <Transition in={shown} unmountOnExit={enabled}>
         Aurora Studio
       </Transition>
@@ -104,19 +104,17 @@ export function AnimationExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
-      <label>
-        animation{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      </Button>
+      <Select
+        className="prop-demo__choice"
+        label="animation"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Transition in={shown} animation={choices[choice]}>
         Aurora Studio
       </Transition>
@@ -128,9 +126,9 @@ export function ClassNamesExample() {
   const [shown, setShown] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <style>{'.studio-accent { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Transition in={shown} classNames={{ entered: 'studio-accent' }}>
         Aurora Studio
@@ -143,9 +141,9 @@ export function ExitExample() {
   const [shown, setShown] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <Transition in={shown} exit={<em>Closing…</em>}>
         Aurora Studio
       </Transition>
@@ -158,9 +156,9 @@ export function OnEnterExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <Transition in={shown} onEnter={() => setResult('onEnter')}>
         Aurora Studio
       </Transition>
@@ -174,9 +172,9 @@ export function OnEnteredExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <Transition in={shown} onEntered={() => setResult('onEntered')}>
         Aurora Studio
       </Transition>
@@ -190,9 +188,9 @@ export function OnExitExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <Transition in={shown} onExit={() => setResult('onExit')}>
         Aurora Studio
       </Transition>
@@ -206,9 +204,9 @@ export function OnExitedExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <Transition in={shown} onExited={() => setResult('onExited')}>
         Aurora Studio
       </Transition>
@@ -221,9 +219,9 @@ export function ChildrenClassNameExample() {
   const [shown, setShown] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Toggle
-      </button>
+      </Button>
       <style>{'.studio-accent { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Transition in={shown} childrenClassName="studio-accent">
         Aurora Studio

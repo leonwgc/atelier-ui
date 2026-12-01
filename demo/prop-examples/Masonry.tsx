@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Masonry } from '../../src/entries/masonry';
 
 const projects = Array.from({ length: 32 }, (_, index) => ({ id: index + 1, name: `Studio ${index + 1}` }));
@@ -60,10 +61,9 @@ export function SequentialExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         sequential
-      </label>
+      </Checkbox>
       <Masonry items={projects} renderItem={(project) => project.name} columns={3} sequential={enabled} />
     </>
   );

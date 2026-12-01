@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Menu } from '../../src/entries/menu';
 
 const items = [
@@ -15,16 +17,14 @@ export function ModeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        mode{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="mode"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Menu items={items} mode={choices[choice]} />
     </>
   );
@@ -72,10 +72,9 @@ export function CollapsedExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         collapsed
-      </label>
+      </Checkbox>
       <Menu items={items} collapsed={enabled} />
     </>
   );
@@ -86,16 +85,14 @@ export function ThemeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        theme{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="theme"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Menu items={items} theme={choices[choice]} />
     </>
   );
@@ -109,10 +106,9 @@ export function SelectableExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         selectable
-      </label>
+      </Checkbox>
       <Menu items={items} selectable={enabled} />
     </>
   );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
 import { Image } from '../../src/entries/image';
 
 const swatch =
@@ -44,16 +45,14 @@ export function FitExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        fit{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="fit"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Image src={swatch} alt="Violet swatch" width={100} height={100} fit={choices[choice]} />
     </>
   );

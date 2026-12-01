@@ -32,21 +32,20 @@
 }
 
 .animation-demo__card {
-  display: grid;
-  box-sizing: border-box;
   width: min(100%, 420px);
   min-width: 0;
-  min-height: 150px;
-  gap: 12px;
-  padding: 24px;
-  border: 1px solid var(--at-color-border);
-  border-radius: var(--at-radius-md);
-  background: var(--at-color-surface);
-  color: var(--at-color-text);
   box-shadow: var(--at-shadow-sm);
 }
+.animation-demo__card > .at-card__body {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  min-height: 150px;
+  box-sizing: border-box;
+  padding: 24px;
+}
 
-.animation-demo__card > strong {
+.animation-demo__card strong {
   font-size: 22px;
   line-height: 1.35;
 }
@@ -64,15 +63,6 @@
   color: var(--at-color-subtle);
 }
 
-.animation-demo__badge {
-  width: fit-content;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--at-color-primary-soft);
-  color: var(--at-color-primary);
-  font-size: 12px;
-  font-weight: 600;
-}
 
 .animation-demo__effect {
   border-radius: var(--at-radius-md);
@@ -210,16 +200,6 @@
   color: var(--at-color-subtle);
 }
 
-.animation-demo__avatar {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--at-color-primary-soft);
-  color: var(--at-color-primary);
-  font-weight: 600;
-}
 
 .animation-demo__member > small {
   margin-top: auto;
@@ -305,12 +285,12 @@
     padding: 16px;
   }
 
-  .animation-demo__card,
+  .animation-demo__card > .at-card__body,
   .animation-demo__member {
     padding: 18px;
   }
 
-  .animation-demo__card > strong {
+  .animation-demo__card strong {
     font-size: 20px;
   }
 }

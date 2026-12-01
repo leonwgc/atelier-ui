@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Tree } from '../../src/entries/tree';
 
 const branches = [
@@ -20,10 +21,9 @@ export function CheckableExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         checkable
-      </label>
+      </Checkbox>
       <Tree treeData={branches} defaultExpandAll checkable={enabled} />
     </>
   );
@@ -33,10 +33,9 @@ export function CheckStrictlyExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         checkStrictly
-      </label>
+      </Checkbox>
       <Tree treeData={branches} checkable defaultExpandAll checkStrictly={enabled} />
     </>
   );
@@ -46,10 +45,9 @@ export function SelectableExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         selectable
-      </label>
+      </Checkbox>
       <Tree treeData={branches} defaultExpandAll selectable={enabled} />
     </>
   );
@@ -59,10 +57,9 @@ export function MultipleExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         multiple
-      </label>
+      </Checkbox>
       <Tree treeData={branches} defaultExpandAll multiple={enabled} />
     </>
   );
@@ -81,10 +78,9 @@ export function DefaultExpandAllExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         defaultExpandAll
-      </label>
+      </Checkbox>
       <Tree treeData={branches} defaultExpandAll={enabled} />
     </>
   );
@@ -147,10 +143,9 @@ export function ShowLineExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showLine
-      </label>
+      </Checkbox>
       <Tree treeData={branches} defaultExpandAll showLine={enabled} />
     </>
   );
@@ -160,10 +155,9 @@ export function ShowIconExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showIcon
-      </label>
+      </Checkbox>
       <Tree treeData={branches} defaultExpandAll showIcon={enabled} />
     </>
   );
@@ -212,10 +206,9 @@ export function BlockNodeExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         blockNode
-      </label>
+      </Checkbox>
       <Tree treeData={branches} defaultExpandAll blockNode={enabled} />
     </>
   );

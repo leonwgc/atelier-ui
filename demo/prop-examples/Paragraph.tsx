@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Paragraph } from '../../src/entries/typography';
 
 export function TypeExample() {
@@ -6,16 +8,14 @@ export function TypeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        type{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="type"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Paragraph type={choices[choice]}>Aurora Studio</Paragraph>
     </>
   );
@@ -25,10 +25,9 @@ export function StrongExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         strong
-      </label>
+      </Checkbox>
       <Paragraph strong={enabled}>Aurora Studio</Paragraph>
     </>
   );
@@ -38,10 +37,9 @@ export function ItalicExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         italic
-      </label>
+      </Checkbox>
       <Paragraph italic={enabled}>Aurora Studio</Paragraph>
     </>
   );
@@ -51,10 +49,9 @@ export function UnderlineExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         underline
-      </label>
+      </Checkbox>
       <Paragraph underline={enabled}>Aurora Studio</Paragraph>
     </>
   );
@@ -64,10 +61,9 @@ export function DeleteExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         delete
-      </label>
+      </Checkbox>
       <Paragraph delete={enabled}>Aurora Studio</Paragraph>
     </>
   );
@@ -77,10 +73,9 @@ export function CodeExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         code
-      </label>
+      </Checkbox>
       <Paragraph code={enabled}>Aurora Studio</Paragraph>
     </>
   );
@@ -90,10 +85,9 @@ export function MarkExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         mark
-      </label>
+      </Checkbox>
       <Paragraph mark={enabled}>Aurora Studio</Paragraph>
     </>
   );
@@ -103,10 +97,9 @@ export function KeyboardExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         keyboard
-      </label>
+      </Checkbox>
       <Paragraph keyboard={enabled}>Aurora Studio</Paragraph>
     </>
   );
@@ -116,10 +109,9 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <Paragraph disabled={enabled}>Aurora Studio</Paragraph>
     </>
   );

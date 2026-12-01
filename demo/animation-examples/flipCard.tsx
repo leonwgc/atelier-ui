@@ -1,3 +1,4 @@
+import { Avatar } from '../../src/entries/avatar';
 import { useDemoLocale } from '../locale';
 import { useState } from 'react';
 import { Button } from '../../src/entries/button';
@@ -26,7 +27,7 @@ export default function Example() {
         front={
           <article className="animation-demo__member">
             <span className="animation-demo__side">{dt("正面 / PROFILE")}</span>
-            <span className="animation-demo__avatar" aria-hidden="true">AM</span>
+            <Avatar name="Alex Morgan" size="lg" aria-hidden="true" />
             <strong>Alex Morgan</strong>
             <span>{dt("产品设计师")}</span>
             <small>{dt("翻转卡片，查看成员详情 →")}</small>

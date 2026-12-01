@@ -27,7 +27,6 @@ const navigation: Array<{ id: PageId; title: string; icon: string; group: string
   { id: 'buttons', title: 'Button 按钮', icon: '◉', group: '基础组件' },
   { id: 'card', title: 'Card 卡片', icon: '▢', group: '基础组件' },
   { id: 'inputs', title: 'Input 输入', icon: '▤', group: '数据录入' },
-  { id: 'selection', title: '选择组件', icon: '☑', group: '数据录入' },
   ...dataEntryPages.map(({ id, title, icon, group }) => ({ id, title, icon, group })),
   { id: 'feedback', title: 'Modal 弹窗', icon: '▣', group: '反馈组件' },
   { id: 'alert', title: 'Alert 提示', icon: 'ⓘ', group: '反馈组件' },
@@ -57,6 +56,7 @@ const navigation: Array<{ id: PageId; title: string; icon: string; group: string
 
 function readPage(): PageId {
   const id = window.location.hash.slice(2);
+  if (id === 'selection') return 'selection';
   return navigation.find((item) => item.id === id)?.id ?? 'overview';
 }
 
@@ -76,7 +76,7 @@ function App() {
   const searchOriginRef = useRef<HTMLElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
-  const currentPage = localizedNavigation.find((item) => item.id === page)!;
+  const currentTitle = page === 'selection' ? dt('选择组件') : localizedNavigation.find(item => item.id === page)?.title;
   const groups = [...new Set(localizedNavigation.map((item) => item.group))];
   const searchResults = useMemo(() => {
     const query = searchQuery.trim().toLocaleLowerCase();
@@ -174,7 +174,7 @@ function App() {
             <path d={sidebarCollapsed ? 'M6 4l4 4-4 4' : 'M10 4L6 8l4 4'} />
           </svg>
         </button>
-        <button className="mobile-menu" type="button" aria-expanded={mobileMenu} aria-label={mobileMenu ? dt("关闭导航") : dt("打开导航")} onClick={() => { setSidebarCollapsed(false); setMobileMenu((open) => !open); }}>☰</button><div className="breadcrumbs"><span>{dt("组件手册")}</span><span className="crumb-separator">/</span><strong>{currentPage.title}</strong></div><div className="topbar__right"><div className="language-switch" role="group" aria-label={locale === 'zh-CN' ? '文档语言' : 'Documentation language'}>
+        <button className="mobile-menu" type="button" aria-expanded={mobileMenu} aria-label={mobileMenu ? dt("关闭导航") : dt("打开导航")} onClick={() => { setSidebarCollapsed(false); setMobileMenu((open) => !open); }}>☰</button><div className="breadcrumbs"><span>{dt("组件手册")}</span><span className="crumb-separator">/</span><strong>{currentTitle}</strong></div><div className="topbar__right"><div className="language-switch" role="group" aria-label={locale === 'zh-CN' ? '文档语言' : 'Documentation language'}>
         <button type="button" lang="zh-CN" aria-pressed={locale === 'zh-CN'} onClick={() => setLocale('zh-CN')}>中文</button>
         <button type="button" lang="en-US" aria-pressed={locale === 'en-US'} onClick={() => setLocale('en-US')}>English</button>
       </div><ThemeToggle /><button ref={searchButtonRef} className="search-trigger" type="button" onClick={() => { searchOriginRef.current = searchButtonRef.current; setSearchQuery(''); setActiveResult(0); setSearchOpen(true); }} aria-label={dt("全局搜索，Command 加 K")}><span aria-hidden="true">⌕</span><kbd>⌘ K</kbd></button></div></header>
@@ -330,12 +330,12 @@ export function CreateWorkspace() {
             ]}
             {...form.register(\`members.\${index}.role\`)}
           />
-          <button type="button" onClick={() => members.remove(index)}>移除成员</button>
+          <Button size="sm" type="button" onClick={() => members.remove(index)}>移除成员</Button>
         </div>
       ))}
-      <button type="button" onClick={() => members.append({ name: '', role: 'Member' })}>
+      <Button size="sm" type="button" onClick={() => members.append({ name: '', role: 'Member' })}>
         添加成员
-      </button>
+      </Button>
       <Button type="submit" variant="primary" loading={form.formState.isSubmitting}>
         创建工作区
       </Button>
@@ -1083,7 +1083,7 @@ function Overview({ onNavigate }: { onNavigate: (page: PageId) => void }) {
       <div className="hero__copy"><div className="hero__kicker"><span>✦</span> A small system for thoughtful products</div><h1>{dt("好组件，")}<em>{dt("让界面")}<br />{dt("自然发生。")}</em></h1><p>{dt("一套从零构建的 React 组件库。清晰的 API、克制的视觉与灵活的 Hooks，让产品界面从基础到细节都恰到好处。")}</p><div className="hero__actions"><Button variant="primary" onClick={() => onNavigate('form')}>{dt("探索 Form Hooks")}<span>↗</span></Button><Button onClick={() => onNavigate('buttons')}>{dt("浏览基础组件")}</Button></div><div className="hero__meta"><span><b className="meta-dot meta-dot--purple" /> React 18</span><span><b className="meta-dot meta-dot--green" /> TypeScript</span><span><b className="meta-dot meta-dot--orange" /> CSS Variables</span></div></div>
       <div className="hero-art" aria-label={dt("组件库示例卡片")}><div className="hero-art__halo" /><div className="floating-chip floating-chip--top"><i>✦</i> Thoughtful by design</div><div className="hero-card"><div className="hero-card__top"><span className="hero-card__tag">NEW PROJECT</span><span className="hero-card__more">···</span></div><div className="hero-card__title">Create a workspace</div><div className="hero-card__sub">Tell us a little about your team.</div><div className="mock-label">Workspace name</div><div className="mock-input"><span>✳</span> Northstar Studio</div><div className="mock-label mock-label--spaced">Plan</div><div className="mock-select"><span className="mock-avatar">✦</span><span><b>Studio</b><small>For growing teams</small></span><span className="mock-check">✓</span></div><div className="mock-footer"><span>Step 1 of 3</span><Button variant="primary" size="sm">Continue <span>→</span></Button></div></div><div className="floating-chip floating-chip--bottom"><span className="avatar-stack"><i>J</i><i>M</i><i>A</i></span> Built for real work</div><span className="hero-art__star hero-art__star--one">✳</span><span className="hero-art__star hero-art__star--two">✦</span></div>
     </section>
-    <section className="stats-strip"><div><strong>94</strong><span>{dt("公开组件模块")}</span></div><i /><div><strong>01</strong><span>{dt("灵活的表单 Hooks")}</span></div><i /><div><strong>100<span>%</span></strong><span>{dt("TypeScript 类型支持")}</span></div><i /><div><strong>CSS</strong><span>{dt("变量驱动的主题系统")}</span></div></section>
+    <section className="stats-strip"><div><strong>96</strong><span>{dt("公开组件模块")}</span></div><i /><div><strong>01</strong><span>{dt("灵活的表单 Hooks")}</span></div><i /><div><strong>100<span>%</span></strong><span>{dt("TypeScript 类型支持")}</span></div><i /><div><strong>CSS</strong><span>{dt("变量驱动的主题系统")}</span></div></section>
     <div className="section-intro"><div><div className="eyebrow"><span className="eyebrow__dot" /> COMPONENT LIBRARY</div><h2>{dt("从基础控件，到完整体验")}</h2><p>{dt("每个组件都经过精心设计，准备好成为你产品的一部分。")}</p></div><span className="section-index">01 — 04</span></div>
     <div className="overview-grid">
       <OverviewTile index="01" title="Form Hooks" subtitle={dt("灵活管理表单状态")} color="lavender" icon="⌘" onClick={() => onNavigate('form')}><div className="tile-form-preview"><div className="tile-form-preview__label">{dt("项目名称")}<i>*</i></div><div className="tile-form-preview__input">Aurora workspace <span>⌁</span></div><div className="tile-form-preview__hint">{dt("名称清晰，团队更易找到")}</div></div><span className="tile-tag">useForm · Controller · useFieldArray</span></OverviewTile>
@@ -1122,9 +1122,9 @@ function FormPage() {
         <div className="form-preview-heading"><span className="form-preview-icon">✳</span><div><h4>{dt("创建你的工作区")}</h4><p>{dt("邀请团队成员，一起开始协作。")}</p></div></div>
         <div className="form-fields-grid"><Input label={dt("工作区名称")} placeholder={dt("例如：Northstar Studio")} error={form.formState.errors.workspace?.message} {...form.register('workspace', { required: dt("请输入工作区名称"), minLength: { value: 3, message: dt("至少输入 3 个字符") } })} /><Input label={dt("工作邮箱")} placeholder="you@company.com" type="email" error={form.formState.errors.email?.message} {...form.register('email', { required: dt("请输入工作邮箱"), pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: dt("请输入有效的邮箱地址") } })} /></div>
         <Controller control={form.control} name="plan" render={({ field }) => <Select label={dt("选择套餐")} value={String(field.value ?? '')} onChange={(value) => field.onChange(value)} onBlur={field.onBlur} options={[{ label: dt("Starter · 个人项目"), value: 'starter' }, { label: dt("Studio · 成长团队"), value: 'studio' }, { label: dt("Enterprise · 大型组织"), value: 'enterprise' }]} />} />
-        <div className="dynamic-members"><div className="dynamic-members__top"><div><label className="at-field__label">{dt("团队成员")}</label><span>{dt("添加一起协作的伙伴")}</span></div><Button size="sm" onClick={() => members.append({ name: '', role: 'Member' })}>{dt("＋ 添加成员")}</Button></div>{members.fields.map((member, index) => <div className="member-row" key={member.id}><Input aria-label={dt("成员 {0} 姓名", { 0: index + 1 })} placeholder={dt("姓名")} {...form.register(`members.${index}.name`)} /><Select aria-label={dt("成员 {0} 角色", { 0: index + 1 })} options={[{ label: dt("管理员"), value: 'Admin' }, { label: dt("成员"), value: 'Member' }, { label: dt("访客"), value: 'Guest' }]} {...form.register(`members.${index}.role`)} /><button type="button" className="remove-member" aria-label={dt("移除成员")} onClick={() => members.remove(index)}>×</button></div>)}</div>
+        <div className="dynamic-members"><div className="dynamic-members__top"><div><label className="at-field__label">{dt("团队成员")}</label><span>{dt("添加一起协作的伙伴")}</span></div><Button size="sm" onClick={() => members.append({ name: '', role: 'Member' })}>{dt("＋ 添加成员")}</Button></div>{members.fields.map((member, index) => <div className="member-row" key={member.id}><Input aria-label={dt("成员 {0} 姓名", { 0: index + 1 })} placeholder={dt("姓名")} {...form.register(`members.${index}.name`)} /><Select aria-label={dt("成员 {0} 角色", { 0: index + 1 })} options={[{ label: dt("管理员"), value: 'Admin' }, { label: dt("成员"), value: 'Member' }, { label: dt("访客"), value: 'Guest' }]} {...form.register(`members.${index}.role`)} /><Button size="sm" type="button" className="remove-member" aria-label={dt("移除成员")} onClick={() => members.remove(index)}>×</Button></div>)}</div>
         <div className="form-preview-footer"><Checkbox {...form.register('updates')}>{dt("接收产品更新和团队灵感")}</Checkbox><Button type="submit" variant="primary" loading={form.formState.isSubmitting}>{dt("创建工作区")}<span>→</span></Button></div>
-      </form><aside className="form-state-panel"><div className="state-panel__title"><span>LIVE STATE</span><i /></div><div className="state-row"><span>{dt("当前套餐")}</span><b>{String(watchedPlan ?? '—')}</b></div><div className="state-row"><span>{dt("表单状态")}</span><b className={form.formState.isDirty ? 'state-value--active' : ''}>{form.formState.isDirty ? dt("已修改") : dt("初始状态")}</b></div><div className="state-row"><span>{dt("校验状态")}</span><b>{form.formState.isValid ? dt("无错误") : dt("{0} 个错误", { 0: Object.keys(form.formState.errors).length })}</b></div><div className="state-json"><span>formState</span><code>{`{\n  isDirty: ${form.formState.isDirty},\n  isSubmitting: ${form.formState.isSubmitting},\n  submitCount: ${form.formState.submitCount}\n}`}</code></div><button type="button" className="reset-link" onClick={() => form.reset()}>{dt("↺ 重置所有字段")}</button></aside></div>
+      </form><aside className="form-state-panel"><div className="state-panel__title"><span>LIVE STATE</span><i /></div><div className="state-row"><span>{dt("当前套餐")}</span><b>{String(watchedPlan ?? '—')}</b></div><div className="state-row"><span>{dt("表单状态")}</span><b className={form.formState.isDirty ? 'state-value--active' : ''}>{form.formState.isDirty ? dt("已修改") : dt("初始状态")}</b></div><div className="state-row"><span>{dt("校验状态")}</span><b>{form.formState.isValid ? dt("无错误") : dt("{0} 个错误", { 0: Object.keys(form.formState.errors).length })}</b></div><div className="state-json"><span>formState</span><code>{`{\n  isDirty: ${form.formState.isDirty},\n  isSubmitting: ${form.formState.isSubmitting},\n  submitCount: ${form.formState.submitCount}\n}`}</code></div><Button size="sm" type="button" className="reset-link" onClick={() => form.reset()}>{dt("↺ 重置所有字段")}</Button></aside></div>
     </ExampleCard>
     <div className="section-heading-row" id="form-api"><div><div className="eyebrow"><span className="eyebrow__dot" /> CORE API</div><h2>{dt("让表单状态有迹可循")}</h2></div><span className="section-index">01 — 03</span></div>
     <div className="api-grid"><ApiCard title="useForm" text={dt("创建并配置表单实例，返回字段注册、提交处理和状态控制方法。")} tags={['register', 'handleSubmit', 'reset', 'trigger']} /><ApiCard title="Controller" text={dt("连接 Select 等受控组件，统一提供 value、onChange、onBlur 与字段状态。")} tags={['field', 'fieldState', 'formState']} /><ApiCard title="useFieldArray" text={dt("管理动态增删的字段数组，并提供 append、remove、move 等操作。")} tags={['append', 'remove', 'move', 'replace']} /></div>

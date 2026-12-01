@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Drawer } from '../../src/entries/drawer';
 
 export function OpenExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Drawer title="Projects" open={open} onClose={() => setOpen(false)}>
         Aurora Studio
       </Drawer>
@@ -19,9 +22,9 @@ export function TitleExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Drawer title="Project settings" open={open} onClose={() => setOpen(false)}>
         Aurora Studio
       </Drawer>
@@ -34,9 +37,9 @@ export function OnCloseExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Drawer
         title="Projects"
         open={open}
@@ -58,19 +61,17 @@ export function PlacementExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <label>
-        placement{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      </Button>
+      <Select
+        className="prop-demo__choice"
+        label="placement"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Drawer title="Projects" open={open} onClose={() => setOpen(false)} placement={choices[choice]}>
         Aurora Studio
       </Drawer>
@@ -82,9 +83,9 @@ export function WidthExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Drawer title="Projects" open={open} onClose={() => setOpen(false)} width={320}>
         Aurora Studio
       </Drawer>
@@ -97,13 +98,12 @@ export function MaskClosableExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         maskClosable
-      </label>
+      </Checkbox>
       <Drawer title="Projects" open={open} onClose={() => setOpen(false)} maskClosable={enabled}>
         Aurora Studio
       </Drawer>
@@ -116,13 +116,12 @@ export function CloseOnEscapeExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         closeOnEscape
-      </label>
+      </Checkbox>
       <Drawer title="Projects" open={open} onClose={() => setOpen(false)} closeOnEscape={enabled}>
         Aurora Studio
       </Drawer>
@@ -134,9 +133,9 @@ export function ChildrenExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Drawer title="Projects" open={open} onClose={() => setOpen(false)}>
         <strong>Aurora Studio</strong>
       </Drawer>

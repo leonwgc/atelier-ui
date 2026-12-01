@@ -1,7 +1,7 @@
 import { useDemoLocale, translateDemoValue } from './locale';
 import { useRef, useState, type ReactNode } from 'react';
 import {
-  Avatar, Button, Calendar, Carousel, Countdown, Image, ImagePreviewGroup, Link, List, ListItem, ListItemMeta, Listy, Masonry, Paragraph, QRCode, Splitter, SplitterPanel, Statistic, Tag, Text, Title, Tree, Typography, Watermark,
+  Avatar, Button, Card, Calendar, Carousel, Countdown, Input, Image, ImagePreviewGroup, Link, List, ListItem, ListItemMeta, Listy, Masonry, Paragraph, QRCode, Splitter, SplitterPanel, Statistic, Tag, Text, Title, Tree, Typography, Watermark,
   type CarouselRef, type ListyRef, type QRCodeStatus, type TreeNode,
 } from '../src';
 import { ApiTable, ExampleCard, PageHeading } from './shared';
@@ -79,7 +79,7 @@ function CarouselDemo() {
   const [current, setCurrent] = useState(0);
   return <div className="demo-stack" style={{ display: 'grid', gap: 18 }}>
     <Carousel ref={ref} autoplay arrows aspectRatio={16 / 7} onChange={setCurrent} style={{ maxWidth: 640 }}>
-      {covers.map((cover, index) => <img key={cover} src={cover} alt={dt("幻灯片 {0}", { 0: index + 1 })} />)}
+      {covers.map((cover, index) => <Image preview={false} rounded={false} draggable={false} width="100%" height="100%" key={cover} src={cover} alt={dt("幻灯片 {0}", { 0: index + 1 })} />)}
     </Carousel>
     <div className="component-row">
       <Button size="sm" onClick={() => ref.current?.prev()}>{dt("上一张")}</Button>
@@ -139,7 +139,7 @@ function TreeDemo() {
       <span className="demo-hint">{dt("已勾选：")}{checked.join(', ') || dt("无")}</span>
     </div>
     <div className="demo-tree-frame">
-      <input className="demo-plain-input" placeholder={dt("搜索节点…")} value={filter} onChange={(event) => setFilter(event.target.value)} aria-label={dt("搜索树节点")} />
+      <Input placeholder={dt("搜索节点…")} value={filter} onChange={(event) => setFilter(event.target.value)} aria-label={dt("搜索树节点")} />
       <Tree treeData={lazyData} showLine showIcon icon={(_, state) => <span aria-hidden="true">{state.leaf ? '📄' : state.expanded ? '📂' : '📁'}</span>} filterValue={filter} loadData={loadData} defaultExpandedKeys={['design']} blockNode label={dt("文件树（连线 + 异步加载）")} />
     </div>
   </div>;
@@ -167,7 +167,7 @@ function ListDemo() {
       footer={dt("共 {0} 人", { 0: members.length })}
       loading={loading}
       pagination={{ pageSize: 3 }}
-      renderItem={(member) => <ListItem actions={[<button key="edit" type="button">{dt("编辑")}</button>, <button key="remove" type="button">{dt("移除")}</button>]} extra={<Tag>{member.role}</Tag>}>
+      renderItem={(member) => <ListItem actions={[<Button size="sm" key="edit" type="button">{dt("编辑")}</Button>, <Button size="sm" key="remove" type="button">{dt("移除")}</Button>]} extra={<Tag>{member.role}</Tag>}>
         <ListItemMeta avatar={<Avatar name={member.name} />} title={member.name} description={member.email} />
       </ListItem>}
     />
@@ -201,7 +201,7 @@ function MasonryDemo() {
       <Button size="sm" onClick={() => setCards((list) => [...list, { id: list.length + 1, height: 80 + ((list.length * 53) % 120), color: covers[list.length % covers.length] }])}>{dt("添加卡片")}</Button>
       <Button size="sm" onClick={() => setCards((list) => list.slice(0, -1))} disabled={cards.length === 0}>{dt("移除最后一张")}</Button>
     </div>
-    <Masonry dataSource={cards} itemKey={(card) => card.id} columns={{ 0: 1, 480: 2, 760: 3 }} gap={14} renderItem={(card) => <div className="demo-masonry-card" style={{ height: card.height, backgroundImage: `url(${card.color})` }}><span>{dt("卡片")}{card.id}</span></div>} />
+    <Masonry dataSource={cards} itemKey={(card) => card.id} columns={{ 0: 1, 480: 2, 760: 3 }} gap={14} renderItem={(card) => <Card className="demo-masonry-card" style={{ height: card.height, backgroundImage: `url(${card.color})` }}><span>{dt("卡片")}{card.id}</span></Card>} />
   </div>;
 }
 
@@ -211,7 +211,7 @@ function QRCodeDemo() {
   const [status, setStatus] = useState<QRCodeStatus>('active');
   const [text, setText] = useState('https://atelier.design/invite/team-aurora');
   return <div className="demo-stack" style={{ display: 'grid', gap: 16 }}>
-    <input className="demo-plain-input" style={{ maxWidth: 420 }} value={text} onChange={(event) => setText(event.target.value)} aria-label={dt("二维码内容")} />
+    <Input style={{ maxWidth: 420 }} value={text} onChange={(event) => setText(event.target.value)} aria-label={dt("二维码内容")} />
     <div className="component-row" style={{ gap: 20, alignItems: 'flex-start' }}>
       <QRCode value={text} />
       <QRCode value={text} icon={covers[0]} size={160} color="#685cf6" />
@@ -229,7 +229,7 @@ function WatermarkDemo() {
 
   const [text, setText] = useState(dt("Atelier · 内部预览"));
   return <div className="demo-stack" style={{ display: 'grid', gap: 14 }}>
-    <input className="demo-plain-input" style={{ maxWidth: 320 }} value={text} onChange={(event) => setText(event.target.value)} aria-label={dt("水印文字")} />
+    <Input style={{ maxWidth: 320 }} value={text} onChange={(event) => setText(event.target.value)} aria-label={dt("水印文字")} />
     <Watermark content={[text, 'lin@atelier.design']} font={{ color: 'rgba(104, 92, 246, 0.16)', fontSize: 14 }} gap={[80, 70]}>
       <div className="demo-watermark-body">
         <Title level={4}>{dt("项目设置")}</Title>
@@ -319,6 +319,8 @@ export function Gallery({ covers }: { covers: string[] }) {
   {
     id: 'carousel', title: 'Carousel 走马灯', icon: '▭', group: '数据展示', eyebrow: 'DATA DISPLAY', badge: 'Carousel', description: '滑动 / 淡入两种切换效果，支持自动播放（悬停暂停）、拖拽、箭头、指示点位置与命令式控制。',
     examples: [{ title: '自动播放、拖拽、淡入与非循环', preview: <CarouselDemo />, code: `import { useRef } from 'react';
+import { Button } from 'atelier-ui/button';
+import { Image } from 'atelier-ui/image';
 import { Carousel, type CarouselRef } from 'atelier-ui/carousel';
 
 export function Banner({ covers }: { covers: string[] }) {
@@ -326,9 +328,9 @@ export function Banner({ covers }: { covers: string[] }) {
   return (
     <>
       <Carousel ref={ref} autoplay arrows aspectRatio={16 / 7} onChange={(index) => console.log(index)}>
-        {covers.map((cover) => <img key={cover} src={cover} alt="" />)}
+        {covers.map((cover) => <Image preview={false} rounded={false} draggable={false} width="100%" height="100%" key={cover} src={cover} alt="" />)}
       </Carousel>
-      <button type="button" onClick={() => ref.current?.next()}>下一张</button>
+      <Button size="sm" type="button" onClick={() => ref.current?.next()}>下一张</Button>
       <Carousel effect="fade" dotPosition="right" aspectRatio={4 / 3}>
         <div>设计评审</div><div>发布计划</div>
       </Carousel>
@@ -384,6 +386,7 @@ export function FolderTree() {
   {
     id: 'list', title: 'List 列表', icon: '☰', group: '数据展示', eyebrow: 'DATA DISPLAY', badge: 'List', description: '通用列表容器：头尾、分割线、尺寸、加载骨架、分页、栅格布局与空状态。',
     examples: [{ title: '分页列表、栅格与空状态', preview: <ListDemo />, code: `import { Avatar } from 'atelier-ui/avatar';
+import { Button } from 'atelier-ui/button';
 import { List, ListItem, ListItemMeta } from 'atelier-ui/list';
 import { Tag } from 'atelier-ui/tag';
 
@@ -399,7 +402,7 @@ export function Members() {
         header="团队成员"
         pagination={{ pageSize: 3 }}
         renderItem={(member) => (
-          <ListItem actions={[<button key="edit" type="button">编辑</button>]} extra={<Tag>{member.role}</Tag>}>
+          <ListItem actions={[<Button size="sm" key="edit" type="button">编辑</Button>]} extra={<Tag>{member.role}</Tag>}>
             <ListItemMeta avatar={<Avatar name={member.name} />} title={member.name} description={member.email} />
           </ListItem>
         )}
@@ -413,6 +416,7 @@ export function Members() {
   {
     id: 'listy', title: 'Listy 虚拟列表', icon: '≡', group: '数据展示', eyebrow: 'DATA DISPLAY', badge: 'Listy', description: '只渲染可视区域的长列表，支持固定 / 动态行高、滚动到指定行、触底加载与页脚。',
     examples: [{ title: '一万行数据的虚拟滚动', preview: <ListyDemo />, code: `import { useRef, useState } from 'react';
+import { Button } from 'atelier-ui/button';
 import { Listy, type ListyRef } from 'atelier-ui/listy';
 
 export function BigList() {
@@ -421,7 +425,7 @@ export function BigList() {
   const items = Array.from({ length: count }, (_, index) => ({ id: index + 1, name: \`成员 \${index + 1}\` }));
   return (
     <>
-      <button type="button" onClick={() => ref.current?.scrollTo(999, 'center')}>跳到第 1000 行</button>
+      <Button size="sm" type="button" onClick={() => ref.current?.scrollTo(999, 'center')}>跳到第 1000 行</Button>
       <Listy
         ref={ref}
         items={items}
@@ -439,7 +443,8 @@ export function BigList() {
   },
   {
     id: 'masonry', title: 'Masonry 瀑布流', icon: '▤', group: '数据展示', eyebrow: 'DATA DISPLAY', badge: 'Masonry', description: '基于测量的真正瀑布流：按最短列放置，响应式列数，增删卡片时平滑重排。',
-    examples: [{ title: '响应式列数与动态增删', preview: <MasonryDemo />, code: `import { Masonry } from 'atelier-ui/masonry';
+    examples: [{ title: '响应式列数与动态增删', preview: <MasonryDemo />, code: `import { Card } from 'atelier-ui/card';
+import { Masonry } from 'atelier-ui/masonry';
 
 export function Gallery({ cards }: { cards: Array<{ id: number; height: number }> }) {
   return (
@@ -448,7 +453,7 @@ export function Gallery({ cards }: { cards: Array<{ id: number; height: number }
       itemKey={(card) => card.id}
       columns={{ 0: 1, 480: 2, 760: 3 }}
       gap={14}
-      renderItem={(card) => <div style={{ height: card.height }}>卡片 {card.id}</div>}
+      renderItem={(card) => <Card style={{ height: card.height }}>卡片 {card.id}</Card>}
     />
   );
 }` }],

@@ -1,3 +1,6 @@
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Input } from '../../src/entries/input';
 import { Controller, useForm } from '../../src/entries/form';
 
 export function ControlExample() {
@@ -7,10 +10,7 @@ export function ControlExample() {
       control={form.control}
       name="studio"
       render={({ field, fieldState }) => (
-        <label>
-          Studio <input value={String(field.value)} onChange={field.onChange} onBlur={field.onBlur} />
-          {fieldState.error?.message}
-        </label>
+        <Input label="Studio" value={String(field.value)} onChange={field.onChange} onBlur={field.onBlur} error={fieldState.error?.message} />
       )}
     />
   );
@@ -23,10 +23,7 @@ export function NameExample() {
       control={form.control}
       name="owner"
       render={({ field, fieldState }) => (
-        <label>
-          Owner <input value={String(field.value)} onChange={field.onChange} onBlur={field.onBlur} />
-          {fieldState.error?.message}
-        </label>
+        <Input label="Owner" value={String(field.value)} onChange={field.onChange} onBlur={field.onBlur} error={fieldState.error?.message} />
       )}
     />
   );
@@ -40,14 +37,11 @@ export function RulesExample() {
         control={form.control}
         name="studio"
         render={({ field, fieldState }) => (
-          <label>
-            Studio <input value={String(field.value)} onChange={field.onChange} onBlur={field.onBlur} />
-            {fieldState.error?.message}
-          </label>
+          <Input label="Studio" value={String(field.value)} onChange={field.onChange} onBlur={field.onBlur} error={fieldState.error?.message} />
         )}
         rules={{ required: 'Required' }}
       />
-      <button>Validate</button>
+      <Button type="submit">Validate</Button>
     </form>
   );
 }
@@ -59,10 +53,8 @@ export function RenderExample() {
       control={form.control}
       name="studio"
       render={({ field }) => (
-        <select aria-label="Project" value={String(field.value)} onChange={field.onChange}>
-          <option>Aurora</option>
-          <option>Orion</option>
-        </select>
+        <Select label="Project" value={String(field.value)} onChange={field.onChange}
+          options={[{ label: 'Aurora', value: 'Aurora' }, { label: 'Orion', value: 'Orion' }]} />
       )}
     />
   );

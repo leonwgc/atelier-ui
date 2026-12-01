@@ -1,3 +1,5 @@
+import { Tag } from '../../src/entries/tag';
+import { Card } from '../../src/entries/card';
 import { useDemoLocale } from '../locale';
 import { useRef } from 'react';
 import { Button } from '../../src/entries/button';
@@ -18,11 +20,11 @@ export default function Example() {
       <div ref={scrollArea} className="animation-demo__scroll" tabIndex={0} role="region" aria-label={dt("滚动动画演示区域")}>
         <div className="animation-demo__scroll-spacer">{dt("向下滚动 ↓")}</div>
         <ScrollReveal once={false} distance={36} duration={800} threshold={0.3}>
-          <article className="animation-demo__card">
-            <span className="animation-demo__badge">ATELIER UI</span>
+          <Card className="animation-demo__card">
+            <Tag variant="primary">ATELIER UI</Tag>
             <strong>{dt("刚好在此刻出现")}</strong>
             <p>{dt("卡片进入可见区域时显示，移出后可再次触发。")}</p>
-          </article>
+          </Card>
         </ScrollReveal>
         <div className="animation-demo__scroll-end">{dt("↑ 向上滚动可再次观察")}</div>
       </div>

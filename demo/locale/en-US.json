@@ -1099,5 +1099,22 @@
   "异步确认与重试": "Async confirmation and retry",
   "首次模拟失败，再次确认后成功。执行期间禁止重复提交和关闭。": "The first attempt fails; retry to succeed. Submission and dismissal are locked while pending.",
   "首次模拟失败，再次确认后成功。": "The first attempt fails; retry to succeed.",
-  "保存失败，请重试。": "Could not save. Please try again."
+  "保存失败，请重试。": "Could not save. Please try again.",
+  "Checkbox 复选框": "Checkbox",
+  "Radio 单选框": "Radio",
+  "InputSearch 搜索框": "InputSearch",
+  "InputPassword 密码框": "InputPassword",
+  "独立勾选或组合多项，全选框可显示部分选中状态。": "Select one or more options. The select-all checkbox shows when only some are selected.",
+  "在一组选项中选择一个值，支持方向键切换。": "Choose one option in a group. Use the arrow keys to change the selection.",
+  "输入关键词，点击搜索按钮或按回车查看结果。": "Enter a keyword and press Enter or click the search button to see matching results.",
+  "默认遮蔽输入内容，可切换密码可见性。": "Mask password input by default and toggle its visibility.",
+  "全选与部分选中": "Select all and partial selection",
+  "全选": "Select all",
+  "密码": "Password",
+  "密码可见性": "Password visibility",
+  "无匹配组件": "No matching components",
+  "请输入密码": "Enter a password",
+  "自动生成": "Generated automatically",
+  "搜索图标": "Search icon",
+  "查看 Input 通用属性及示例": "See shared Input props and examples"
 }

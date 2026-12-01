@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Popover } from '../../src/entries/popover';
 
 export function ContentExample() {
   return (
     <Popover content={<strong>Aurora · Members</strong>}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popover>
   );
 }
@@ -12,7 +15,7 @@ export function ContentExample() {
 export function TitleExample() {
   return (
     <Popover content="Aurora Studio" title="Project settings">
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popover>
   );
 }
@@ -21,12 +24,11 @@ export function ArrowExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         arrow
-      </label>
+      </Checkbox>
       <Popover content="Aurora Studio" arrow={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popover>
     </>
   );
@@ -45,7 +47,7 @@ export function ClassNameExample() {
     <>
       <style>{'.studio-accent { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Popover content="Aurora Studio" className="studio-accent">
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popover>
     </>
   );
@@ -56,18 +58,16 @@ export function TriggerExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        trigger{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="trigger"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Popover content="Aurora Studio" trigger={choices[choice]}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popover>
     </>
   );
@@ -91,18 +91,16 @@ export function PlacementExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        placement{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="placement"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Popover content="Aurora Studio" placement={choices[choice]}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popover>
     </>
   );
@@ -112,11 +110,11 @@ export function OpenExample() {
   const [shown, setShown] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Open / close
-      </button>
+      </Button>
       <Popover content="Aurora Studio" onOpenChange={setShown} open={shown}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popover>
     </>
   );
@@ -126,12 +124,11 @@ export function DefaultOpenExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         defaultOpen
-      </label>
+      </Checkbox>
       <Popover content="Aurora Studio" defaultOpen={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popover>
     </>
   );
@@ -142,7 +139,7 @@ export function OnOpenChangeExample() {
   return (
     <>
       <Popover content="Aurora Studio" onOpenChange={(value) => setResult(JSON.stringify(value))}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popover>
       <output aria-live="polite">{result || '—'}</output>
     </>
@@ -152,7 +149,7 @@ export function OnOpenChangeExample() {
 export function MouseEnterDelayExample() {
   return (
     <Popover content="Aurora Studio" trigger="hover" mouseEnterDelay={650}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popover>
   );
 }
@@ -160,7 +157,7 @@ export function MouseEnterDelayExample() {
 export function MouseLeaveDelayExample() {
   return (
     <Popover content="Aurora Studio" trigger="hover" mouseLeaveDelay={900}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popover>
   );
 }
@@ -169,12 +166,11 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <Popover content="Aurora Studio" disabled={enabled}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popover>
     </>
   );
@@ -185,7 +181,7 @@ export function OverlayClassNameExample() {
     <>
       <style>{'.studio-popup { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Popover content="Aurora Studio" overlayClassName="studio-popup">
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Popover>
     </>
   );
@@ -194,7 +190,7 @@ export function OverlayClassNameExample() {
 export function OverlayStyleExample() {
   return (
     <Popover content="Aurora Studio" overlayStyle={{ border: '2px solid rebeccapurple' }}>
-      <button type="button">Studio</button>
+      <Button type="button">Studio</Button>
     </Popover>
   );
 }

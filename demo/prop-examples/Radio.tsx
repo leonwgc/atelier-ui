@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
 import { Radio } from '../../src/entries/radio';
 
 export function ChildrenExample() {
@@ -13,9 +14,9 @@ export function CheckedExample() {
   const [value, setValue] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setValue(false)}>
+      <Button type="button" onClick={() => setValue(false)}>
         Reset
-      </button>
+      </Button>
       <Radio onChange={(event) => setValue(event.target.checked)} checked={value}>
         Aurora Studio
       </Radio>
@@ -35,10 +36,7 @@ export function NameExample() {
   return (
     <>
       <Radio name="studio">Aurora Studio</Radio>
-      <label>
-        <input type="radio" name="studio" />
-        Orion
-      </label>
+      <Radio name="studio">Orion</Radio>
     </>
   );
 }

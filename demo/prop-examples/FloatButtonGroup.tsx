@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { FloatButtonGroup, FloatButton } from '../../src/entries/float-button';
 
 export function ShapeExample() {
@@ -6,16 +9,14 @@ export function ShapeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        shape{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="shape"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <FloatButtonGroup inline trigger="click" shape={choices[choice]}>
         <FloatButton icon="+" tooltip="Add" />
       </FloatButtonGroup>
@@ -28,16 +29,14 @@ export function TypeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        type{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="type"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <FloatButtonGroup inline trigger="click" type={choices[choice]}>
         <FloatButton icon="+" tooltip="Add" />
       </FloatButtonGroup>
@@ -50,16 +49,14 @@ export function TriggerExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        trigger{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="trigger"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <FloatButtonGroup inline trigger={choices[choice]}>
         <FloatButton icon="+" tooltip="Add" />
       </FloatButtonGroup>
@@ -71,9 +68,9 @@ export function OpenExample() {
   const [shown, setShown] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setShown((current) => !current)}>
+      <Button type="button" onClick={() => setShown((current) => !current)}>
         Open / close
-      </button>
+      </Button>
       <FloatButtonGroup inline trigger="click" onOpenChange={setShown} open={shown}>
         <FloatButton icon="+" tooltip="Add" />
       </FloatButtonGroup>
@@ -130,16 +127,14 @@ export function PlacementExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        placement{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="placement"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <FloatButtonGroup inline trigger="click" placement={choices[choice]}>
         <FloatButton icon="+" tooltip="Add" />
       </FloatButtonGroup>
@@ -151,10 +146,9 @@ export function InlineExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         inline
-      </label>
+      </Checkbox>
       <FloatButtonGroup inline={enabled} trigger="click">
         <FloatButton icon="+" tooltip="Add" />
       </FloatButtonGroup>

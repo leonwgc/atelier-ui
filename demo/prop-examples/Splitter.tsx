@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Splitter, SplitterPanel } from '../../src/entries/splitter';
 
 export function LayoutExample() {
@@ -6,16 +8,14 @@ export function LayoutExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        layout{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="layout"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Splitter layout={choices[choice]}>
         <>
           <SplitterPanel>Aurora</SplitterPanel>
@@ -75,10 +75,9 @@ export function LazyExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         lazy
-      </label>
+      </Checkbox>
       <Splitter lazy={enabled}>
         <>
           <SplitterPanel>Aurora</SplitterPanel>

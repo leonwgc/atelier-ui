@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Badge } from '../../src/entries/badge';
 
 export function CountExample() {
@@ -9,9 +11,7 @@ export function DotExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} /> dot
-      </label>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>dot</Checkbox>
       <Badge count={8} dot={enabled}>
         Inbox
       </Badge>
@@ -31,10 +31,9 @@ export function ShowZeroExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showZero
-      </label>
+      </Checkbox>
       <Badge count={0} showZero={enabled}>
         Inbox
       </Badge>
@@ -47,16 +46,14 @@ export function StatusExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        status{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="status"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Badge count={8} status={choices[choice]}>
         Inbox
       </Badge>

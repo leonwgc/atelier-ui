@@ -103,7 +103,7 @@ Atelier UI 使用柔和的中性表面、浅色模式下的紫色主操作、深
 | --- | --- |
 | 基础与布局 | `Icon`、`Typography`（`Title`、`Text`、`Paragraph`、`Link`）、`Divider`、`Affix`、`Flex`、`Grid`（`GridCol`）、`Layout`（`LayoutHeader`、`LayoutSider`、`LayoutContent`、`LayoutFooter`）、`Space`、`Splitter`（`SplitterPanel`）、`FloatButton`（`FloatButtonGroup`、`BackTop`） |
 | 操作与导航 | `Button`、`Anchor`、`Breadcrumb`、`Dropdown`、`Menu`、`Pagination`、`Steps`、`Tabs` |
-| 表单与输入 | `AutoComplete`、`Cascader`、`Checkbox`（`CheckboxGroup`）、`ColorPicker`、`DatePicker`、`Input`、`InputNumber`、`InputOTP`、`Mentions`、`Radio`（`RadioGroup`）、`Rate`、`Segmented`、`Select`、`Slider`、`Switch`、`Textarea`、`TimePicker`、`Transfer`、`TreeSelect`、`Upload` |
+| 表单与输入 | `AutoComplete`、`Cascader`、`Checkbox`（`CheckboxGroup`）、`ColorPicker`、`DatePicker`、`Input`、`InputNumber`、`InputOTP`、`InputPassword`、`InputSearch`、`Mentions`、`Radio`（`RadioGroup`）、`Rate`、`Segmented`、`Select`、`Slider`、`Switch`、`Textarea`、`TimePicker`、`Transfer`、`TreeSelect`、`Upload` |
 | 数据展示 | `Avatar`、`Badge`、`Calendar`、`Card`、`Carousel`、`Collapse`、`Descriptions`、`Empty`、`Image`（`ImagePreviewGroup`）、`List`（`ListItem`、`ListItemMeta`）、`Listy`、`Masonry`、`Progress`、`QRCode`、`Skeleton`、`Statistic`（`Countdown`）、`Table`、`Tag`、`Timeline`、`Tree`、`Watermark` |
 | 反馈与浮层 | `Alert`、`Drawer`、`Message`、`Modal`、`Notification`、`Popover`、`Popconfirm`、`Result`、`Spin`、`Tooltip`、`Tour` |
 | 动效与特效 | `AnimatedList`、`BlurFade`、`BorderBeam`、`Confetti`、`Expand`、`FadeIn`、`FlipCard`、`FlipIn`、`Glow`、`HoverLift`、`Marquee`、`NumberTicker`、`Press`、`Pulse`、`ScaleIn`、`ScrollReveal`、`Shake`、`Shimmer`、`SlideIn`、`Stagger`、`Transition`（`TransitionGroup`）、`TypingAnimation`、`Wobble` |

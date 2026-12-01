@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Transfer } from '../../src/entries/transfer';
 
 const projects = [
@@ -63,10 +64,9 @@ export function ShowSearchExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showSearch
-      </label>
+      </Checkbox>
       <Transfer dataSource={projects} showSearch={enabled} />
     </>
   );
@@ -107,10 +107,9 @@ export function ShowSelectAllExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         showSelectAll
-      </label>
+      </Checkbox>
       <Transfer dataSource={projects} showSelectAll={enabled} />
     </>
   );
@@ -120,10 +119,9 @@ export function OneWayExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         oneWay
-      </label>
+      </Checkbox>
       <Transfer dataSource={projects} oneWay={enabled} />
     </>
   );
@@ -133,10 +131,9 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <Transfer dataSource={projects} disabled={enabled} />
     </>
   );

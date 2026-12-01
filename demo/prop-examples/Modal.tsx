@@ -1,13 +1,15 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Modal } from '../../src/entries/modal';
 
 export function OpenExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal title="Projects" open={open} onClose={() => setOpen(false)} onOk={() => setOpen(false)}>
         Aurora Studio
       </Modal>
@@ -19,9 +21,9 @@ export function TitleExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal title="Project settings" open={open} onClose={() => setOpen(false)} onOk={() => setOpen(false)}>
         Aurora Studio
       </Modal>
@@ -33,9 +35,9 @@ export function DescriptionExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal
         title="Projects"
         open={open}
@@ -54,9 +56,9 @@ export function OnCloseExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal
         title="Projects"
         open={open}
@@ -78,9 +80,9 @@ export function OnOkExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal
         title="Projects"
         open={open}
@@ -101,9 +103,9 @@ export function OkTextExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal
         title="Projects"
         open={open}
@@ -121,9 +123,9 @@ export function CancelTextExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal
         title="Projects"
         open={open}
@@ -142,13 +144,12 @@ export function ConfirmLoadingExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         confirmLoading
-      </label>
+      </Checkbox>
       <Modal
         title="Projects"
         open={open}
@@ -166,9 +167,9 @@ export function FooterExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal
         title="Projects"
         open={open}
@@ -187,13 +188,12 @@ export function MaskClosableExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         maskClosable
-      </label>
+      </Checkbox>
       <Modal
         title="Projects"
         open={open}
@@ -212,13 +212,12 @@ export function CloseOnEscapeExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         closeOnEscape
-      </label>
+      </Checkbox>
       <Modal
         title="Projects"
         open={open}
@@ -236,9 +235,9 @@ export function WidthExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal
         title="Projects"
         open={open}
@@ -256,9 +255,9 @@ export function ChildrenExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Modal title="Projects" open={open} onClose={() => setOpen(false)} onOk={() => setOpen(false)}>
         <strong>Aurora Studio</strong>
       </Modal>

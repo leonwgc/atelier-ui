@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
+import { Input } from '../../src/entries/input';
 import { FloatButton } from '../../src/entries/float-button';
 
 export function IconExample() {
@@ -14,16 +17,14 @@ export function ShapeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        shape{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="shape"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <FloatButton inline tooltip="Studio" shape={choices[choice]} />
     </>
   );
@@ -34,38 +35,35 @@ export function TypeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        type{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="type"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <FloatButton inline tooltip="Studio" type={choices[choice]} />
     </>
   );
 }
 
 export function HtmlTypeExample() {
+  const [studio, setStudio] = useState('Aurora');
   const choices = ['reset', 'submit', 'button'] as const;
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        htmlType{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <form>
-        <input aria-label="Studio" defaultValue="Aurora" />
+      <Select
+        className="prop-demo__choice"
+        label="htmlType"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
+      <form onReset={() => setStudio('Aurora')} onSubmit={event => event.preventDefault()}>
+        <Input label="Studio" value={studio} onChange={event => setStudio(event.target.value)} />
         <FloatButton inline tooltip="Studio" description="Reset" htmlType={choices[choice]} />
       </form>
     </>
@@ -92,10 +90,9 @@ export function InlineExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         inline
-      </label>
+      </Checkbox>
       <FloatButton inline={enabled} tooltip="Studio" />
     </>
   );

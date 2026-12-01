@@ -1,12 +1,13 @@
+import { Button } from '../../src/entries/button';
 import { ListItem } from '../../src/entries/list';
 
 export function ActionsExample() {
   return (
     <ListItem
       actions={[
-        <button key="edit" type="button">
+        <Button key="edit" type="button">
           Edit
-        </button>,
+        </Button>,
       ]}
     >
       Aurora Studio

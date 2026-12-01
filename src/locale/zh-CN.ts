@@ -16,6 +16,8 @@ export const zhCNMessages = {
   "common.noOptions": "暂无匹配选项",
   "common.searchOptions": "搜索选项",
   "common.searchResults": "搜索结果",
+  "input.search": "搜索",
+  "input.showPassword": "显示密码",
   "common.search": "搜索…",
   "common.expand": "展开",
   "common.collapse": "收起",

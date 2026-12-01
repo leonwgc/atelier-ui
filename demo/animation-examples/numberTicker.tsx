@@ -1,3 +1,5 @@
+import { Tag } from '../../src/entries/tag';
+import { Card } from '../../src/entries/card';
 import { useDemoLocale } from '../locale';
 import { useState } from 'react';
 import { Button } from '../../src/entries/button';
@@ -17,11 +19,11 @@ export default function Example() {
         <Button variant="tertiary" onClick={() => setRevenue((value) => value === 12840 ? 24680 : 12840)}>
           {dt("切换目标数值")}</Button>
       </div>
-      <div className="animation-demo__card">
+      <Card className="animation-demo__card">
         <span className="animation-demo__hint">{dt("本月收入 · 从 0 开始递增")}</span>
         <NumberTicker key={replay} value={revenue} duration={1800} prefix="¥" className="animation-demo__number" />
-        <span className="animation-demo__badge">{dt("目标")}{revenue.toLocaleString('zh-CN')}</span>
-      </div>
+        <Tag variant="primary">{dt("目标")}{revenue.toLocaleString('zh-CN')}</Tag>
+      </Card>
     </div>
   );
 }

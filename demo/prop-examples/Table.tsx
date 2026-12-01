@@ -1,4 +1,6 @@
 import { useState, type Key } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Table } from '../../src/entries/table';
 
 const projects = [
@@ -32,10 +34,9 @@ export function LoadingExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         loading
-      </label>
+      </Checkbox>
       <Table dataSource={projects} columns={columns} rowKey="key" pageSize={2} loading={enabled} />
     </>
   );
@@ -51,16 +52,14 @@ export function ModeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        mode{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="mode"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Table
         dataSource={projects.slice(page - 1, page)}
         columns={columns}

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Checkbox } from '../../src/entries/checkbox';
 import { CheckboxGroup } from '../../src/entries/checkbox';
 
 const options = [
@@ -34,10 +36,9 @@ export function DisabledExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         disabled
-      </label>
+      </Checkbox>
       <CheckboxGroup options={options} disabled={enabled} />
     </>
   );
@@ -50,4 +51,16 @@ export function ClassNameExample() {
       <CheckboxGroup options={options} className="studio-accent" />
     </>
   );
+}
+
+export function NameExample() {
+  const [submitted, setSubmitted] = useState('');
+  return <form onSubmit={event => {
+    event.preventDefault();
+    setSubmitted(new FormData(event.currentTarget).getAll('projects').join(', '));
+  }}>
+    <CheckboxGroup name="projects" options={options} defaultValue={['aurora']} />
+    <Button type="submit">Read selected projects</Button>
+    <output aria-live="polite">{submitted}</output>
+  </form>;
 }

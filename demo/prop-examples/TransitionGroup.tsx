@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
 import { TransitionGroup } from '../../src/entries/transition-group';
 import { Transition } from '../../src/entries/transition';
 
@@ -6,9 +7,9 @@ export function ChildrenExample() {
   const [showOrion, setShowOrion] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setShowOrion((value) => !value)}>
+      <Button type="button" onClick={() => setShowOrion((value) => !value)}>
         Toggle Orion
-      </button>
+      </Button>
       <TransitionGroup>
         <Transition key="aurora">Aurora</Transition>
         {showOrion && (

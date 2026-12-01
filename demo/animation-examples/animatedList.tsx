@@ -1,3 +1,4 @@
+import { Tag } from '../../src/entries/tag';
 import { useDemoLocale } from '../locale';
 import { useRef, useState } from 'react';
 import { Button } from '../../src/entries/button';
@@ -36,7 +37,7 @@ export default function Example() {
         className="animation-demo__list"
         renderItem={(activity, index) => (
           <article className="animation-demo__activity">
-            <span className="animation-demo__badge">{index + 1}</span>
+            <Tag variant="primary">{index + 1}</Tag>
             <div><strong>{activity.title}</strong><p>{activity.detail}</p></div>
           </article>
         )}

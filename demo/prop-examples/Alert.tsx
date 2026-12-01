@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Alert } from '../../src/entries/alert';
 
 export function VariantExample() {
@@ -6,16 +8,14 @@ export function VariantExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        variant{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="variant"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Alert variant={choices[choice]}>Aurora Studio</Alert>
     </>
   );
@@ -29,10 +29,9 @@ export function ClosableExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         closable
-      </label>
+      </Checkbox>
       <Alert closable={enabled}>Aurora Studio</Alert>
     </>
   );

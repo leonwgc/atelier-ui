@@ -1,4 +1,6 @@
 import { useState, useRef } from 'react';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Anchor } from '../../src/entries/anchor';
 
 const items = [
@@ -72,16 +74,14 @@ export function DirectionExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        direction{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="direction"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <div ref={scrollBox} style={{ height: 150, overflow: 'auto' }}>
         <Anchor items={items} getContainer={() => scrollBox.current ?? window} direction={choices[choice]} />
         <section id="prop-aurora" style={{ height: 160 }}>
@@ -100,10 +100,9 @@ export function AffixExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         affix
-      </label>
+      </Checkbox>
       <div ref={scrollBox} style={{ height: 150, overflow: 'auto' }}>
         <Anchor items={items} getContainer={() => scrollBox.current ?? window} affix={enabled} />
         <section id="prop-aurora" style={{ height: 160 }}>
@@ -137,10 +136,9 @@ export function ReplaceExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         replace
-      </label>
+      </Checkbox>
       <div ref={scrollBox} style={{ height: 150, overflow: 'auto' }}>
         <Anchor items={items} getContainer={() => scrollBox.current ?? window} replace={enabled} />
         <section id="prop-aurora" style={{ height: 160 }}>

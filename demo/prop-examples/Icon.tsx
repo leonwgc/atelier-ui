@@ -1,21 +1,20 @@
 import { useState } from 'react';
+import { Select } from '../../src/entries/select';
 import { Icon } from '../../src/entries/icon';
 
 export function NameExample() {
-  const choices = ['check', 'search', 'plus', 'close', 'arrow-right', 'info', 'more'] as const;
+  const choices = ['check', 'search', 'plus', 'close', 'arrow-right', 'info', 'more', 'edit', 'copy', 'trash', 'home', 'folder', 'users', 'settings', 'chat', 'help'] as const;
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        name{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="name"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Icon name={choices[choice]} />
     </>
   );

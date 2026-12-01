@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox } from '../../src/entries/checkbox';
 import { BorderBeam } from '../../src/entries/border-beam';
 
 export function ChildrenExample() {
@@ -21,10 +22,9 @@ export function PausedExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         paused
-      </label>
+      </Checkbox>
       <BorderBeam paused={enabled}>Aurora Studio</BorderBeam>
     </>
   );

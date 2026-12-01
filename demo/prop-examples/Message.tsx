@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
 import { Message } from '../../src/entries/message';
 
 export function TypeExample() {
@@ -7,19 +9,17 @@ export function TypeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <button type="button" onClick={() => setVisible((current) => !current)}>
+      <Button type="button" onClick={() => setVisible((current) => !current)}>
         Preview
-      </button>
-      <label>
-        type{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      </Button>
+      <Select
+        className="prop-demo__choice"
+        label="type"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       {visible && <Message content="Saved" onClose={() => setVisible(false)} type={choices[choice]} />}
     </>
   );
@@ -29,9 +29,9 @@ export function ContentExample() {
   const [visible, setVisible] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setVisible((current) => !current)}>
+      <Button type="button" onClick={() => setVisible((current) => !current)}>
         Preview
-      </button>
+      </Button>
       {visible && <Message content="Studio updated" onClose={() => setVisible(false)} />}
     </>
   );
@@ -41,9 +41,9 @@ export function DurationExample() {
   const [visible, setVisible] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setVisible((current) => !current)}>
+      <Button type="button" onClick={() => setVisible((current) => !current)}>
         Preview
-      </button>
+      </Button>
       {visible && <Message content="Saved" onClose={() => setVisible(false)} duration={1500} />}
     </>
   );
@@ -54,9 +54,9 @@ export function OnCloseExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setVisible((current) => !current)}>
+      <Button type="button" onClick={() => setVisible((current) => !current)}>
         Preview
-      </button>
+      </Button>
       {visible && <Message content="Saved" onClose={() => setResult('onClose')} />}
       <output aria-live="polite">{result || '—'}</output>
     </>

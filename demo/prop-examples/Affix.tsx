@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { Button } from '../../src/entries/button';
 import { Affix } from '../../src/entries/affix';
 
 export function OffsetTopExample() {
@@ -7,7 +8,7 @@ export function OffsetTopExample() {
     <div ref={scrollBox} style={{ height: 140, overflow: 'auto' }}>
       <p>↓</p>
       <Affix target={() => scrollBox.current ?? window} offsetTop={32}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Affix>
       <div style={{ height: 240 }}>Aurora Studio</div>
     </div>
@@ -20,7 +21,7 @@ export function OffsetBottomExample() {
     <div ref={scrollBox} style={{ height: 140, overflow: 'auto' }}>
       <div style={{ height: 200 }}>↓</div>
       <Affix target={() => scrollBox.current ?? window} offsetBottom={16}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Affix>
       <p>Aurora Studio</p>
     </div>
@@ -33,7 +34,7 @@ export function TargetExample() {
     <div ref={scrollBox} style={{ height: 140, overflow: 'auto' }}>
       <p>↓</p>
       <Affix target={() => scrollBox.current ?? window}>
-        <button type="button">Studio</button>
+        <Button type="button">Studio</Button>
       </Affix>
       <div style={{ height: 240 }}>Aurora Studio</div>
     </div>
@@ -51,7 +52,7 @@ export function OnChangeExample() {
           target={() => scrollBox.current ?? window}
           onChange={(value) => setResult(JSON.stringify(value))}
         >
-          <button type="button">Studio</button>
+          <Button type="button">Studio</Button>
         </Affix>
         <div style={{ height: 240 }}>Aurora Studio</div>
       </div>

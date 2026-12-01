@@ -1,3 +1,5 @@
+import { Tag } from '../../src/entries/tag';
+import { Card } from '../../src/entries/card';
 import { useDemoLocale } from '../locale';
 import { useId, useState } from 'react';
 import { Button } from '../../src/entries/button';
@@ -20,11 +22,11 @@ export default function Example() {
       </div>
       <div id={panelId} className="animation-demo__stage animation-demo__transition-stage">
         <Transition in={open} animation="collapse" timeout={450}>
-          <article className="animation-demo__card">
-            <span className="animation-demo__badge">{dt("筛选条件")}</span>
+          <Card className="animation-demo__card">
+            <Tag variant="primary">{dt("筛选条件")}</Tag>
             <strong>{dt("项目筛选")}</strong>
             <p>{dt("当前条件：进行中 · 设计团队 · 本月更新")}</p>
-          </article>
+          </Card>
         </Transition>
       </div>
     </div>

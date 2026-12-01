@@ -1,3 +1,5 @@
+import { Tag } from '../../src/entries/tag';
+import { Card } from '../../src/entries/card';
 import { useDemoLocale } from '../locale';
 import { useState } from 'react';
 import { Button } from '../../src/entries/button';
@@ -17,11 +19,11 @@ export default function Example() {
       </div>
       <div className="animation-demo__stage">
         <BlurFade key={replay} delay={120} duration={900} blur={10} offsetY={24}>
-          <article className="animation-demo__card">
-            <span className="animation-demo__badge">{dt("动画预览")}</span>
+          <Card className="animation-demo__card">
+            <Tag variant="primary">{dt("动画预览")}</Tag>
             <strong>{dt("让细节自然呈现")}</strong>
             <p>{dt("观察卡片从模糊到清晰，同时向上淡入。")}</p>
-          </article>
+          </Card>
         </BlurFade>
       </div>
     </div>

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
 import { Steps } from '../../src/entries/steps';
 
 const items = [{ title: 'Draft' }, { title: 'Review' }, { title: 'Publish' }];
@@ -11,9 +13,9 @@ export function CurrentExample() {
   const [value, setValue] = useState(1);
   return (
     <>
-      <button type="button" onClick={() => setValue(0)}>
+      <Button type="button" onClick={() => setValue(0)}>
         Reset
-      </button>
+      </Button>
       <Steps items={items} onChange={setValue} current={value} />
     </>
   );
@@ -24,16 +26,14 @@ export function DirectionExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <label>
-        direction{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      <Select
+        className="prop-demo__choice"
+        label="direction"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Steps items={items} direction={choices[choice]} />
     </>
   );

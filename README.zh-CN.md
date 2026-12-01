@@ -84,6 +84,8 @@ Modal 关闭后会将焦点恢复到仍在页面中的触发元素。文档站 M
 | ColorPicker 颜色选择器 | 选择并读取颜色值 |
 | DatePicker 日期选择 | 选择日期 |
 | Input 输入框 | 单行文本输入 |
+| InputPassword 密码框 | 输入密码并切换明文显示 |
+| InputSearch 搜索框 | 通过按钮或回车提交搜索 |
 | InputNumber 数字输入框 | 按范围和步长录入数值 |
 | InputOTP 验证码输入 | 输入分段验证码 |
 | Mentions 提及 | 在文本中输入成员提及 |

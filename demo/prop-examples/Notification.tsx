@@ -1,13 +1,15 @@
 import { useState } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
 import { Notification } from '../../src/entries/notification';
 
 export function TitleExample() {
   const [visible, setVisible] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setVisible((current) => !current)}>
+      <Button type="button" onClick={() => setVisible((current) => !current)}>
         Preview
-      </button>
+      </Button>
       {visible && <Notification title="Project settings" onClose={() => setVisible(false)} />}
     </>
   );
@@ -17,9 +19,9 @@ export function DescriptionExample() {
   const [visible, setVisible] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setVisible((current) => !current)}>
+      <Button type="button" onClick={() => setVisible((current) => !current)}>
         Preview
-      </button>
+      </Button>
       {visible && (
         <Notification title="Project saved" onClose={() => setVisible(false)} description="Aurora Studio" />
       )}
@@ -33,19 +35,17 @@ export function TypeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <button type="button" onClick={() => setVisible((current) => !current)}>
+      <Button type="button" onClick={() => setVisible((current) => !current)}>
         Preview
-      </button>
-      <label>
-        type{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      </Button>
+      <Select
+        className="prop-demo__choice"
+        label="type"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       {visible && (
         <Notification title="Project saved" onClose={() => setVisible(false)} type={choices[choice]} />
       )}
@@ -59,19 +59,17 @@ export function PlacementExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <button type="button" onClick={() => setVisible((current) => !current)}>
+      <Button type="button" onClick={() => setVisible((current) => !current)}>
         Preview
-      </button>
-      <label>
-        placement{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      </Button>
+      <Select
+        className="prop-demo__choice"
+        label="placement"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       {visible && (
         <Notification title="Project saved" onClose={() => setVisible(false)} placement={choices[choice]} />
       )}
@@ -84,9 +82,9 @@ export function OnCloseExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setVisible((current) => !current)}>
+      <Button type="button" onClick={() => setVisible((current) => !current)}>
         Preview
-      </button>
+      </Button>
       {visible && (
         <Notification
           title="Project saved"

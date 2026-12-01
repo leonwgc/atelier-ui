@@ -1,4 +1,7 @@
 import { useState, useRef } from 'react';
+import { Button } from '../../src/entries/button';
+import { Select } from '../../src/entries/select';
+import { Checkbox } from '../../src/entries/checkbox';
 import { Tour } from '../../src/entries/tour';
 
 const steps = [
@@ -10,9 +13,9 @@ export function StepsExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Tour
         steps={[...steps, { title: 'Publish', description: 'Ready to share' }]}
         open={open}
@@ -27,9 +30,9 @@ export function OpenExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Tour steps={steps} open={open} onClose={() => setOpen(false)} onFinish={() => setOpen(false)} />
     </>
   );
@@ -40,9 +43,9 @@ export function OnCloseExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Tour
         steps={steps}
         open={open}
@@ -62,9 +65,9 @@ export function OnFinishExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Tour
         steps={steps}
         open={open}
@@ -84,9 +87,9 @@ export function CurrentExample() {
   const [value, setValue] = useState(1);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Tour
         steps={steps}
         open={open}
@@ -103,9 +106,9 @@ export function DefaultCurrentExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Tour
         steps={steps}
         open={open}
@@ -122,9 +125,9 @@ export function OnChangeExample() {
   const [result, setResult] = useState('');
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Tour
         steps={steps}
         open={open}
@@ -142,13 +145,12 @@ export function MaskExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         mask
-      </label>
+      </Checkbox>
       <Tour
         steps={steps}
         open={open}
@@ -166,19 +168,17 @@ export function TypeExample() {
   const [choice, setChoice] = useState(0);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <label>
-        type{' '}
-        <select value={choice} onChange={(event) => setChoice(Number(event.target.value))}>
-          {choices.map((item, index) => (
-            <option key={String(item)} value={index}>
-              {String(item)}
-            </option>
-          ))}
-        </select>
-      </label>
+      </Button>
+      <Select
+        className="prop-demo__choice"
+        label="type"
+        size="sm"
+        options={choices.map((item, index) => ({ label: String(item), value: String(index) }))}
+        value={String(choice)}
+        onChange={value => setChoice(Number(value))}
+      />
       <Tour
         steps={steps}
         open={open}
@@ -196,16 +196,15 @@ export function ArrowExample() {
   const [enabled, setEnabled] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <button type="button" ref={target}>
+      </Button>
+      <Button type="button" ref={target}>
         Studio
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         arrow
-      </label>
+      </Checkbox>
       <Tour
         steps={[{ title: 'Studio', target }]}
         open={open}
@@ -222,12 +221,12 @@ export function GapExample() {
   const target = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <button type="button" ref={target}>
+      </Button>
+      <Button type="button" ref={target}>
         Studio
-      </button>
+      </Button>
       <Tour
         steps={[{ title: 'Studio', target }]}
         open={open}
@@ -244,12 +243,12 @@ export function RadiusExample() {
   const target = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <button type="button" ref={target}>
+      </Button>
+      <Button type="button" ref={target}>
         Studio
-      </button>
+      </Button>
       <Tour
         steps={[{ title: 'Studio', target }]}
         open={open}
@@ -266,13 +265,12 @@ export function ClosableExample() {
   const [enabled, setEnabled] = useState(true);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <label>
-        <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />{' '}
+      </Button>
+      <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>
         closable
-      </label>
+      </Checkbox>
       <Tour
         steps={steps}
         open={open}
@@ -288,9 +286,9 @@ export function IndicatorsRenderExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Tour
         steps={steps}
         open={open}
@@ -310,9 +308,9 @@ export function ZIndexExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <Tour
         steps={steps}
         open={open}
@@ -329,12 +327,12 @@ export function ScrollIntoViewOptionsExample() {
   const target = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
-      <button type="button" ref={target}>
+      </Button>
+      <Button type="button" ref={target}>
         Studio
-      </button>
+      </Button>
       <Tour
         steps={[{ title: 'Studio', target }]}
         open={open}
@@ -350,9 +348,9 @@ export function ClassNameExample() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen((current) => !current)}>
+      <Button type="button" onClick={() => setOpen((current) => !current)}>
         Open
-      </button>
+      </Button>
       <style>{'.studio-accent { outline: 2px dashed rebeccapurple; outline-offset: 2px; }'}</style>
       <Tour
         steps={steps}
