@@ -16,6 +16,11 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./app": {
+      "types": "./dist/entries/app.d.ts",
+      "import": "./dist/app.js",
+      "require": "./dist/app.cjs"
+    },
     "./button": {
       "types": "./dist/entries/button.d.ts",
       "import": "./dist/button.js",

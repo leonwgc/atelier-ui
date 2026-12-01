@@ -1,6 +1,6 @@
 import { ConfigProvider, useConfig, type ColorScheme } from './ConfigProvider';
 import { useLocale, type LocaleInput } from './locale';
-import { forwardRef, useEffect, useId, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useEffect, useId, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createPortal } from 'react-dom';
 import './styles/theme.css';
@@ -160,5 +160,5 @@ function showConfirm(options: ConfirmOptions) {
 export function useModal() {
   const pack = useLocale();
   const { colorScheme } = useConfig();
-  return { confirm: (options: ConfirmOptions) => showConfirm({ ...options, locale: options.locale ?? pack, colorScheme: options.colorScheme ?? colorScheme }) };
+  return useMemo(() => ({ confirm: (options: ConfirmOptions) => showConfirm({ ...options, locale: options.locale ?? pack, colorScheme: options.colorScheme ?? colorScheme }) }), [pack, colorScheme]);
 }

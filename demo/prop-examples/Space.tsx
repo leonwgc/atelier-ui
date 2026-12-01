@@ -73,3 +73,7 @@ export function ClassNameExample() {
     </>
   );
 }
+
+export function SeparatorExample() {
+  return <Space separator="·"><span>Engineering</span><span>Design</span><span>Support</span></Space>;
+}

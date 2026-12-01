@@ -37,6 +37,7 @@ export default defineConfig({
     lib: {
       entry: {
         index: resolve(process.cwd(), 'src/index.ts'),
+        app: resolve(process.cwd(), 'src/entries/app.ts'),
         button: resolve(process.cwd(), 'src/entries/button.ts'),
         input: resolve(process.cwd(), 'src/entries/input.ts'),
         'input-password': resolve(process.cwd(), 'src/entries/input-password.ts'),

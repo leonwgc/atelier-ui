@@ -1,7 +1,7 @@
 import { useDemoLocale, translateDemoValue } from './locale';
 import { useRef, useState, type ReactNode } from 'react';
 import {
-  Avatar, Button, Card, Calendar, Carousel, Countdown, Input, Image, ImagePreviewGroup, Link, List, ListItem, ListItemMeta, Listy, Masonry, Paragraph, QRCode, Splitter, SplitterPanel, Statistic, Tag, Text, Title, Tree, Typography, Watermark,
+  Avatar, Button, Card, Calendar, Carousel, Countdown, Input, Image, ImagePreviewGroup, List, ListItem, ListItemMeta, Listy, Masonry, QRCode, Splitter, SplitterPanel, Statistic, Tag, Tree, Typography, Watermark,
   type CarouselRef, type ListyRef, type QRCodeStatus, type TreeNode,
 } from '../src';
 import { ApiTable, ExampleCard, PageHeading } from './shared';
@@ -23,6 +23,8 @@ interface DataDisplayPageMeta {
 
 const svgImage = (fill: string, accent: string, label: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><rect width="640" height="400" fill="${fill}"/><circle cx="500" cy="120" r="70" fill="${accent}" opacity=".85"/><path d="M0 320 170 170l130 110 100-80 240 190H0Z" fill="${accent}"/><text x="32" y="60" fill="#fff" font-family="sans-serif" font-size="28" font-weight="700">${label}</text></svg>`)}`;
 const covers = [svgImage('#685cf6', '#b6b0ff', 'Aurora'), svgImage('#2f9472', '#9fdcc5', 'Meadow'), svgImage('#c98a29', '#f3d8a3', 'Dune'), svgImage('#222438', '#6f78a8', 'Night')];
+
+const { Title, Text, Paragraph, Link } = Typography;
 
 function TypographyDemo() {
   const { t: dt } = useDemoLocale();
@@ -262,7 +264,9 @@ export const dataDisplayPages: DataDisplayPageMeta[] = [
   {
     id: 'typography', title: 'Typography 排版', icon: 'T', group: '基础组件', eyebrow: 'GENERAL', badge: 'Typography', description: '标题、段落、文本与链接的统一排版，支持复制、编辑、省略展开与多种语义样式。',
     examples: [{ title: '标题、文本样式、复制、编辑与省略', preview: <TypographyDemo />, code: `import { useState } from 'react';
-import { Link, Paragraph, Text, Title, Typography } from 'atelier-ui/typography';
+import { Typography } from 'atelier-ui/typography';
+
+const { Title, Text, Paragraph, Link } = Typography;
 
 export function Intro() {
   const [name, setName] = useState('Atelier 设计系统');
@@ -356,7 +360,7 @@ export function Schedule() {
     </>
   );
 }` }],
-    rows: [['value / defaultValue', 'Date', '— / 今天'], ['onChange', '(date) => void', '—'], ['onSelect', '(date, { source }) => void', '—'], ['onPanelChange', '(date, mode) => void', '—'], ['mode / defaultMode', "'month' | 'year'", "— / 'month'"], ['fullscreen', 'boolean', 'true'], ['cellRender', '(date, info) => ReactNode', '—'], ['disabledDate', '(date) => boolean', '—'], ['validRange', '[Date, Date]', '—'], ['firstDayOfWeek', '0 | 1', '1'], ['weekdayLabels', 'string[]', '日一二三四五六'], ['showToday', 'boolean', 'true'], ['headerRender', '(info) => ReactNode', '—']],
+    rows: [['selectedDates', 'Date[]', '—'], ['value / defaultValue', 'Date', '— / 今天'], ['onChange', '(date) => void', '—'], ['onSelect', '(date, { source }) => void', '—'], ['onPanelChange', '(date, mode) => void', '—'], ['mode / defaultMode', "'month' | 'year'", "— / 'month'"], ['fullscreen', 'boolean', 'true'], ['cellRender', '(date, info) => ReactNode', '—'], ['disabledDate', '(date) => boolean', '—'], ['validRange', '[Date, Date]', '—'], ['firstDayOfWeek', '0 | 1', '1'], ['weekdayLabels', 'string[]', '日一二三四五六'], ['showToday', 'boolean', 'true'], ['headerRender', '(info) => ReactNode', '—']],
   },
   {
     id: 'tree', title: 'Tree 树形控件', icon: '⋮', group: '数据展示', eyebrow: 'DATA DISPLAY', badge: 'Tree', description: '层级数据的展开、选择与级联勾选，支持连线、图标、搜索高亮、异步加载与键盘导航。',
@@ -381,7 +385,7 @@ export function FolderTree() {
     </>
   );
 }` }],
-    rows: [['treeData', 'TreeNode[]', 'required'], ['checkable / checkStrictly', 'boolean', 'false'], ['selectable / multiple', 'boolean', 'true / false'], ['expandedKeys / defaultExpandedKeys / defaultExpandAll', 'string[] / string[] / boolean', '—'], ['onExpand', '(keys, { expanded, node }) => void', '—'], ['selectedKeys / defaultSelectedKeys', 'string[]', '—'], ['onSelect', '(keys, { selected, node }) => void', '—'], ['checkedKeys / defaultCheckedKeys', 'string[]', '—'], ['onCheck', '(keys, { checked, node, halfCheckedKeys }) => void', '—'], ['showLine / showIcon', 'boolean', 'false'], ['icon', 'ReactNode | (node, { expanded, leaf }) => ReactNode', '—'], ['switcherIcon', 'ReactNode', '›'], ['titleRender', '(node) => ReactNode', '—'], ['filterValue', 'string', '—'], ['loadData', '(node) => Promise<void>', '—'], ['expandAction', "'click' | false", 'false'], ['blockNode', 'boolean', 'false'], ['TreeNode', '{ key, title, children?, disabled?, disableCheckbox?, selectable?, checkable?, icon?, isLeaf? }', '—']],
+    rows: [['virtual', 'boolean | { height, itemHeight? }', 'false'], ['onReorder', '(tree: TreeNode[], move: TreeMove) => void', '—'], ['treeData', 'TreeNode[]', 'required'], ['checkable / checkStrictly', 'boolean', 'false'], ['selectable / multiple', 'boolean', 'true / false'], ['expandedKeys / defaultExpandedKeys / defaultExpandAll', 'string[] / string[] / boolean', '—'], ['onExpand', '(keys, { expanded, node }) => void', '—'], ['selectedKeys / defaultSelectedKeys', 'string[]', '—'], ['onSelect', '(keys, { selected, node }) => void', '—'], ['checkedKeys / defaultCheckedKeys', 'string[]', '—'], ['onCheck', '(keys, { checked, node, halfCheckedKeys }) => void', '—'], ['showLine / showIcon', 'boolean', 'false'], ['icon', 'ReactNode | (node, { expanded, leaf }) => ReactNode', '—'], ['switcherIcon', 'ReactNode', '›'], ['titleRender', '(node) => ReactNode', '—'], ['filterValue', 'string', '—'], ['loadData', '(node) => Promise<void>', '—'], ['expandAction', "'click' | false", 'false'], ['blockNode', 'boolean', 'false'], ['TreeNode', '{ key, title, children?, disabled?, disableCheckbox?, selectable?, checkable?, icon?, isLeaf? }', '—']],
   },
   {
     id: 'list', title: 'List 列表', icon: '☰', group: '数据展示', eyebrow: 'DATA DISPLAY', badge: 'List', description: '通用列表容器：头尾、分割线、尺寸、加载骨架、分页、栅格布局与空状态。',

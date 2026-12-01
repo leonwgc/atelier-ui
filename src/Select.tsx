@@ -22,6 +22,10 @@ export interface SelectProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCha
   placeholder?: string;
   searchable?: boolean;
   multiple?: boolean;
+  /** Offer the search text as a new value when it does not match an option. */
+  allowCreate?: boolean;
+  /** Limit selections in multiple mode. Selected options can still be removed. */
+  maxCount?: number;
   disabled?: boolean;
   allowClear?: boolean;
   /** Collapse extra tags into a "+N" badge in multiple mode. */
@@ -54,7 +58,7 @@ function isGroup(item: SelectOption | SelectOptionGroup): item is SelectOptionGr
 
 export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   {
-    options, size = 'md', status, label, hint, error, placeholder: placeholderProp, searchable = false, multiple = false, disabled = false, allowClear = false, maxTagCount, name, prefix,
+    options, size = 'md', status, label, hint, error, placeholder: placeholderProp, searchable: searchableProp = false, allowCreate = false, maxCount, multiple = false, disabled = false, allowClear = false, maxTagCount, name, prefix,
     value, defaultValue, onChange, onSearch, filterOption = true, notFoundContent: notFoundContentProp,
     open: openProp, defaultOpen = false, onOpenChange, placement = 'bottom-start', popupClassName, popupStyle, popupMatchSelectWidth = true, popupRender, optionRender, labelRender,
     className, id, onKeyDown, onBlur, onFocus, ...rest
@@ -64,6 +68,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   const placeholder = placeholderProp === undefined ? t('common.select') : placeholderProp;
   const notFoundContent = notFoundContentProp === undefined ? t('common.noOptions') : notFoundContentProp;
 
+  const searchable = searchableProp || allowCreate;
   const reactId = useId();
   const triggerId = id ?? `at-select-${reactId}`;
   const listId = `${triggerId}-listbox`;
@@ -79,10 +84,15 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
 
   const flatOptions = useMemo(() => options.flatMap((item) => (isGroup(item) ? item.options : [item])), [options]);
   const byValue = useMemo(() => new Map(flatOptions.map((option) => [option.value, option])), [flatOptions]);
+  function selectedOption(key: string) {
+    return byValue.get(key) ?? (allowCreate && key ? { label: key, value: key } : undefined);
+  }
   function lookup(next: SelectValue) {
-    return Array.isArray(next) ? next.map((item) => byValue.get(item)).filter((item): item is SelectOption => Boolean(item)) : byValue.get(next);
+    return Array.isArray(next) ? next.map(selectedOption).filter((item): item is SelectOption => Boolean(item)) : selectedOption(next);
   }
   const selectedValues = useMemo(() => (Array.isArray(current) ? current : current ? [current] : []), [current]);
+  const atLimit = multiple && maxCount != null && selectedValues.length >= maxCount;
+  const unavailable = (option: SelectOption) => option.disabled || (atLimit && !selectedValues.includes(option.value));
   const matches = (option: SelectOption) => {
     if (filterOption === false || !query) return true;
     if (typeof filterOption === 'function') return filterOption(query, option);
@@ -91,6 +101,10 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   const items = useMemo<FlatItem[]>(() => {
     const result: FlatItem[] = [];
     let index = 0;
+    const candidate = query.trim();
+    if (allowCreate && candidate && !flatOptions.some(item => item.value === candidate || item.label.toLocaleLowerCase() === candidate.toLocaleLowerCase())) {
+      result.push({ kind: 'option', option: { label: candidate, value: candidate }, index: index++ });
+    }
     options.forEach((item) => {
       if (isGroup(item)) {
         const visible = item.options.filter(matches);
@@ -103,7 +117,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     });
     return result;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [options, query, filterOption]);
+  }, [options, flatOptions, allowCreate, query, filterOption]);
   const visibleOptions = useMemo(() => items.filter((item): item is Extract<FlatItem, { kind: 'option' }> => item.kind === 'option').map((item) => item.option), [items]);
 
   const showPopup = open && !disabled;
@@ -113,14 +127,14 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   useEffect(() => {
     if (!showPopup) { setQuery(''); setActiveIndex(-1); return; }
     const firstSelected = visibleOptions.findIndex((option) => selectedValues.includes(option.value));
-    setActiveIndex(firstSelected >= 0 ? firstSelected : visibleOptions.findIndex((option) => !option.disabled));
+    setActiveIndex(firstSelected >= 0 ? firstSelected : visibleOptions.findIndex((option) => !unavailable(option)));
     if (searchable) requestAnimationFrame(() => searchRef.current?.focus());
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showPopup]);
   useEffect(() => { scrollIntoViewIfNeeded(listRef.current, activeIndex); }, [activeIndex]);
 
   const toggle = (option: SelectOption) => {
-    if (option.disabled) return;
+    if (unavailable(option)) return;
     if (multiple) {
       const next = selectedValues.includes(option.value) ? selectedValues.filter((item) => item !== option.value) : [...selectedValues, option.value];
       setCurrent(next);
@@ -136,8 +150,8 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     onKeyDown?.(event as KeyboardEvent<HTMLDivElement>);
-    if (event.defaultPrevented || disabled) return;
-    const enabled = visibleOptions.map((option, index) => (option.disabled ? -1 : index)).filter((index) => index >= 0);
+    if (event.defaultPrevented || disabled || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+    const enabled = visibleOptions.map((option, index) => (unavailable(option) ? -1 : index)).filter((index) => index >= 0);
     const step = (direction: 1 | -1) => {
       if (!enabled.length) return;
       const at = enabled.indexOf(activeIndex);
@@ -172,7 +186,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
 
   let display: ReactNode;
   if (multiple) {
-    const list = selectedOptions as SelectOption[];
+    const list = lookup(selectedValues) as SelectOption[];
     const shown = maxTagCount != null ? list.slice(0, maxTagCount) : list;
     const extra = list.length - shown.length;
     display = <span className="at-selector__tags">
@@ -202,9 +216,9 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         data-index={index}
         role="option"
         aria-selected={selected}
-        aria-disabled={option.disabled || undefined}
-        className={cx('at-option', active && 'at-option--active', selected && 'at-option--selected', option.disabled && 'at-option--disabled')}
-        onMouseEnter={() => !option.disabled && setActiveIndex(index)}
+        aria-disabled={unavailable(option) || undefined}
+        className={cx('at-option', active && 'at-option--active', selected && 'at-option--selected', unavailable(option) && 'at-option--disabled')}
+        onMouseEnter={() => !unavailable(option) && setActiveIndex(index)}
         onClick={() => toggle(option)}
       >
         {optionRender ? optionRender(option, { active, selected, query }) : <>
@@ -238,7 +252,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       aria-labelledby={labelId}
       aria-activedescendant={showPopup && activeIndex >= 0 && !searchable ? `${listId}-${activeIndex}` : undefined}
       aria-invalid={Boolean(error) || status === 'error' || undefined}
-      onClick={() => { if (!disabled) setOpen(!open); }}
+      onClick={event => { if (!disabled && event.target !== searchRef.current) setOpen(!open); }}
       onKeyDown={handleKeyDown}
       onBlur={handleBlur}
       onFocus={onFocus}

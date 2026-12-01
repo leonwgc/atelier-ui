@@ -47,3 +47,11 @@ export function DisabledExample() {
 export function MaxLengthExample() {
   return <Textarea label="Project" maxLength={8} />;
 }
+
+export function AutoSizeExample() {
+  return <Textarea label="Release notes" autoSize={{ minRows: 2, maxRows: 5 }} placeholder="Add one change per line" />;
+}
+
+export function ShowCountExample() {
+  return <Textarea label="Project summary" showCount maxLength={80} />;
+}

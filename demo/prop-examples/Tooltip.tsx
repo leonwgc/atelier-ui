@@ -38,3 +38,23 @@ export function ChildrenExample() {
     </Tooltip>
   );
 }
+
+export function OpenExample() {
+  const [open, setOpen] = useState(false);
+  return <>
+    <Button onClick={() => setOpen(!open)}>Toggle hint</Button>
+    <Tooltip open={open} title="Visible on request"><span>Project name</span></Tooltip>
+  </>;
+}
+
+export function DefaultOpenExample() {
+  return <Tooltip defaultOpen title="Enter a unique name"><Button>Project name</Button></Tooltip>;
+}
+
+export function OnOpenChangeExample() {
+  const [open, setOpen] = useState(false);
+  return <>
+    <Tooltip onOpenChange={setOpen} title="Updated today"><Button>Activity</Button></Tooltip>
+    <output aria-live="polite">{open ? 'Hint open' : 'Hint closed'}</output>
+  </>;
+}

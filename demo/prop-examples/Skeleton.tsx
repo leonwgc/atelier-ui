@@ -41,3 +41,11 @@ export function TitleExample() {
 export function ParagraphExample() {
   return <Skeleton paragraph={{ rows: 4 }} />;
 }
+
+export function LoadingExample() {
+  const [enabled, setEnabled] = useState(true);
+  return <>
+    <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>Loading activity</Checkbox>
+    <Skeleton loading={enabled} active>Project activity is up to date.</Skeleton>
+  </>;
+}

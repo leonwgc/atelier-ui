@@ -11,6 +11,8 @@ export interface CalendarCellInfo { type: 'date' | 'month'; today: boolean; sele
 export interface CalendarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'onSelect' | 'defaultValue'> {
   value?: Date;
   defaultValue?: Date;
+  /** Dates marked as selected in a multi-select grid. Use onSelect to update the collection. */
+  selectedDates?: Date[];
   onChange?: (date: Date) => void;
   /** Fires when the visible month or the panel mode changes. */
   onPanelChange?: (date: Date, mode: CalendarMode) => void;
@@ -37,7 +39,7 @@ const addMonths = (date: Date, amount: number) => new Date(date.getFullYear(), d
 const addDays = (date: Date, amount: number) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + amount);
 
 export function Calendar({
-  value, defaultValue, onChange, onPanelChange, onSelect, mode: modeProp, defaultMode = 'month', fullscreen = true, cellRender, disabledDate, validRange, firstDayOfWeek = 1, weekdayLabels: weekdayLabelsProp, showToday = true, headerRender, className, ...props
+  value, defaultValue, selectedDates, onChange, onPanelChange, onSelect, mode: modeProp, defaultMode = 'month', fullscreen = true, cellRender, disabledDate, validRange, firstDayOfWeek = 1, weekdayLabels: weekdayLabelsProp, showToday = true, headerRender, className, ...props
 }: CalendarProps) {
   const { t, formatLocale } = useLocale();
   const formatDate = (date: Date, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(formatLocale, options).format(date);
@@ -134,12 +136,12 @@ export function Calendar({
 
   return <div {...props} className={cx('at-calendar', fullscreen ? 'at-calendar--fullscreen' : 'at-calendar--card', `at-calendar--${mode}`, className)}>
     {header}
-    {mode === 'month' ? <div ref={gridRef} className="at-calendar__grid" role="grid" aria-labelledby={`${id}-label`} onKeyDown={onGridKeyDown}>
+    {mode === 'month' ? <div ref={gridRef} className="at-calendar__grid" role="grid" aria-multiselectable={selectedDates ? true : undefined} aria-labelledby={`${id}-label`} onKeyDown={onGridKeyDown}>
       <div className="at-calendar__weekdays" role="row">{weekdays.map((day) => <span key={day} className="at-calendar__weekday" role="columnheader">{day}</span>)}</div>
       {weeks.map((week, weekIndex) => <div key={weekIndex} className="at-calendar__week" role="row">
         {week.map((date) => {
           const outside = !isSameMonth(date, viewing);
-          const info: CalendarCellInfo = { type: 'date', today: isSameDay(date, today), selected: isSameDay(date, selected), outside, disabled: isDisabled(date) };
+          const info: CalendarCellInfo = { type: 'date', today: isSameDay(date, today), selected: selectedDates ? selectedDates.some(item => isSameDay(date, item)) : isSameDay(date, selected), outside, disabled: isDisabled(date) };
           const extra = cellRender?.(date, info);
           return <div
             key={date.toISOString()}
@@ -154,8 +156,8 @@ export function Calendar({
             onFocus={() => setFocused(date)}
           >
             <span className="at-calendar__date">{date.getDate()}</span>
-            {fullscreen && extra != null && <div className="at-calendar__content">{extra}</div>}
-            {!fullscreen && extra != null && <span className="at-calendar__dot-hint" aria-hidden="true" />}
+            {(fullscreen || selectedDates != null) && extra != null && <div className="at-calendar__content">{extra}</div>}
+            {!fullscreen && !selectedDates && extra != null && <span className="at-calendar__dot-hint" aria-hidden="true" />}
           </div>;
         })}
       </div>)}
@@ -176,7 +178,7 @@ export function Calendar({
           onFocus={() => setFocused(date)}
         >
           <span className="at-calendar__date">{name}</span>
-          {fullscreen && extra != null && <div className="at-calendar__content">{extra}</div>}
+          {(fullscreen || selectedDates != null) && extra != null && <div className="at-calendar__content">{extra}</div>}
         </div>;
       })}
     </div>}

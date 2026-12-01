@@ -1,9 +1,10 @@
 import { DemoThemeProvider, ThemeToggle } from './theme';
 import { DemoLanguageProvider, useDemoLocale, translateDemoValue } from './locale';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import * as formExports from '../src/entries/form';
 import { createRoot } from 'react-dom/client';
 import {
-  Alert, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, CheckboxGroup, Collapse, Controller, DatePicker, Descriptions, Divider, Drawer, Empty, Input, Modal, Pagination, Progress, RadioGroup,
+  Alert, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, CheckboxGroup, Collapse, Controller, DatePicker, Descriptions, Divider, Drawer, Empty, Icon, Input, Modal, Pagination, Progress, RadioGroup,
   Select, Skeleton, Spin, Steps, Switch, Table, Tabs, Tag, Textarea, Timeline, Tooltip, Upload, useFieldArray, useForm, useWatch,
   useModal, type TableColumn,
 } from '../src';
@@ -13,6 +14,7 @@ import { navigationPages, NavigationPage, isNavigationPageId, type NavigationPag
 import { dataDisplayPages, DataDisplayPage, isDataDisplayPageId, type DataDisplayPageId } from './DataDisplayPages';
 import { animationPages, AnimationPage, isAnimationPageId, type AnimationPageId } from './AnimationPages';
 import { PropExamples } from './PropExamples';
+import { NavigationIcon } from './NavigationIcon';
 import { ChevronDown } from '../src/internal/icons';
 import { ApiTable, ExampleCard, PageHeading, PropExamplesSlot } from './shared';
 import './styles.css';
@@ -160,7 +162,7 @@ function App() {
             <ChevronDown className="side-nav__chevron" size={16} />
           </button>
           <div className="side-nav__items" id={groupId} hidden={isCollapsed}>
-            {localizedNavigation.filter((item) => item.group === group).map((item) => <button type="button" key={item.id} title={sidebarCollapsed ? item.title : undefined} aria-label={item.title} aria-current={page === item.id ? 'page' : undefined} className={`side-nav__item ${page === item.id ? 'side-nav__item--active' : ''}`} onClick={() => navigateTo(item)}><span className="side-nav__icon">{item.icon}</span><span className="side-nav__item-label">{item.title}</span>{item.id === 'form' && <span className="nav-tag">NEW</span>}</button>)}
+            {localizedNavigation.filter((item) => item.group === group).map((item) => <button type="button" key={item.id} title={sidebarCollapsed ? item.title : undefined} aria-label={item.title} aria-current={page === item.id ? 'page' : undefined} className={`side-nav__item ${page === item.id ? 'side-nav__item--active' : ''}`} onClick={() => navigateTo(item)}><span className="side-nav__icon"><NavigationIcon glyph={item.icon} /></span><span className="side-nav__item-label">{item.title}</span>{item.id === 'form' && <span className="nav-tag">NEW</span>}</button>)}
           </div>
           </div>;
         })}
@@ -177,7 +179,7 @@ function App() {
         <button className="mobile-menu" type="button" aria-expanded={mobileMenu} aria-label={mobileMenu ? dt("关闭导航") : dt("打开导航")} onClick={() => { setSidebarCollapsed(false); setMobileMenu((open) => !open); }}>☰</button><div className="breadcrumbs"><span>{dt("组件手册")}</span><span className="crumb-separator">/</span><strong>{currentTitle}</strong></div><div className="topbar__right"><div className="language-switch" role="group" aria-label={locale === 'zh-CN' ? '文档语言' : 'Documentation language'}>
         <button type="button" lang="zh-CN" aria-pressed={locale === 'zh-CN'} onClick={() => setLocale('zh-CN')}>中文</button>
         <button type="button" lang="en-US" aria-pressed={locale === 'en-US'} onClick={() => setLocale('en-US')}>English</button>
-      </div><ThemeToggle /><button ref={searchButtonRef} className="search-trigger" type="button" onClick={() => { searchOriginRef.current = searchButtonRef.current; setSearchQuery(''); setActiveResult(0); setSearchOpen(true); }} aria-label={dt("全局搜索，Command 加 K")}><span aria-hidden="true">⌕</span><kbd>⌘ K</kbd></button></div></header>
+      </div><ThemeToggle /><button ref={searchButtonRef} className="search-trigger" type="button" onClick={() => { searchOriginRef.current = searchButtonRef.current; setSearchQuery(''); setActiveResult(0); setSearchOpen(true); }} aria-label={dt("全局搜索，Command 加 K")}><Icon name="search" /><kbd>⌘ K</kbd></button></div></header>
       <div className="content-wrap" ref={contentRef}>
         <PropExamplesSlot.Provider value={<PropExamples page={page} />}>
         {page === 'overview' && <Overview onNavigate={navigatePage} />}
@@ -223,13 +225,13 @@ function App() {
         if (event.key === 'Tab') { event.preventDefault(); searchInputRef.current?.focus(); }
       }}>
         <h2 id="global-search-title" className="sr-only">{dt("搜索组件")}</h2>
-        <div className="global-search__input-wrap"><span aria-hidden="true">⌕</span><input role="combobox" aria-expanded="true" aria-autocomplete="list" ref={searchInputRef} value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setActiveResult(0); }} onKeyDown={(event) => {
+        <div className="global-search__input-wrap"><Icon name="search" /><input role="combobox" aria-expanded="true" aria-autocomplete="list" ref={searchInputRef} value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setActiveResult(0); }} onKeyDown={(event) => {
           if (event.key === 'ArrowDown' && searchResults.length) { event.preventDefault(); setActiveResult((index) => Math.min(index + 1, searchResults.length - 1)); }
           if (event.key === 'ArrowUp' && searchResults.length) { event.preventDefault(); setActiveResult((index) => Math.max(index - 1, 0)); }
           if (event.key === 'Enter' && searchResults[activeResult]) { event.preventDefault(); navigateTo(searchResults[activeResult]); }
         }} placeholder={dt("搜索组件或分类…")} aria-label={dt("搜索组件或分类")} aria-controls="global-search-results" aria-activedescendant={searchResults[activeResult] ? `search-result-${searchResults[activeResult].id}` : undefined} autoComplete="off" /><kbd>ESC</kbd></div>
         <div className="global-search__results" id="global-search-results" role="listbox" aria-label={dt("搜索结果")}>
-          {searchResults.length ? searchResults.map((item, index) => <button type="button" tabIndex={-1} role="option" aria-selected={activeResult === index} id={`search-result-${item.id}`} key={item.id} className={`global-search__result ${activeResult === index ? 'global-search__result--active' : ''}`} onMouseEnter={() => setActiveResult(index)} onClick={() => navigateTo(item)}><span className="global-search__result-icon">{item.icon}</span><span className="global-search__result-copy"><strong>{item.title}</strong><small>{item.group}</small></span><kbd>↵</kbd></button>) : <p className="global-search__empty">{dt("没有找到匹配的组件")}</p>}
+          {searchResults.length ? searchResults.map((item, index) => <button type="button" tabIndex={-1} role="option" aria-selected={activeResult === index} id={`search-result-${item.id}`} key={item.id} className={`global-search__result ${activeResult === index ? 'global-search__result--active' : ''}`} onMouseEnter={() => setActiveResult(index)} onClick={() => navigateTo(item)}><span className="global-search__result-icon"><NavigationIcon glyph={item.icon} /></span><span className="global-search__result-copy"><strong>{item.title}</strong><small>{item.group}</small></span><kbd>↵</kbd></button>) : <p className="global-search__empty">{dt("没有找到匹配的组件")}</p>}
         </div>
         <footer className="global-search__footer"><span>{dt("↑ ↓ 选择")}</span><span>{dt("Enter 打开")}</span><span>{dt("Esc 关闭")}</span></footer>
       </section>
@@ -390,6 +392,7 @@ export function SaveSettingsButton() {
   );
 }`,
   inputs: `import { useState } from 'react';
+import { Icon } from 'atelier-ui/icon';
 import { Input } from 'atelier-ui/input';
 
 export function ProjectFields() {
@@ -401,7 +404,7 @@ export function ProjectFields() {
       <Input
         label="搜索成员"
         placeholder="按姓名或邮箱搜索"
-        prefix={<span aria-hidden="true">⌕</span>}
+        prefix={<Icon name="search" />}
         clearable
         value={query}
         onChange={(event) => setQuery(event.target.value)}
@@ -1075,6 +1078,8 @@ export function ProjectDrawer() {
 }`,
 } as const;
 
+const formHookCount = Object.keys(formExports).filter(name => /^use[A-Z]/.test(name)).length;
+
 function Overview({ onNavigate }: { onNavigate: (page: PageId) => void }) {
   const { t: dt } = useDemoLocale();
 
@@ -1083,7 +1088,7 @@ function Overview({ onNavigate }: { onNavigate: (page: PageId) => void }) {
       <div className="hero__copy"><div className="hero__kicker"><span>✦</span> A small system for thoughtful products</div><h1>{dt("好组件，")}<em>{dt("让界面")}<br />{dt("自然发生。")}</em></h1><p>{dt("一套从零构建的 React 组件库。清晰的 API、克制的视觉与灵活的 Hooks，让产品界面从基础到细节都恰到好处。")}</p><div className="hero__actions"><Button variant="primary" onClick={() => onNavigate('form')}>{dt("探索 Form Hooks")}<span>↗</span></Button><Button onClick={() => onNavigate('buttons')}>{dt("浏览基础组件")}</Button></div><div className="hero__meta"><span><b className="meta-dot meta-dot--purple" /> React 18</span><span><b className="meta-dot meta-dot--green" /> TypeScript</span><span><b className="meta-dot meta-dot--orange" /> CSS Variables</span></div></div>
       <div className="hero-art" aria-label={dt("组件库示例卡片")}><div className="hero-art__halo" /><div className="floating-chip floating-chip--top"><i>✦</i> Thoughtful by design</div><div className="hero-card"><div className="hero-card__top"><span className="hero-card__tag">NEW PROJECT</span><span className="hero-card__more">···</span></div><div className="hero-card__title">Create a workspace</div><div className="hero-card__sub">Tell us a little about your team.</div><div className="mock-label">Workspace name</div><div className="mock-input"><span>✳</span> Northstar Studio</div><div className="mock-label mock-label--spaced">Plan</div><div className="mock-select"><span className="mock-avatar">✦</span><span><b>Studio</b><small>For growing teams</small></span><span className="mock-check">✓</span></div><div className="mock-footer"><span>Step 1 of 3</span><Button variant="primary" size="sm">Continue <span>→</span></Button></div></div><div className="floating-chip floating-chip--bottom"><span className="avatar-stack"><i>J</i><i>M</i><i>A</i></span> Built for real work</div><span className="hero-art__star hero-art__star--one">✳</span><span className="hero-art__star hero-art__star--two">✦</span></div>
     </section>
-    <section className="stats-strip"><div><strong>96</strong><span>{dt("公开组件模块")}</span></div><i /><div><strong>01</strong><span>{dt("灵活的表单 Hooks")}</span></div><i /><div><strong>100<span>%</span></strong><span>{dt("TypeScript 类型支持")}</span></div><i /><div><strong>CSS</strong><span>{dt("变量驱动的主题系统")}</span></div></section>
+    <section className="stats-strip"><div><strong>{__ATELIER_STATS__.modules}</strong><span>{dt("公开组件模块")}</span></div><i /><div><strong>{formHookCount}</strong><span>{dt("表单 Hooks")}</span></div><i /><div><strong>{__ATELIER_STATS__.typedPercent}<span>%</span></strong><span>{dt("TypeScript 类型支持")}</span></div><i /><div><strong>{__ATELIER_STATS__.themeVariables}</strong><span>{dt("CSS 主题变量")}</span></div></section>
     <div className="section-intro"><div><div className="eyebrow"><span className="eyebrow__dot" /> COMPONENT LIBRARY</div><h2>{dt("从基础控件，到完整体验")}</h2><p>{dt("每个组件都经过精心设计，准备好成为你产品的一部分。")}</p></div><span className="section-index">01 — 04</span></div>
     <div className="overview-grid">
       <OverviewTile index="01" title="Form Hooks" subtitle={dt("灵活管理表单状态")} color="lavender" icon="⌘" onClick={() => onNavigate('form')}><div className="tile-form-preview"><div className="tile-form-preview__label">{dt("项目名称")}<i>*</i></div><div className="tile-form-preview__input">Aurora workspace <span>⌁</span></div><div className="tile-form-preview__hint">{dt("名称清晰，团队更易找到")}</div></div><span className="tile-tag">useForm · Controller · useFieldArray</span></OverviewTile>
@@ -1153,9 +1158,9 @@ function InputPage() {
 
   const [query, setQuery] = useState('');
   return <><PageHeading eyebrow="DATA ENTRY" title={dt("Input 输入组件")} description={dt("为文本与多行内容提供清晰、友好的输入体验。")} badge="Input · Textarea" />
-    <ExampleCard title={dt("Input 输入框")} description={dt("支持标签、提示、错误状态、前后缀和清空操作。")} code={codeSamples.inputs}><div className="input-demo-grid"><Input label={dt("项目名称")} placeholder={dt("请输入项目名称")} /><Input label={dt("搜索成员")} placeholder={dt("按姓名或邮箱搜索")} prefix={<span className="search-icon">⌕</span>} clearable value={query} onChange={(event) => setQuery(event.target.value)} /><Input label={dt("工作邮箱")} placeholder="name@company.com" error={dt("请输入有效的邮箱地址")} /><Input label={dt("只读字段")} value="workspace-id-1842" readOnly hint={dt("此字段由系统自动生成")} /></div></ExampleCard>
+    <ExampleCard title={dt("Input 输入框")} description={dt("支持标签、提示、错误状态、前后缀和清空操作。")} code={codeSamples.inputs}><div className="input-demo-grid"><Input label={dt("项目名称")} placeholder={dt("请输入项目名称")} /><Input label={dt("搜索成员")} placeholder={dt("按姓名或邮箱搜索")} prefix={<Icon name="search" />} clearable value={query} onChange={(event) => setQuery(event.target.value)} /><Input label={dt("工作邮箱")} placeholder="name@company.com" error={dt("请输入有效的邮箱地址")} /><Input label={dt("只读字段")} value="workspace-id-1842" readOnly hint={dt("此字段由系统自动生成")} /></div></ExampleCard>
     <ExampleCard title={dt("Textarea 多行输入")} description={dt("适合备注、描述等较长内容。")} code={codeSamples.textarea}><div className="textarea-demo"><Textarea label={dt("项目简介")} placeholder={dt("描述一下这个项目…")} rows={4} hint={dt("简单介绍项目目标和团队协作方式")} /></div></ExampleCard>
-    <ApiTable rows={[["label", "string", "—"], ["hint / error", "string", "—"], ["prefix / suffix", "ReactNode", "—"], ["clearable", "boolean", "false"], ["size", "'sm' | 'md' | 'lg'", "'md'"], ["rows", "number", "3"]]} />
+    <ApiTable rows={[["variant", "outlined | filled | borderless | underlined", "outlined"], ["showCount", "boolean", "false"], ["label", "string", "—"], ["hint / error", "string", "—"], ["prefix / suffix", "ReactNode", "—"], ["clearable", "boolean", "false"], ["size", "'sm' | 'md' | 'lg'", "'md'"], ["rows", "number", "3"]]} />
   </>;
 }
 
@@ -1206,7 +1211,7 @@ function AlertPage() {
         <Alert variant="error" title={dt("保存失败")}>{dt("网络连接中断，请重试。")}</Alert>
       </div>
     </ExampleCard>
-    <ApiTable rows={[["variant", "info | success | warning | error", "info"], ["title", "ReactNode", "—"], ["closable", "boolean", "false"], ["onClose", "() => void", "—"]]} />
+    <ApiTable rows={[["action", "ReactNode", "—"], ["variant", "info | success | warning | error", "info"], ["title", "ReactNode", "—"], ["closable", "boolean", "false"], ["onClose", "() => void", "—"]]} />
   </>;
 }
 
@@ -1237,7 +1242,7 @@ function AvatarPage() {
         <span className="demo-hint">{dt("图片加载失败时自动回退到姓名标记")}</span>
       </div>
     </ExampleCard>
-    <ApiTable rows={[["src", "string", "—"], ["alt / name", "string", "—"], ["size", "sm | md | lg", "md"]]} />
+    <ApiTable rows={[["shape", "circle | square", "circle"], ["src", "string", "—"], ["alt / name", "string", "—"], ["size", "sm | md | lg", "md"]]} />
   </>;
 }
 
@@ -1253,7 +1258,7 @@ function TooltipPage() {
         <span className="demo-hint">{dt("将鼠标移到按钮上，或使用 Tab 键聚焦")}</span>
       </div>
     </ExampleCard>
-    <ApiTable rows={[["title", "ReactNode", "required"], ["placement", "top | bottom | left | right", "top"], ["children", "ReactNode", "required"]]} />
+    <ApiTable rows={[["open / defaultOpen", "boolean", "— / false"], ["onOpenChange", "(open: boolean) => void", "—"], ["title", "ReactNode", "required"], ["placement", "top | bottom | left | right", "top"], ["children", "ReactNode", "required"]]} />
   </>;
 }
 
@@ -1313,7 +1318,7 @@ function ProgressPage() {
   const [percent, setPercent] = useState(68);
   return <><PageHeading eyebrow="FEEDBACK" title={dt("Progress 进度条")} description={dt("用进度和状态让长时间任务保持可见。")} badge="Progress" />
     <ExampleCard title={dt("进度与状态")} description={dt("百分比会限制在 0 至 100，并支持自定义文案和颜色。")} code={codeSamples.progress}><div className="common-demo-stack"><Progress percent={percent} status="active" label={dt("上传中 {0}%", { 0: percent })} /><Progress percent={100} /><Progress percent={42} status="exception" label={dt("上传失败 · 42%")} /><Button onClick={() => setPercent((value) => value >= 100 ? 0 : value + 8)}>{dt("推进进度")}</Button></div></ExampleCard>
-    <ApiTable rows={[["percent", "number", "required"], ["status", "normal | active | success | exception", dt("自动判断")], ["showInfo", "boolean", "true"], ["strokeColor", "string", dt("主题色")], ["label", "ReactNode", dt("百分比")]]} />
+    <ApiTable rows={[["type", "line | circle | dashboard", "line"], ["percent", "number", "required"], ["status", "normal | active | success | exception", dt("自动判断")], ["showInfo", "boolean", "true"], ["strokeColor", "string", dt("主题色")], ["label", "ReactNode", dt("百分比")]]} />
   </>;
 }
 
@@ -1323,7 +1328,7 @@ function SkeletonPage() {
   return <><PageHeading eyebrow="FEEDBACK" title={dt("Skeleton 骨架屏")} description={dt("内容加载时先展示结构轮廓，减少页面跳动。")} badge="Skeleton" />
     <ExampleCard title={dt("动态骨架")} description={dt("支持头像、标题和可配置行数。")} code={codeSamples.skeleton}><Skeleton active avatar title paragraph={{ rows: 3 }} /></ExampleCard>
     <ExampleCard title={dt("简洁占位")} code={codeSamples.skeletonSimple}><Skeleton title={false} paragraph={{ rows: 2 }} /></ExampleCard>
-    <ApiTable rows={[["active", "boolean", "false"], ["avatar", "boolean", "false"], ["title", "boolean", "true"], ["paragraph", "boolean | { rows?: number }", "true"]]} />
+    <ApiTable rows={[["loading", "boolean", "true"], ["active", "boolean", "false"], ["avatar", "boolean", "false"], ["title", "boolean", "true"], ["paragraph", "boolean | { rows?: number }", "true"]]} />
   </>;
 }
 
@@ -1344,7 +1349,7 @@ function TabsPage() {
   const [activeKey, setActiveKey] = useState('overview');
   return <><PageHeading eyebrow="NAVIGATION" title={dt("Tabs 标签页")} description={dt("在同一页面内切换相互关联的内容视图。")} badge="Tabs" />
     <ExampleCard title={dt("受控标签页")} description={dt("支持受控或默认选中，并提供键盘方向键切换。")} code={codeSamples.tabs}><Tabs activeKey={activeKey} onChange={setActiveKey} items={[{ key: 'overview', label: dt("概览"), children: dt("项目进度和关键指标会显示在这里。") }, { key: 'members', label: dt("成员"), children: dt("管理项目成员与权限。") }, { key: 'activity', label: dt("动态"), children: dt("查看项目最近的变更。") }]} /></ExampleCard>
-    <ApiTable rows={[["items", "TabItem[]", "required"], ["items[].key", "string", "required"], ["items[].label", "ReactNode", "required"], ["items[].children", "ReactNode", "required"], ["activeKey", "string", dt("非受控")], ["onChange", "(key) => void", "—"]]} />
+    <ApiTable rows={[["orientation", "horizontal | vertical", "horizontal"], ["items", "TabItem[]", "required"], ["items[].key", "string", "required"], ["items[].label", "ReactNode", "required"], ["items[].children", "ReactNode", "required"], ["activeKey", "string", dt("非受控")], ["onChange", "(key) => void", "—"]]} />
   </>;
 }
 
@@ -1353,7 +1358,7 @@ function CardPage() {
 
   return <><PageHeading eyebrow="FOUNDATIONS" title={dt("Card 卡片")} description={dt("将相关内容、操作和信息组织在独立容器中。")} badge="Card" />
     <ExampleCard title={dt("带标题与操作的卡片")} description={dt("支持标题、辅助操作和悬停反馈。")} code={codeSamples.card}><div className="card-demo"><Card title={dt("品牌视觉升级")} extra={<Button variant="tertiary">{dt("查看详情")}</Button>} hoverable><p>{dt("正在为新一季产品更新品牌视觉与设计规范。")}</p><span>{dt("最近更新 · 3 分钟前")}</span></Card><Card title={dt("快速提示")} bordered={false}>{dt("卡片可以按需关闭边框，适合嵌入分组内容。")}</Card></div></ExampleCard>
-    <ApiTable rows={[["title", "ReactNode", "—"], ["extra", "ReactNode", "—"], ["hoverable", "boolean", "false"], ["bordered", "boolean", "true"], ["children", "ReactNode", "—"]]} />
+    <ApiTable rows={[["cover / actions", "ReactNode", "—"], ["loading", "boolean", "false"], ["title", "ReactNode", "—"], ["extra", "ReactNode", "—"], ["hoverable", "boolean", "false"], ["bordered", "boolean", "true"], ["children", "ReactNode", "—"]]} />
   </>;
 }
 
@@ -1405,7 +1410,7 @@ function DatePickerPage() {
   const [date, setDate] = useState('2026-11-15');
   return <><PageHeading eyebrow="DATA ENTRY" title={dt("DatePicker 日期选择")} description={dt("使用浏览器原生日期控件输入和选择日期。")} badge="DatePicker" />
     <ExampleCard title={dt("发布日期")} description={dt("保留原生键盘与平台日期选择交互。")} code={codeSamples.datePicker}><div className="common-demo-stack"><DatePicker label={dt("预计发布日期")} hint={dt("选择一个工作日作为目标日期")} value={date} onChange={(event) => setDate(event.target.value)} /><span className="demo-hint">{dt("当前值：")}{date}</span><DatePicker label={dt("只读日期")} defaultValue="2026-10-27" disabled /></div></ExampleCard>
-    <ApiTable rows={[["label", "ReactNode", "—"], ["hint / error", "ReactNode", "—"], ["value / defaultValue", "string", "—"], ["min / max", "string", "—"], ["disabled", "boolean", "false"], ["onChange", "ChangeEvent<HTMLInputElement>", "—"]]} />
+    <ApiTable rows={[["picker", "date | month | week | datetime-local", "date"], ["MultiplePicker.value / defaultValue", "string[]", "[]"], ["MultiplePicker.onChange", "(dates: string[]) => void", "—"], ["MultiplePicker.cellRender / disabledDate", "CalendarProps", "—"], ["MultiplePicker.label / disabled", "string / boolean", "— / false"], ["RangePicker.value / defaultValue", "[start: string, end: string]", "['', '']"], ["RangePicker.onChange", "(range: DateRange) => void", "—"], ["RangePicker.labels", "[ReactNode, ReactNode]", dt("开始日期 / 结束日期")], ["RangePicker.picker", "date | month | week | datetime-local", "date"], ["RangePicker.min / max", "string", "—"], ["RangePicker.disabled", "boolean", "false"], ["label", "ReactNode", "—"], ["hint / error", "ReactNode", "—"], ["value / defaultValue", "string", "—"], ["min / max", "string", "—"], ["disabled", "boolean", "false"], ["onChange", "ChangeEvent<HTMLInputElement>", "—"]]} />
   </>;
 }
 
@@ -1415,7 +1420,7 @@ function UploadPage() {
   const [fileNames, setFileNames] = useState<string[]>([]);
   return <><PageHeading eyebrow="DATA ENTRY" title={dt("Upload 上传")} description={dt("通过选择文件或拖放文件，将本地内容接入业务流程。")} badge="Upload" />
     <ExampleCard title={dt("项目附件")} description={dt("支持文件类型过滤、多选、拖放和移除已选文件。")} code={codeSamples.upload}><div className="upload-demo"><Upload accept=".pdf,.png,.jpg" multiple onChange={(files) => setFileNames(files.map((file) => file.name))} /><span className="demo-hint">{fileNames.length ? dt("已选择 {0} 个文件", { 0: fileNames.length }) : dt("选择的文件仅保存在当前演示状态中")}</span></div></ExampleCard>
-    <ApiTable rows={[["accept", "string", "—"], ["multiple", "boolean", "false"], ["disabled", "boolean", "false"], ["onChange", "(files: File[]) => void", "—"]]} />
+    <ApiTable rows={[["directory / pastable", "boolean", "false"], ["listType", "text | picture", "text"], ["customRequest", "(request: UploadRequest) => Promise<void>", "—"], ["maxCount", "number", "—"], ["accept", "string", "—"], ["multiple", "boolean", "false"], ["disabled", "boolean", "false"], ["onChange", "(files: File[]) => void", "—"]]} />
   </>;
 }
 
@@ -1425,7 +1430,7 @@ function DrawerPage() {
   const [open, setOpen] = useState(false);
   return <><PageHeading eyebrow="FEEDBACK" title={dt("Drawer 抽屉")} description={dt("从页面边缘展示辅助内容，同时保留当前页面上下文。")} badge="Drawer" />
     <ExampleCard title={dt("项目详情抽屉")} description={dt("支持左右方向、遮罩关闭和 Escape 关闭。")} code={codeSamples.drawer}><div className="common-demo-row"><Button variant="primary" onClick={() => setOpen(true)}>{dt("查看项目详情")}</Button><span className="demo-hint">{dt("点击打开右侧抽屉")}</span><Drawer open={open} title={dt("项目详情")} onClose={() => setOpen(false)}><p>{dt("项目成员、访问权限和最近动态会显示在这里。")}</p><Descriptions column={1} items={[{ key: 'owner', label: dt("负责人"), children: dt("林知夏") }, { key: 'status', label: dt("状态"), children: dt("进行中") }]} /></Drawer></div></ExampleCard>
-    <ApiTable rows={[["open", "boolean", "required"], ["title", "ReactNode", "—"], ["placement", "left | right", "right"], ["width", "number | string", "420"], ["onClose", "() => void", "required"], ["maskClosable / closeOnEscape", "boolean", "true"]]} />
+    <ApiTable rows={[["height", "number | string", "320"], ["open", "boolean", "required"], ["title", "ReactNode", "—"], ["placement", "left | right | top | bottom", "right"], ["width", "number | string", "420"], ["onClose", "() => void", "required"], ["maskClosable / closeOnEscape", "boolean", "true"]]} />
   </>;
 }
 
@@ -1463,7 +1468,7 @@ function TablePage() {
     <ExampleCard title={dt("项目列表")} description={dt("本地分页、排序、筛选与行选择。")} code={codeSamples.table}><div className="table-toolbar"><div><strong>{dt("所有项目")}</strong><span>{dt("共 9 个项目")}</span></div><div><Button onClick={() => { setLoading(true); window.setTimeout(() => setLoading(false), 850); }}>{dt("↻ 刷新数据")}</Button><Button variant="primary">{dt("＋ 新建项目")}</Button></div></div><Table<Project> rowKey="id" columns={localizedProjectColumns} dataSource={localizedProjects} rowSelection={{ selectedRowKeys: selected, onChange: setSelected }} loading={loading} onChange={(change) => console.info('Table change', change)} /><div className="table-selection-note">{selected.length ? dt("已选择 {0} 个项目", { 0: selected.length }) : dt("点击行首复选框，选择需要批量操作的项目")}</div></ExampleCard>
     <ExampleCard title={dt("服务端分页模式")} description={dt("通过受控模式将分页和筛选交给业务请求。")} code={codeSamples.serverTable}><div className="server-table-toolbar"><span>{dt("服务端数据模拟 · 每页 4 条")}</span><span>{dt("当前请求页：")}<b>{serverPage}</b></span></div><Table<Project> mode="server" rowKey="id" columns={localizedProjectColumns} dataSource={serverData} currentPage={serverPage} total={localizedProjects.length} pageSize={4} pageSizeOptions={[4]} onChange={(change) => { setServerPage(change.page); }} /></ExampleCard>
     <ExampleCard title={dt("固定列与展开行")} description={dt("横向滚动时固定首尾列，并在行内展开详情。")} code={codeSamples.tableFixedExpand}><Table<Project> rowKey="id" columns={fixedColumns} dataSource={localizedProjects.slice(0, 3)} expandable={{ expandedRowRender: (record) => dt("{0} 由 {1} 负责，共 {2} 位成员。", { 0: record.name, 1: record.owner, 2: record.members }) }} /></ExampleCard>
-    <ApiTable rows={[["columns[].fixed", "'left' | 'right'", "-"], ["expandable.expandedRowRender", "(record, index) => ReactNode", "required"], ["expandable.rowExpandable", "(record) => boolean", "-"], ["expandable.expandedRowKeys", "Key[]", "-"], ["expandable.defaultExpandedRowKeys", "Key[]", "[]"], ["expandable.onExpandedRowsChange", "(keys: Key[]) => void", "-"]]} />
+    <ApiTable rows={[["scrollHeight", "number | string", "—"], ["virtual", "boolean | { rowHeight: number }", "false"], ["columns[].children", "TableColumn[]", "—"], ["columns[].onCell", "(record, index) => TdHTMLAttributes", "—"], ["columns[].fixed", "'left' | 'right'", "-"], ["expandable.expandedRowRender", "(record, index) => ReactNode", "required"], ["expandable.rowExpandable", "(record) => boolean", "-"], ["expandable.expandedRowKeys", "Key[]", "-"], ["expandable.defaultExpandedRowKeys", "Key[]", "[]"], ["expandable.onExpandedRowsChange", "(keys: Key[]) => void", "-"]]} />
   </>;
 }
 

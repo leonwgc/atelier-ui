@@ -6,3 +6,5 @@
 .at-card__header h3 { margin: 0; color: var(--at-color-subtle); font-size: var(--at-font-size-md); font-weight: 600; }
 .at-card__extra { color: var(--at-color-muted); font-size: 13px; }
 .at-card__body { padding: 16px; color: var(--at-color-subtle); font-size: 14px; line-height: 1.65; }
+.at-card__cover > * { display: block; max-width: 100%; }
+.at-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; border-top: 1px solid var(--at-color-border); }

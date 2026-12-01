@@ -10,3 +10,8 @@
 @keyframes at-drawer-enter-right { from { transform: translateX(14px); opacity: .8; } to { transform: translateX(0); opacity: 1; } }
 @keyframes at-drawer-enter-left { from { transform: translateX(-14px); opacity: .8; } to { transform: translateX(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .at-drawer-mask, .at-drawer { animation-duration: .01ms; } }
+.at-drawer--top, .at-drawer--bottom { width: 100%; max-width: none; max-height: 100%; }
+.at-drawer--top { align-self: flex-start; animation-name: at-drawer-enter-top; }
+.at-drawer--bottom { align-self: flex-end; animation-name: at-drawer-enter-bottom; }
+@keyframes at-drawer-enter-top { from { transform: translateY(-14px); opacity: .8; } to { transform: translateY(0); opacity: 1; } }
+@keyframes at-drawer-enter-bottom { from { transform: translateY(14px); opacity: .8; } to { transform: translateY(0); opacity: 1; } }

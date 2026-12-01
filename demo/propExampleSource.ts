@@ -19,6 +19,11 @@ function references(node: ts.Node) {
   return names;
 }
 
+function bindingNames(name: ts.BindingName): string[] {
+  if (ts.isIdentifier(name)) return [name.text];
+  return name.elements.flatMap(element => ts.isBindingElement(element) ? bindingNames(element.name) : []);
+}
+
 export function propExampleSource(): Plugin {
   return {
     name: 'atelier-prop-examples',
@@ -33,7 +38,9 @@ export function propExampleSource(): Plugin {
       const entries: string[] = [];
       for (const statement of ast.statements) {
         if (ts.isVariableStatement(statement)) {
-          for (const decl of statement.declarationList.declarations) declarations.set(decl.name.getText(ast), statement);
+          for (const decl of statement.declarationList.declarations) {
+            for (const name of bindingNames(decl.name)) declarations.set(name, statement);
+          }
         }
         if (!ts.isFunctionDeclaration(statement) || !statement.name) continue;
         const name = statement.name.text;

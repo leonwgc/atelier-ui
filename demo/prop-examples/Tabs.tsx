@@ -1,3 +1,4 @@
+import { Select } from '../../src/entries/select';
 import { useState } from 'react';
 import { Tabs } from '../../src/entries/tabs';
 
@@ -31,4 +32,15 @@ export function OnChangeExample() {
       <output aria-live="polite">{result || '—'}</output>
     </>
   );
+}
+
+export function OrientationExample() {
+  const choices = ["vertical", "horizontal"] as const;
+  const [index, setIndex] = useState(0);
+  return <>
+    <Select label="orientation" className="prop-demo__choice" size="sm"
+      options={choices.map((item, i) => ({ value: String(i), label: item }))}
+      value={String(index)} onChange={value => setIndex(Number(value))} />
+    <Tabs orientation={choices[index]} items={items} />
+  </>;
 }

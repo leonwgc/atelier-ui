@@ -226,3 +226,11 @@ export function PopupClassNameExample() {
 export function PopupStyleExample() {
   return <TimePicker defaultValue="09:30:00" popupStyle={{ border: '2px solid rebeccapurple' }} />;
 }
+
+export function NeedConfirmExample() {
+  const [value, setValue] = useState<string | null>('09:30');
+  return <>
+    <TimePicker needConfirm label="Meeting time" value={value} onChange={setValue} />
+    <output aria-live="polite">{value}</output>
+  </>;
+}

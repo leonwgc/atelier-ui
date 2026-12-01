@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Select } from '../../src/entries/select';
 import { Checkbox } from '../../src/entries/checkbox';
-import { Link } from '../../src/entries/typography';
+import { Typography } from '../../src/entries/typography';
+
+const { Link } = Typography;
 
 export function TypeExample() {
   const choices = ['success', 'secondary', 'danger', 'warning'] as const;

@@ -1,7 +1,7 @@
 import { useConfig, type ColorScheme } from '../ConfigProvider';
 import { createTranslator, resolveLocale, useLocale, type Locale, type LocaleInput } from '../locale';
 import { createRoot, type Root } from 'react-dom/client';
-import { useEffect, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useMemo, useSyncExternalStore, type ReactNode } from 'react';
 import '../styles/message.css';
 import '../styles/notification.css';
 
@@ -206,28 +206,43 @@ export function FeedbackHost({ standalone = false }: { standalone?: boolean }) {
   </div>;
 }
 /** Static feedback is rendered in a separate React root; bind the caller's Provider explicitly. */
-export function useMessage() {
+export function useMessage(defaults?: Pick<MessageOptions, 'duration'>) {
   const locale = useLocale();
   const { colorScheme } = useConfig();
-  return {
-    open: (content: ReactNode, options: MessageOptions = {}) => message.open(content, { ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    success: (content: ReactNode, options: MessageOptions = {}) => message.success(content, { ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    info: (content: ReactNode, options: MessageOptions = {}) => message.info(content, { ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    warning: (content: ReactNode, options: MessageOptions = {}) => message.warning(content, { ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    error: (content: ReactNode, options: MessageOptions = {}) => message.error(content, { ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    destroy: message.destroy,
-  };
+  const duration = defaults?.duration;
+  return useMemo(() => {
+    const bind = (options: MessageOptions = {}) => ({
+      ...options, duration: options.duration ?? duration,
+      locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme,
+    });
+    return {
+      open: (content: ReactNode, options?: MessageOptions) => message.open(content, bind(options)),
+      success: (content: ReactNode, options?: MessageOptions) => message.success(content, bind(options)),
+      info: (content: ReactNode, options?: MessageOptions) => message.info(content, bind(options)),
+      warning: (content: ReactNode, options?: MessageOptions) => message.warning(content, bind(options)),
+      error: (content: ReactNode, options?: MessageOptions) => message.error(content, bind(options)),
+      destroy: message.destroy,
+    };
+  }, [locale, colorScheme, duration]);
 }
 
-export function useNotification() {
+export function useNotification(defaults?: Pick<NotificationOptions, 'duration' | 'placement'>) {
   const locale = useLocale();
   const { colorScheme } = useConfig();
-  return {
-    open: (options: NotificationOptions) => notification.open({ ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    success: (options: Omit<NotificationOptions, 'type'>) => notification.success({ ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    info: (options: Omit<NotificationOptions, 'type'>) => notification.info({ ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    warning: (options: Omit<NotificationOptions, 'type'>) => notification.warning({ ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    error: (options: Omit<NotificationOptions, 'type'>) => notification.error({ ...options, locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme }),
-    destroy: notification.destroy,
-  };
+  const duration = defaults?.duration;
+  const placement = defaults?.placement;
+  return useMemo(() => {
+    const bind = (options: NotificationOptions) => ({
+      ...options, duration: options.duration ?? duration, placement: options.placement ?? placement,
+      locale: options.locale ?? locale, colorScheme: options.colorScheme ?? colorScheme,
+    });
+    return {
+      open: (options: NotificationOptions) => notification.open(bind(options)),
+      success: (options: Omit<NotificationOptions, 'type'>) => notification.success(bind(options)),
+      info: (options: Omit<NotificationOptions, 'type'>) => notification.info(bind(options)),
+      warning: (options: Omit<NotificationOptions, 'type'>) => notification.warning(bind(options)),
+      error: (options: Omit<NotificationOptions, 'type'>) => notification.error(bind(options)),
+      destroy: notification.destroy,
+    };
+  }, [locale, colorScheme, duration, placement]);
 }

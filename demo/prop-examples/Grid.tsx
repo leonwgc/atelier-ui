@@ -2,10 +2,10 @@ import { Grid, GridCol } from '../../src/entries/grid';
 
 export function ColumnsExample() {
   return (
-    <Grid columns={4}>
+    <Grid columns={{ xs: 1, sm: 2, md: 4 }}>
       <>
-        <GridCol span={2}>Aurora</GridCol>
-        <GridCol>Orion</GridCol>
+        <GridCol span={{ xs: 1, md: 2 }}>Aurora</GridCol>
+        <GridCol span={1}>Orion</GridCol>
       </>
     </Grid>
   );

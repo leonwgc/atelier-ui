@@ -1,3 +1,4 @@
+import { Checkbox } from '../../src/entries/checkbox';
 import { useState } from 'react';
 import { Switch } from '../../src/entries/switch';
 
@@ -30,4 +31,12 @@ export function OnChangeExample() {
       <output aria-live="polite">{result || '—'}</output>
     </>
   );
+}
+
+export function LoadingExample() {
+  const [enabled, setEnabled] = useState(true);
+  return <>
+    <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>Saving preferences</Checkbox>
+    <Switch aria-label="Product updates" defaultChecked loading={enabled} />
+  </>;
 }

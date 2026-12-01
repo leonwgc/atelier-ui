@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Checkbox } from '../../src/entries/checkbox';
-import { Tree } from '../../src/entries/tree';
+import { Tree, type TreeNode } from '../../src/entries/tree';
 
 const branches = [
   {
@@ -216,4 +216,19 @@ export function BlockNodeExample() {
 
 export function LabelExample() {
   return <Tree treeData={branches} defaultExpandAll label="Workspace" />;
+}
+
+export function OnReorderExample() {
+  const [nodes, setNodes] = useState<TreeNode[]>(branches);
+  const [moved, setMoved] = useState('');
+  return <>
+    <Tree label="Reorder projects with drag or Alt + arrow keys" defaultExpandAll treeData={nodes}
+      onReorder={(next, move) => { setNodes(next); setMoved([move.key, move.position, move.target].join(' ')); }} />
+    <output aria-live="polite">{moved || '—'}</output>
+  </>;
+}
+
+export function VirtualExample() {
+  const projects = Array.from({ length: 2000 }, (_, i) => ({ key: String(i), title: 'Project ' + (i + 1) }));
+  return <Tree treeData={projects} virtual={{ height: 224, itemHeight: 32 }} label="Project directory" />;
 }

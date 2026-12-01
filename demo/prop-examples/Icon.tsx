@@ -36,3 +36,7 @@ export function ClassNameExample() {
     </>
   );
 }
+
+export function ChildrenExample() {
+  return <Icon title="Activity" size={28}><path d="M2 12h5l3-8 4 16 3-8h5" /></Icon>;
+}

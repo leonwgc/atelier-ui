@@ -285,3 +285,13 @@ export function LabelRenderExample() {
     />
   );
 }
+
+export function AllowCreateExample() {
+  return <Select multiple allowCreate label="Project tags" placeholder="Choose or type a tag"
+    options={[{ value: 'design', label: 'Design' }]} />;
+}
+
+export function MaxCountExample() {
+  return <Select multiple maxCount={2} label="Choose two reviewers"
+    options={['Ada', 'Luna', 'Alex'].map(name => ({ label: name, value: name }))} />;
+}

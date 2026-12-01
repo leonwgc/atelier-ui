@@ -1,3 +1,5 @@
+import { InputNumber } from './InputNumber';
+import { Button } from './Button';
 import { useLocale } from './locale';
 import { forwardRef, useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes, type PointerEvent as ReactPointerEvent } from 'react';
 import './styles/theme.css';
@@ -102,7 +104,7 @@ function makeColor(hsv: HSVA): ColorValue {
   return { hex: toHex(rgb), rgb, hsv, toString: (format: ColorFormat = 'hex') => formatColor(rgb, format) };
 }
 
-export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function ColorPicker(
+const SolidPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function ColorPicker(
   {
     value, defaultValue = '#685cf6', onChange, onChangeComplete, format = 'hex', showAlpha = false, showText = true, presets, disabled = false, allowClear = false,
     size = 'md', status, label, hint, error, placeholder: placeholderProp, open: openProp, onOpenChange, placement = 'bottom-start', popupClassName, popupStyle, className, id, ...rest
@@ -256,3 +258,56 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function
     </Popup>
   </FieldShell>;
 });
+
+export interface GradientColor {
+  angle: number;
+  stops: Array<{ color: string; percent: number }>;
+}
+
+export interface GradientPickerProps {
+  value?: GradientColor;
+  defaultValue?: GradientColor;
+  onChange?: (gradient: GradientColor) => void;
+  disabled?: boolean;
+  label?: string;
+}
+
+const defaultGradient: GradientColor = {
+  angle: 90,
+  stops: [{ color: '#685cf6', percent: 0 }, { color: '#9890ff', percent: 100 }],
+};
+
+function GradientPicker({ value, defaultValue = defaultGradient, onChange, disabled, label }: GradientPickerProps) {
+  const { t } = useLocale();
+  const [gradient, setGradient] = useControllableState(value, defaultValue, onChange);
+  const ordered = [...gradient.stops].sort((a, b) => a.percent - b.percent);
+  const colors = ordered.map(stop => `${stop.color} ${stop.percent}%`);
+  const background = colors.length > 1 ? `linear-gradient(${gradient.angle}deg, ${colors.join(', ')})` : ordered[0]?.color;
+  const updateStop = (index: number, changes: Partial<GradientColor['stops'][number]>) =>
+    setGradient(current => ({ ...current, stops: current.stops.map((stop, i) => i === index ? { ...stop, ...changes } : stop) }));
+  const addStop = () => {
+    let widest = 0;
+    let percent = 50;
+    for (let index = 1; index < ordered.length; index++) {
+      const gap = ordered[index].percent - ordered[index - 1].percent;
+      if (gap > widest) { widest = gap; percent = ordered[index - 1].percent + gap / 2; }
+    }
+    setGradient(current => ({ ...current, stops: [...current.stops, { color: ordered[0]?.color ?? '#685cf6', percent: Math.round(percent) }] }));
+  };
+  return <div className="at-gradient-picker" role="group" aria-label={label ?? t('color.gradient')}>
+    <div className="at-gradient-picker__preview" style={{ background }} />
+    <InputNumber label={t('color.angle')} min={0} max={360} value={gradient.angle} disabled={disabled}
+      onChange={angle => { if (angle != null) setGradient(current => ({ ...current, angle })); }} />
+    {gradient.stops.map((stop, index) => <div className="at-gradient-picker__stop" key={index}>
+      <SolidPicker label={t('color.stop', { number: index + 1 })} value={stop.color} showAlpha disabled={disabled}
+        onChange={color => updateStop(index, { color })} />
+      <InputNumber label={t('color.position', { number: index + 1 })} min={0} max={100} suffix="%" disabled={disabled}
+        value={stop.percent} onChange={percent => { if (percent != null) updateStop(index, { percent }); }} />
+      <Button size="sm" disabled={disabled || gradient.stops.length <= 2} aria-label={t('common.removeItem', { name: t('color.stop', { number: index + 1 }) })}
+        onClick={() => setGradient(current => ({ ...current, stops: current.stops.filter((_, i) => i !== index) }))}>{t('common.remove')}</Button>
+    </div>)}
+    <Button size="sm" disabled={disabled} onClick={addStop}>{t('color.addStop')}</Button>
+  </div>;
+}
+
+export const ColorPicker = Object.assign(SolidPicker, { Gradient: GradientPicker });

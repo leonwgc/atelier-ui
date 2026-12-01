@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Select } from '../../src/entries/select';
 import { Checkbox } from '../../src/entries/checkbox';
-import { Title } from '../../src/entries/typography';
+import { Typography } from '../../src/entries/typography';
+
+const { Title } = Typography;
 
 export function LevelExample() {
   const choices = [3, 1, 2, 4, 5] as const;

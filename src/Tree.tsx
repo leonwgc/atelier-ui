@@ -1,5 +1,6 @@
+import { visibleRowRange } from './internal/virtual';
 import { useLocale } from './locale';
-import { createContext, useContext, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { createContext, useContext, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type HTMLAttributes, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import './styles/theme.css';
 import './styles/tree.css';
 import { highlightMatch } from './internal/Field';
@@ -18,10 +19,15 @@ export interface TreeNode {
   isLeaf?: boolean;
 }
 
+export interface TreeMove { key: string; target: string; position: 'before' | 'inside' | 'after' }
 export interface TreeCheckInfo { checked: boolean; node: TreeNode; halfCheckedKeys: string[] }
 
 export interface TreeProps extends Omit<HTMLAttributes<HTMLUListElement>, 'onSelect'> {
   treeData: TreeNode[];
+  /** Enable drag-and-drop and Alt+arrow reordering. Apply the new tree to commit the move. */
+  onReorder?: (data: TreeNode[], move: TreeMove) => void;
+  /** Render only visible fixed-height rows, including nodes revealed by search or expansion. */
+  virtual?: boolean | { height: number; itemHeight?: number };
   checkable?: boolean;
   /** Check nodes independently instead of cascading to parents and children. */
   checkStrictly?: boolean;
@@ -53,6 +59,11 @@ export interface TreeProps extends Omit<HTMLAttributes<HTMLUListElement>, 'onSel
 }
 
 interface TreeContextValue {
+  drag?: {
+    start: (node: TreeNode) => void;
+    end: () => void;
+    over: (event: DragEvent<HTMLDivElement>, target: TreeNode, commit: boolean) => void;
+  };
   checkable: boolean;
   selectable: boolean;
   showLine: boolean;
@@ -81,6 +92,17 @@ function descendants(node: TreeNode): TreeNode[] {
   return (node.children ?? []).flatMap((child) => [child, ...descendants(child)]);
 }
 
+// Move by key so external treeData stays immutable and selection/expansion keep their identities.
+function moveNode(nodes: TreeNode[], source: TreeNode, target: TreeNode, position: TreeMove['position']): TreeNode[] {
+  return nodes.flatMap(node => {
+    if (node === source) return [];
+    const updated = node.children ? { ...node, children: moveNode(node.children, source, target, position) } : node;
+    if (node !== target) return [updated];
+    if (position === 'inside') return [{ ...updated, children: [...(updated.children ?? []), source] }];
+    return position === 'before' ? [source, updated] : [updated, source];
+  });
+}
+
 /** Cascade a raw key set down to descendants and up to parents, returning fully and partially checked keys. */
 function conduct(nodes: TreeNode[], raw: Set<string>) {
   const checked = new Set<string>();
@@ -102,7 +124,9 @@ function conduct(nodes: TreeNode[], raw: Set<string>) {
   return { checked, half };
 }
 
-function TreeNodeItem({ node, level, isLast, ancestorsLast }: { node: TreeNode; level: number; isLast: boolean; ancestorsLast: boolean[] }) {
+interface TreeRow { node: TreeNode; level: number; isLast: boolean; ancestorsLast: boolean[]; pos?: number; size?: number }
+
+function TreeNodeItem({ node, level, isLast, ancestorsLast, pos, size, shallow }: TreeRow & { shallow?: boolean }) {
   const { t } = useLocale();
 
   const tree = useContext(TreeContext)!;
@@ -121,6 +145,8 @@ function TreeNodeItem({ node, level, isLast, ancestorsLast }: { node: TreeNode; 
   return <li
     role="treeitem"
     aria-level={level + 1}
+    aria-posinset={pos}
+    aria-setsize={size}
     aria-expanded={leaf ? undefined : expanded}
     aria-selected={canSelect ? selected : undefined}
     aria-checked={canCheck ? (half ? 'mixed' : checked) : undefined}
@@ -130,7 +156,17 @@ function TreeNodeItem({ node, level, isLast, ancestorsLast }: { node: TreeNode; 
     className={cx('at-tree__node', selected && 'at-tree__node--selected', node.disabled && 'at-tree__node--disabled', matched && 'at-tree__node--matched', leaf && 'at-tree__node--leaf')}
     style={{ '--at-tree-level': level } as CSSProperties}
   >
-    <div className="at-tree__row" onClick={(event) => { if (node.disabled) return; if (canSelect) tree.select(node, event); if (tree.expandAction === 'click' && !leaf) tree.toggleExpand(node); }}>
+    <div className="at-tree__row" draggable={Boolean(tree.drag && !node.disabled)}
+      onDragStart={tree.drag && !node.disabled ? event => {
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', node.key);
+        tree.drag?.start(node);
+      } : undefined}
+      onDragEnd={tree.drag?.end}
+      onDragOver={tree.drag ? event => tree.drag?.over(event, node, false) : undefined}
+      onDragLeave={event => { if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) delete event.currentTarget.dataset.drop; }}
+      onDrop={tree.drag ? event => tree.drag?.over(event, node, true) : undefined}
+      onClick={(event) => { if (node.disabled) return; if (canSelect) tree.select(node, event); if (tree.expandAction === 'click' && !leaf) tree.toggleExpand(node); }}>
       {tree.showLine && ancestorsLast.map((last, index) => <span key={index} className={cx('at-tree__indent', last && 'at-tree__indent--end')} aria-hidden="true" />)}
       {tree.showLine && level > 0 && <span className={cx('at-tree__connector', isLast && 'at-tree__connector--last')} aria-hidden="true" />}
       <button
@@ -149,7 +185,7 @@ function TreeNodeItem({ node, level, isLast, ancestorsLast }: { node: TreeNode; 
       {iconNode && <span className="at-tree__icon">{iconNode}</span>}
       <span className={cx('at-tree__title', canSelect && 'at-tree__title--selectable')}>{title}</span>
     </div>
-    {!leaf && node.children && <div className="at-tree__children" aria-hidden={!expanded}>
+    {!shallow && !leaf && node.children && <div className="at-tree__children" aria-hidden={!expanded}>
       <ul role="group" className="at-tree__group">
         {node.children.map((child, index) => <TreeNodeItem key={child.key} node={child} level={level + 1} isLast={index === node.children!.length - 1} ancestorsLast={level === 0 ? [] : [...ancestorsLast, isLast]} />)}
       </ul>
@@ -158,9 +194,9 @@ function TreeNodeItem({ node, level, isLast, ancestorsLast }: { node: TreeNode; 
 }
 
 export function Tree({
-  treeData, checkable = false, checkStrictly = false, selectable = true, multiple = false, expandedKeys: expandedProp, defaultExpandedKeys, defaultExpandAll = false, onExpand,
+  treeData, onReorder, virtual, checkable = false, checkStrictly = false, selectable = true, multiple = false, expandedKeys: expandedProp, defaultExpandedKeys, defaultExpandAll = false, onExpand,
   selectedKeys: selectedProp, defaultSelectedKeys = [], onSelect, checkedKeys: checkedProp, defaultCheckedKeys = [], onCheck, showLine = false, showIcon = false, icon, switcherIcon, titleRender,
-  filterValue = '', loadData, expandAction = false, blockNode = false, label: labelProp, className, onKeyDown, ...props
+  filterValue = '', loadData, expandAction = false, blockNode = false, label: labelProp, className, onKeyDown, onScroll, style, ...props
 }: TreeProps) {
   const { t } = useLocale();
   const label = labelProp === undefined ? t('tree.label') : labelProp;
@@ -192,7 +228,63 @@ export function Tree({
     return conduct(treeData, new Set(rawChecked));
   }, [treeData, rawChecked, checkStrictly]);
 
+  const windowed = Boolean(virtual);
+  const height = Math.max(32, typeof virtual === 'object' ? virtual.height : 320);
+  const itemHeight = Math.max(32, (typeof virtual === 'object' && virtual.itemHeight) || 32);
+  const [scrollTop, setScrollTop] = useState(0);
+  const focusAfterScroll = useRef<string | null>(null);
+  const flatRows = useMemo(() => {
+    const rows: TreeRow[] = [];
+    const open = new Set(expandedKeys);
+    function append(nodes: TreeNode[], level: number, ancestorsLast: boolean[]) {
+      nodes.forEach((node, index) => {
+        const isLast = index === nodes.length - 1;
+        rows.push({ node, level, ancestorsLast, isLast, pos: index + 1, size: nodes.length });
+        if (node.children && open.has(node.key)) append(node.children, level + 1, level === 0 ? [] : [...ancestorsLast, isLast]);
+      });
+    }
+    if (windowed) append(treeData, 0, []);
+    return rows;
+  }, [windowed, treeData, expandedKeys]);
+  const { start, end } = visibleRowRange(flatRows.length, scrollTop, height, itemHeight);
+  const renderedItem = (key: string) => Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[role="treeitem"]') ?? []).find(item => item.dataset.key === key);
+  useLayoutEffect(() => {
+    const key = focusAfterScroll.current;
+    if (key == null) return;
+    const item = renderedItem(key);
+    if (item) { focusAfterScroll.current = null; item.focus(); }
+  }, [start, end, flatRows]);
+  const draggingKey = useRef<string | null>(null);
+  const validMove = (source: TreeNode, target: TreeNode, position: TreeMove['position']) => {
+    if (source.disabled || target.disabled || (position === 'inside' && target.isLeaf === true)) return false;
+    let ancestor: string | null | undefined = target.key;
+    while (ancestor != null) {
+      if (ancestor === source.key) return false;
+      ancestor = parentOf.get(ancestor);
+    }
+    return true;
+  };
+  const reorder = (source: TreeNode, target: TreeNode, position: TreeMove['position']) => {
+    if (onReorder && validMove(source, target, position)) {
+      onReorder(moveNode(treeData, source, target, position), { key: source.key, target: target.key, position });
+    }
+  };
   const context: TreeContextValue = {
+    drag: onReorder ? {
+      start: node => { draggingKey.current = node.key; },
+      end: () => { draggingKey.current = null; },
+      over: (event, target, commit) => {
+        const source = draggingKey.current == null ? undefined : findNode(draggingKey.current);
+        const row = event.currentTarget;
+        const bounds = row.getBoundingClientRect();
+        const offset = (event.clientY - bounds.top) / bounds.height;
+        const position = offset < 0.25 ? 'before' : offset > 0.75 ? 'after' : 'inside';
+        if (!source || !validMove(source, target, position)) { delete row.dataset.drop; return; }
+        event.preventDefault();
+        if (commit) { delete row.dataset.drop; draggingKey.current = null; reorder(source, target, position); }
+        else { row.dataset.drop = position; event.dataTransfer.dropEffect = 'move'; }
+      },
+    } : undefined,
     checkable, selectable, showLine, showIcon, icon, switcherIcon, titleRender, filterValue, expandedKeys, selectedKeys: selected, checkedKeys: checked, halfCheckedKeys: half, loadingKeys, expandAction,
     toggleExpand: (node) => {
       const isExpanded = expandedKeys.includes(node.key);
@@ -237,16 +329,38 @@ export function Tree({
     const current = (event.target as HTMLElement).closest<HTMLElement>('[role="treeitem"]');
     if (!current) return;
     const items = visibleItems();
-    const index = items.indexOf(current);
     const key = current.dataset.key!;
+    const index = windowed ? flatRows.findIndex(row => row.node.key === key) : items.indexOf(current);
     const node = findNode(key);
     if (!node) return;
-    const focusAt = (position: number) => { items[Math.max(0, Math.min(position, items.length - 1))]?.focus(); };
+    if (onReorder && event.altKey && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+      const parentKey = parentOf.get(key);
+      const parent = parentKey == null ? undefined : findNode(parentKey);
+      const siblings = parent?.children ?? treeData;
+      const at = siblings.indexOf(node);
+      const target = event.key === 'ArrowLeft' ? parent : siblings[at + (event.key === 'ArrowDown' ? 1 : -1)];
+      const position = event.key === 'ArrowRight' ? 'inside' : event.key === 'ArrowUp' ? 'before' : 'after';
+      if (target) reorder(node, target, position);
+      return;
+    }
+    const count = windowed ? flatRows.length : items.length;
+    const focusAt = (position: number) => {
+      const at = Math.max(0, Math.min(position, count - 1));
+      if (!windowed) { items[at]?.focus(); return; }
+      const target = flatRows[at]?.node.key;
+      if (target == null || !rootRef.current) return;
+      const item = renderedItem(target);
+      if (item) { item.focus(); return; }
+      focusAfterScroll.current = target;
+      rootRef.current.scrollTop = at * itemHeight;
+      setScrollTop(rootRef.current.scrollTop);
+    };
     switch (event.key) {
       case 'ArrowDown': event.preventDefault(); focusAt(index + 1); break;
       case 'ArrowUp': event.preventDefault(); focusAt(index - 1); break;
       case 'Home': event.preventDefault(); focusAt(0); break;
-      case 'End': event.preventDefault(); focusAt(items.length - 1); break;
+      case 'End': event.preventDefault(); focusAt(count - 1); break;
       case 'ArrowRight':
         event.preventDefault();
         if (isLeaf(node)) break;
@@ -256,7 +370,10 @@ export function Tree({
         event.preventDefault();
         if (!isLeaf(node) && expandedKeys.includes(key)) { context.toggleExpand(node); break; }
         const parentKey = parentOf.get(key);
-        if (parentKey) items.find((item) => item.dataset.key === parentKey)?.focus();
+        if (parentKey != null) {
+          if (windowed) focusAt(flatRows.findIndex(row => row.node.key === parentKey));
+          else renderedItem(parentKey)?.focus();
+        }
         break;
       }
       case 'Enter': event.preventDefault(); if (!node.disabled && selectable && node.selectable !== false) context.select(node, event); else if (!isLeaf(node)) context.toggleExpand(node); break;
@@ -264,6 +381,14 @@ export function Tree({
       default: {
         if (event.key.length === 1 && /\S/.test(event.key)) {
           const lower = event.key.toLocaleLowerCase();
+          if (windowed) {
+            for (let distance = 1; distance <= count; distance++) {
+              const at = (index + distance) % count;
+              const title = flatRows[at].node.title;
+              if (typeof title === 'string' && title.toLocaleLowerCase().startsWith(lower)) { focusAt(at); break; }
+            }
+            break;
+          }
           const ordered = [...items.slice(index + 1), ...items.slice(0, index + 1)];
           ordered.find((item) => item.querySelector('.at-tree__title')?.textContent?.trim().toLocaleLowerCase().startsWith(lower))?.focus();
         }
@@ -287,14 +412,20 @@ export function Tree({
       role="tree"
       aria-label={label}
       aria-multiselectable={multiple || undefined}
-      className={cx('at-tree', showLine && 'at-tree--line', blockNode && 'at-tree--block', checkable && 'at-tree--checkable', className)}
+      style={windowed ? { ...style, maxHeight: height, '--at-tree-row-height': itemHeight + 'px' } as CSSProperties : style}
+      onScroll={windowed ? event => { setScrollTop(event.currentTarget.scrollTop); onScroll?.(event); } : onScroll}
+      className={cx('at-tree', windowed && 'at-tree--virtual', showLine && 'at-tree--line', blockNode && 'at-tree--block', checkable && 'at-tree--checkable', className)}
       onKeyDown={handleKeyDown}
       onFocus={(event) => {
         // Moving focus into the tree lands on the roving tab stop.
         if (event.target === event.currentTarget) visibleItems().find((item) => item.getAttribute('tabindex') === '0')?.focus();
       }}
     >
-      {treeData.map((node, index) => <TreeNodeItem key={node.key} node={node} level={0} isLast={index === treeData.length - 1} ancestorsLast={[]} />)}
+      {windowed ? <>
+        {start > 0 && <li aria-hidden="true" role="presentation" style={{ height: start * itemHeight }} />}
+        {flatRows.slice(start, end).map(row => <TreeNodeItem key={row.node.key} {...row} shallow />)}
+        {end < flatRows.length && <li aria-hidden="true" role="presentation" style={{ height: (flatRows.length - end) * itemHeight }} />}
+      </> : treeData.map((node, index) => <TreeNodeItem key={node.key} node={node} level={0} isLast={index === treeData.length - 1} ancestorsLast={[]} />)}
     </ul>
   </TreeContext.Provider>;
 }

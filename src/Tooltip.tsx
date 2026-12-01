@@ -2,13 +2,16 @@ import { useCallback, useId, useLayoutEffect, useRef, useState, type HTMLAttribu
 import { createPortal } from 'react-dom';
 import './styles/theme.css';
 import './styles/tooltip.css';
-import { cx } from './utils';
+import { cx, useControllableState } from './utils';
 
 export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 export interface TooltipProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'content' | 'title'> {
   title: ReactNode;
   placement?: TooltipPlacement;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   children: ReactNode;
 }
 
@@ -68,11 +71,11 @@ function getTooltipPosition(triggerElement: HTMLElement, tooltip: DOMRect, prefe
   };
 }
 
-export function Tooltip({ title, placement = 'top', children, className, ...props }: TooltipProps) {
+export function Tooltip({ title, placement = 'top', open: controlledOpen, defaultOpen = false, onOpenChange, children, className, ...props }: TooltipProps) {
   const tooltipId = useId();
   const triggerRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useControllableState(controlledOpen, defaultOpen, onOpenChange);
   const [position, setPosition] = useState<TooltipPosition | null>(null);
   const updatePosition = useCallback(() => {
     if (!triggerRef.current || !tooltipRef.current) return;
@@ -100,7 +103,8 @@ export function Tooltip({ title, placement = 'top', children, className, ...prop
         ref={triggerRef}
         className="at-tooltip__trigger"
         tabIndex={0}
-        aria-describedby={tooltipId}
+        aria-describedby={open ? tooltipId : undefined}
+        onKeyDown={event => { if (event.key === 'Escape' && open) { event.stopPropagation(); setOpen(false); } }}
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onFocus={() => setOpen(true)}

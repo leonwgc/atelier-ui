@@ -1,3 +1,4 @@
+import { Icon } from '../../src/entries/icon';
 import { useState } from 'react';
 import { Button } from '../../src/entries/button';
 import { Checkbox } from '../../src/entries/checkbox';
@@ -41,4 +42,23 @@ export function ChildrenExample() {
       <strong>Aurora Studio</strong>
     </Card>
   );
+}
+
+export function LoadingExample() {
+  const [enabled, setEnabled] = useState(true);
+  return <>
+    <Checkbox checked={enabled} onChange={event => setEnabled(event.target.checked)}>Loading project</Checkbox>
+    <Card title="Project" loading={enabled}>Aurora Studio</Card>
+  </>;
+}
+
+export function CoverExample() {
+  return <Card cover={<div style={{ background: 'var(--at-color-primary-soft)', padding: 24 }}><Icon name="folder" size={32} /></div>}>Aurora Studio</Card>;
+}
+
+export function ActionsExample() {
+  const [saved, setSaved] = useState(false);
+  return <Card title="Aurora Studio" actions={<Button size="sm" onClick={() => setSaved(!saved)}>{saved ? 'Unsave' : 'Save'}</Button>}>
+    {saved ? 'Saved projects' : 'Recent projects'}
+  </Card>;
 }

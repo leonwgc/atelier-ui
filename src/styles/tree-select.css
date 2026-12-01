@@ -12,3 +12,4 @@
 .at-tree-select__checkbox--partial { border-color: var(--at-color-primary); background: linear-gradient(var(--at-color-primary), var(--at-color-primary)) center / 8px 2px no-repeat; }
 .at-tree-select__icon { display: inline-flex; align-items: center; color: var(--at-color-subtle); }
 .at-tree-select__node .at-option__label { padding-left: 2px; }
+.at-tree-select__tree--virtual .at-tree-select__node { box-sizing: border-box; min-height: 0; height: var(--at-tree-select-row-height); margin: 0; overflow: hidden; }

@@ -44,6 +44,8 @@ Modal 关闭后会将焦点恢复到仍在页面中的触发元素。文档站 M
 
 ## 组件目录
 
+[查看逐组件功能对照与已确认的差异](./COMPONENT_COVERAGE.zh-CN.md)
+
 目录与 `src/index.ts` 的公开导出保持一致。
 
 ### 基础与布局
@@ -55,6 +57,7 @@ Modal 关闭后会将焦点恢复到仍在页面中的触发元素。文档站 M
 | Flex 弹性布局 | 以 Flexbox 属性排列内容 |
 | FloatButton 悬浮按钮 | 视口快捷操作，包含 `FloatButtonGroup` 按钮组和 `BackTop` 回到顶部 |
 | Grid 栅格 | 基于列数的网格布局，包含 GridCol |
+| App 应用上下文 | 在子组件中调用消息、通知和确认框 |
 | Icon 图标 | 轻量内联 SVG 图标 |
 | Layout 布局 | 组合 `LayoutHeader`、`LayoutSider`、`LayoutContent` 与 `LayoutFooter` |
 | Space 间距 | 为相邻元素设置一致间距 |
@@ -81,8 +84,8 @@ Modal 关闭后会将焦点恢复到仍在页面中的触发元素。文档站 M
 | AutoComplete 自动完成 | 输入时提供匹配建议 |
 | Cascader 级联选择 | 按层级选择路径 |
 | Checkbox 复选框 | 单项及 `CheckboxGroup` 复选框组 |
-| ColorPicker 颜色选择器 | 选择并读取颜色值 |
-| DatePicker 日期选择 | 选择日期 |
+| ColorPicker 颜色选择器 | 编辑纯色、透明度和线性渐变色标 |
+| DatePicker 日期选择 | 选择日期、月份、周、本地日期时间、日期范围或多个日期 |
 | Input 输入框 | 单行文本输入 |
 | InputPassword 密码框 | 输入密码并切换明文显示 |
 | InputSearch 搜索框 | 通过按钮或回车提交搜索 |
@@ -96,10 +99,10 @@ Modal 关闭后会将焦点恢复到仍在页面中的触发元素。文档站 M
 | Slider 滑动输入条 | 在数值范围内拖动选择 |
 | Switch 开关 | 切换两种状态 |
 | Textarea 多行输入 | 多行文本输入 |
-| TimePicker 时间选择 | 选择本地时间 |
+| TimePicker 时间选择 | 选择本地时间或起止时间，可设置步长和确认后提交 |
 | Transfer 穿梭框 | 在两个列表间移动条目 |
 | TreeSelect 树选择 | 从层级选项中选择 |
-| Upload 上传 | 选择、拖放与移除文件 |
+| Upload 上传 | 选择、拖放、粘贴和预览文件，支持上传进度、取消和重试 |
 
 ### 数据展示
 
@@ -107,7 +110,7 @@ Modal 关闭后会将焦点恢复到仍在页面中的触发元素。文档站 M
 | --- | --- |
 | Avatar 头像 | 展示用户或对象头像 |
 | Badge 徽标 | 展示数量与状态标记 |
-| Calendar 日历 | 按月浏览和选择日期 |
+| Calendar 日历 | 按月浏览和选择日期、月份、周、本地日期时间、日期范围或多个日期 |
 | Card 卡片 | 内容容器 |
 | Carousel 走马灯 | 轮换展示内容 |
 | Collapse 折叠面板 | 按需展开和收起内容 |
@@ -172,6 +175,8 @@ Modal 关闭后会将焦点恢复到仍在页面中的触发元素。文档站 M
 | Wobble 摆动 | 添加轻量摆动效果 |
 
 ### 全局配置与工具
+
+从 `atelier-ui/app` 引入 `App`，放在 `ConfigProvider` 内部。子组件可以通过 `App.useApp()` 以当前语言和主题打开消息、通知和确认框。
 
 `ConfigProvider` 用于配置组件前缀、方向、尺寸、语言和主题变量；`useConfig` 用于读取配置。公开工具函数包括 `formatTime`、`parseTime`、`formatCountdown`、`formatStatistic`、`hsvToRgb`、`parseColor`、`rgbToHsv` 和 `toHex`。
 

@@ -1,3 +1,4 @@
+import { visibleRowRange } from './internal/virtual';
 import { useLocale } from './locale';
 import { forwardRef, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import './styles/theme.css';
@@ -13,6 +14,7 @@ export type TreeSelectValue = string | string[];
 
 export interface TreeSelectProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue' | 'prefix'> {
   treeData: TreeSelectNode[];
+  virtual?: boolean | { height: number; itemHeight?: number };
   value?: TreeSelectValue;
   defaultValue?: TreeSelectValue;
   onChange?: (value: TreeSelectValue, nodes: TreeSelectNode | TreeSelectNode[] | undefined) => void;
@@ -51,7 +53,7 @@ function descendants(node: TreeSelectNode): TreeSelectNode[] {
 
 export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function TreeSelect(
   {
-    treeData, value, defaultValue, onChange, multiple = false, treeCheckable = false, showSearch = false, treeDefaultExpandAll = false, treeDefaultExpandedKeys,
+    treeData, virtual, value, defaultValue, onChange, multiple = false, treeCheckable = false, showSearch = false, treeDefaultExpandAll = false, treeDefaultExpandedKeys,
     placeholder: placeholderProp, notFoundContent: notFoundContentProp, disabled = false, allowClear = true, maxTagCount, size = 'md', status, label, hint, error,
     open: openProp, onOpenChange, placement = 'bottom-start', popupClassName, popupStyle, popupMatchSelectWidth = true, className, id, onKeyDown, ...rest
   }, ref,
@@ -76,6 +78,8 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
   const triggerRef = useRef<HTMLDivElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
   const treeRef = useRef<HTMLUListElement | null>(null);
+  const scrollToActive = useRef(false);
+  const [scrollTop, setScrollTop] = useState(0);
   const selected = useMemo(() => (Array.isArray(current) ? current : current ? [current] : []), [current]);
 
   const ancestorsOf = (key: string) => { const chain: string[] = []; let parent = byValue.get(key)?.parent; while (parent) { chain.push(parent); parent = byValue.get(parent)?.parent; } return chain; };
@@ -89,7 +93,8 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
   const { anchorRef, panelRef, position } = useFloatingPanel<HTMLDivElement, HTMLDivElement>(showPopup, placement, { matchWidth: popupMatchSelectWidth });
   useDismiss(showPopup, [anchorRef, panelRef], () => setOpen(false));
   useEffect(() => {
-    if (!showPopup) { setQuery(''); setActiveKey(null); return; }
+    if (!showPopup) { setQuery(''); setActiveKey(null); setScrollTop(0); return; }
+    scrollToActive.current = true;
     setExpanded((keys) => [...new Set([...keys, ...selected.flatMap(ancestorsOf)])]);
     setActiveKey(selected[0] ?? flat.find((item) => !item.node.disabled)?.node.value ?? null);
     if (showSearch) requestAnimationFrame(() => searchRef.current?.focus());
@@ -111,10 +116,22 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
     while (parent) { if (!expanded.includes(parent)) return false; parent = byValue.get(parent)?.parent; }
     return true;
   }), [flat, visibleKeys, expanded, byValue]);
+  const windowed = Boolean(virtual);
+  const height = Math.max(32, typeof virtual === 'object' ? virtual.height : 264);
+  const itemHeight = Math.max(32, (typeof virtual === 'object' && virtual.itemHeight) || 36);
+  const { start, end } = windowed ? visibleRowRange(rows.length, scrollTop, height, itemHeight) : { start: 0, end: rows.length };
   useEffect(() => {
-    const target = treeRef.current?.querySelector<HTMLElement>(`[data-key="${CSS.escape(activeKey ?? '')}"]`);
-    target?.scrollIntoView({ block: 'nearest' });
-  }, [activeKey]);
+    const tree = treeRef.current;
+    if (!tree || activeKey == null || !scrollToActive.current) return;
+    scrollToActive.current = false;
+    const target = tree.querySelector<HTMLElement>(`[data-key="${CSS.escape(activeKey)}"]`);
+    if (target) { target.scrollIntoView({ block: 'nearest' }); return; }
+    if (windowed) {
+      const index = rows.findIndex(row => row.node.value === activeKey);
+      if (index >= 0) { tree.scrollTop = index * itemHeight; setScrollTop(tree.scrollTop); }
+    }
+  }, [activeKey, rows, windowed, itemHeight]);
+
 
   const toggleExpand = (key: string) => setExpanded((keys) => (keys.includes(key) ? keys.filter((item) => item !== key) : [...keys, key]));
   const choose = (node: TreeSelectNode) => {
@@ -140,6 +157,7 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
       else if (event.key === 'Backspace' && isMultiple && selected.length) setCurrent(selected.slice(0, -1));
       return;
     }
+    scrollToActive.current = true;
     const enabledRows = rows.filter((item) => !item.node.disabled);
     const at = enabledRows.findIndex((item) => item.node.value === activeKey);
     const activeRow = rows.find((item) => item.node.value === activeKey);
@@ -202,9 +220,12 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
       {display}
     </Selector>
     <Popup open={showPopup} panelRef={panelRef} position={position} placement={placement} className={cx(`at-popup--${size}`, 'at-tree-select__popup', popupClassName)} style={popupStyle}>
-      <ul ref={treeRef} id={treeId} className="at-popup__list at-tree-select__tree" role="tree" aria-multiselectable={isMultiple || undefined} aria-labelledby={labelId}>
+      <ul ref={treeRef} id={treeId} className={cx('at-popup__list', 'at-tree-select__tree', windowed && 'at-tree-select__tree--virtual')}
+        style={windowed ? { maxHeight: height, '--at-tree-select-row-height': itemHeight + 'px' } as CSSProperties : undefined}
+        onScroll={windowed ? event => setScrollTop(event.currentTarget.scrollTop) : undefined} role="tree" aria-multiselectable={isMultiple || undefined} aria-labelledby={labelId}>
         {rows.length === 0 && <li className="at-popup__empty">{notFoundContent}</li>}
-        {rows.map(({ node, depth, hasChildren }) => {
+        {start > 0 && <li aria-hidden="true" role="presentation" style={{ height: start * itemHeight }} />}
+        {(windowed ? rows.slice(start, end) : rows).map(({ node, depth, hasChildren }) => {
           const isExpanded = visibleKeys ? true : expanded.includes(node.value);
           const isSelected = selected.includes(node.value);
           const partially = treeCheckable && !isSelected && hasChildren && descendants(node).some((child) => selected.includes(child.value));
@@ -219,7 +240,7 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
             aria-disabled={node.disabled || undefined}
             className={cx('at-option', 'at-tree-select__node', active && 'at-option--active', isSelected && 'at-option--selected', node.disabled && 'at-option--disabled', node.selectable === false && 'at-tree-select__node--branch')}
             style={{ '--at-tree-depth': depth } as CSSProperties}
-            onMouseEnter={() => !node.disabled && setActiveKey(node.value)}
+            onMouseEnter={() => { scrollToActive.current = false; if (!node.disabled) setActiveKey(node.value); }}
             onClick={() => choose(node)}
           >
             <button type="button" tabIndex={-1} className={cx('at-tree-select__switcher', !hasChildren && 'at-tree-select__switcher--leaf', isExpanded && 'at-tree-select__switcher--open')} aria-label={isExpanded ? t('common.collapse') : t('common.expand')} aria-hidden={!hasChildren} onMouseDown={(event) => event.preventDefault()} onClick={(event) => { event.stopPropagation(); if (hasChildren) toggleExpand(node.value); }}>{hasChildren && <ChevronRight size={14} />}</button>
@@ -229,6 +250,7 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
             {!treeCheckable && <span className="at-option__check"><Check size={16} /></span>}
           </li>;
         })}
+        {end < rows.length && <li aria-hidden="true" role="presentation" style={{ height: (rows.length - end) * itemHeight }} />}
       </ul>
     </Popup>
   </FieldShell>;

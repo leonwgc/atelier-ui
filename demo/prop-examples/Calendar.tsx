@@ -141,3 +141,7 @@ export function HeaderRenderExample() {
     />
   );
 }
+
+export function SelectedDatesExample() {
+  return <Calendar defaultValue={new Date(2026, 11, 1)} selectedDates={[new Date(2026, 11, 2), new Date(2026, 11, 7)]} fullscreen={false} />;
+}

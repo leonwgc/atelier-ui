@@ -259,3 +259,8 @@ export function PopupMatchSelectWidthExample() {
     </>
   );
 }
+
+export function VirtualExample() {
+  const projects = Array.from({ length: 2000 }, (_, i) => ({ value: String(i), label: 'Project ' + (i + 1) }));
+  return <TreeSelect treeData={projects} virtual={{ height: 200 }} showSearch label="Project directory" />;
+}

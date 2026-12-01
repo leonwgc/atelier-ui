@@ -7,7 +7,10 @@
 .at-upload__prompt > div { display: flex; flex-direction: column; gap: 4px; }
 .at-upload__prompt strong { font-size: 13px; font-weight: 500; }
 .at-upload__prompt span:not(.at-upload__icon) { color: var(--at-color-muted); font-size: 11px; }
-.at-upload__prompt button, .at-upload__list button { border: 0; padding: 0; color: var(--at-color-primary); background: transparent; font: inherit; cursor: pointer; }
+.at-upload__prompt button, .at-upload__list li > button { border: 0; padding: 0; color: var(--at-color-primary); background: transparent; font: inherit; cursor: pointer; }
 .at-upload__prompt button:disabled { cursor: not-allowed; }
 .at-upload__list { display: grid; gap: 5px; margin: 14px 0 0; padding: 0; list-style: none; }
 .at-upload__list li { display: flex; justify-content: space-between; gap: 12px; border-radius: 6px; padding: 7px 9px; color: var(--at-color-subtle); background: var(--at-color-surface); font-size: 12px; }
+.at-upload__file { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.at-upload__file small { display: block; }
+.at-upload__file [role="alert"] { color: var(--at-color-danger); }

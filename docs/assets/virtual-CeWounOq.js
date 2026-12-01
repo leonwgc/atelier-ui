@@ -1,0 +1,1 @@
+function e(e,t,n,r){let i=Math.ceil(n/r)+6,a=Math.max(0,Math.min(Math.floor(t/r)-3,e-i));return{start:a,end:Math.min(e,a+i)}}export{e as t};

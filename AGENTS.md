@@ -26,6 +26,15 @@
 - Keep example imports aligned with the component's published subpath, such as `atelier-ui/button`.
 - Keep the public component catalog in `README.md` aligned with exports from `src/index.ts`; update it when public modules are added, removed, or renamed.
 
+## Acceptance checks for new and enhanced components
+
+- Compare the affected component and its subcomponents with the current Ant Design documentation. Use [the component comparison](./COMPONENT_COVERAGE.zh-CN.md) to locate earlier findings and update its affected row when closing a recorded gap. Check what a user can actually do through Atelier's existing API. Preserve equivalent APIs and implement missing behaviors. For compound components, expose related parts on their parent and demonstrate the public access pattern, for example `const { Title } = Typography`. Keep existing named exports usable.
+- Give every component-specific public prop a distinct runnable example. Exercise the behavior it controls and show observable output for callbacks. Use Atelier components for example controls throughout the preview and the complete, copyable TSX, including prop selectors, checkboxes, buttons and language selectors. Verify both render the same example.
+- Check the affected examples in the browser using the original Atelier styles. Left-align checkbox rows and vertically center the label, checkmark and indeterminate dash. Center input icons and dropdown chevrons vertically, use legible icon sizes, leave space between icons and text, and inset trailing chevrons from the edge. Check empty and filled fields. Use the library search icon in the global search trigger and dialog. Verify the compact icon-only button remains centered when its shortcut is hidden.
+- When documentation navigation changes, check the sidebar in both states. Check that every navigation item centers its icon against single- and two-line labels and keeps it centered in icon-only mode. Center its toggle arrow against the page title, center each category chevron against its label, and visibly distinguish expanded groups from their children.
+- Check affected pages in Chinese, English, light and dark themes. For preference changes, switch the language and theme, reload a component deep link, and confirm the initial render restores both choices from localStorage.
+- After changing public modules, hooks or theme tokens, verify the overview statistics against the published entries, exported hooks and token definitions.
+
 ## Verification
 
 - Before handoff, run `npm run typecheck`, `npm run build`, and `git diff --check` for code changes. Report the commands actually run and their results.

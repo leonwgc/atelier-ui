@@ -14,3 +14,6 @@
 .at-switch { cursor: pointer; }
 .at-switch:has(.at-switch__input:disabled) { cursor: not-allowed; }
 .at-switch__input:disabled + .at-switch__track { opacity: .5; }
+.at-switch--loading .at-switch__thumb::after { content: ''; position: absolute; inset: 3px; border: 2px solid var(--at-color-border); border-top-color: var(--at-color-primary); border-radius: 50%; animation: at-switch-loading 1s linear infinite; }
+@keyframes at-switch-loading { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .at-switch--loading .at-switch__thumb::after { animation: none; } }

@@ -9,6 +9,7 @@ export type AlertVariant = 'info' | 'success' | 'warning' | 'error';
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   variant?: AlertVariant;
   title?: ReactNode;
+  action?: ReactNode;
   closable?: boolean;
   onClose?: () => void;
   children?: ReactNode;
@@ -21,7 +22,7 @@ const icons: Record<AlertVariant, string> = {
   error: '×',
 };
 
-export function Alert({ variant = 'info', title, closable = false, onClose, children, className, ...props }: AlertProps) {
+export function Alert({ variant = 'info', title, action, closable = false, onClose, children, className, ...props }: AlertProps) {
   const { t } = useLocale();
 
   const [visible, setVisible] = useState(true);
@@ -34,6 +35,7 @@ export function Alert({ variant = 'info', title, closable = false, onClose, chil
         {title && <strong className="at-alert__title">{title}</strong>}
         {children && <div className="at-alert__description">{children}</div>}
       </div>
+      {action && <div className="at-alert__action">{action}</div>}
       {closable && <button type="button" className="at-alert__close" aria-label={t('common.closeMessage')} onClick={() => { setVisible(false); onClose?.(); }}>×</button>}
     </div>
   );

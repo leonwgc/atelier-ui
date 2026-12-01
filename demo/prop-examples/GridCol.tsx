@@ -3,8 +3,8 @@ import { GridCol, Grid } from '../../src/entries/grid';
 export function SpanExample() {
   return (
     <Grid columns={4}>
-      <GridCol span={3}>Aurora</GridCol>
-      <GridCol>Orion</GridCol>
+      <GridCol span={{ xs: 1, sm: 2, lg: 3 }}>Aurora</GridCol>
+      <GridCol span={1}>Orion</GridCol>
     </Grid>
   );
 }

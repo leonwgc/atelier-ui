@@ -27,3 +27,9 @@
 .at-table__page-controls button { padding: 5px 8px; border: 1px solid var(--at-color-border); border-radius: 6px; background: var(--at-color-surface); color: var(--at-color-subtle); font-size: 14px; }
 .at-table__page-controls button:disabled { opacity: .42; }
 .at-table__page { min-width: 38px; color: var(--at-color-subtle); text-align: center; }
+.at-table-scroll--bounded { overflow: auto; }
+.at-table-scroll--bounded thead { position: sticky; top: 0; z-index: 2; }
+.at-table--virtual { table-layout: fixed; }
+.at-table--virtual tbody td { height: var(--at-table-row-height); padding-block: 0; }
+.at-table__window-cell { align-content: center; height: calc(var(--at-table-row-height) - 1px); overflow: hidden; }
+.at-table .at-table__spacer td { padding: 0; border: 0; }

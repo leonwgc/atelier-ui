@@ -44,3 +44,13 @@ export function StrokeColorExample() {
 export function LabelExample() {
   return <Progress percent={65} label="Build progress" />;
 }
+
+export function TypeExample() {
+  const shapes = ['circle', 'dashboard', 'line'] as const;
+  const [index, setIndex] = useState(0);
+  return <>
+    <Select size="sm" label="type" className="prop-demo__choice" value={String(index)}
+      options={shapes.map((label, i) => ({ label, value: String(i) }))} onChange={value => setIndex(Number(value))} />
+    <Progress percent={72} type={shapes[index]} />
+  </>;
+}

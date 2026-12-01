@@ -1,3 +1,4 @@
+import { Button } from '../../src/entries/button';
 import { useState } from 'react';
 import { Select } from '../../src/entries/select';
 import { Checkbox } from '../../src/entries/checkbox';
@@ -55,4 +56,10 @@ export function ChildrenExample() {
       <strong>Aurora Studio</strong>
     </Alert>
   );
+}
+
+export function ActionExample() {
+  const [restored, setRestored] = useState(false);
+  return <Alert variant={restored ? 'success' : 'warning'} title={restored ? 'Project restored' : 'Project archived'}
+    action={!restored && <Button size="sm" onClick={() => setRestored(true)}>Undo</Button>} />;
 }

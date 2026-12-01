@@ -7,3 +7,8 @@
 .at-tabs__tab:not([aria-selected="true"])::after { transform: scaleX(.35); }
 .at-tabs__tab:disabled { color: var(--at-color-muted); cursor: not-allowed; }
 .at-tabs__panel { padding-top: 17px; color: var(--at-color-subtle); font-size: 14px; line-height: 1.65; }
+.at-tabs--vertical { display: flex; align-items: flex-start; gap: var(--at-space-4); }
+.at-tabs--vertical .at-tabs__list { flex-direction: column; gap: 4px; border-bottom: none; border-inline-end: 1px solid var(--at-color-border); }
+.at-tabs--vertical .at-tabs__tab { padding: 8px 12px; text-align: start; }
+.at-tabs--vertical .at-tabs__tab[aria-selected='true']::after { inset: 0; inset-inline-start: auto; width: 2px; height: auto; }
+.at-tabs--vertical .at-tabs__panel { flex: 1; min-width: 0; padding-top: 8px; }

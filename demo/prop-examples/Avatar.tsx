@@ -37,3 +37,14 @@ export function SizeExample() {
     </>
   );
 }
+
+export function ShapeExample() {
+  const choices = ["square", "circle"] as const;
+  const [index, setIndex] = useState(0);
+  return <>
+    <Select label="shape" className="prop-demo__choice" size="sm"
+      options={choices.map((item, i) => ({ value: String(i), label: item }))}
+      value={String(index)} onChange={value => setIndex(Number(value))} />
+    <Avatar name="Aurora" size="lg" shape={choices[index]} />
+  </>;
+}

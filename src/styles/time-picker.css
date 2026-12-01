@@ -16,3 +16,5 @@
 .at-time-picker__ok { padding: 5px 14px; border: 0; border-radius: var(--at-radius-md); background: var(--at-color-primary); color: var(--at-color-on-accent); font-size: 14px; font-weight: 600; }
 .at-time-picker__ok:hover { background: var(--at-color-primary-hover); }
 @media (prefers-reduced-motion: reduce) { .at-time-picker__column { scroll-behavior: auto; } }
+.at-time-range { display: flex; flex-wrap: wrap; gap: var(--at-space-3); }
+.at-time-range > .at-field { flex: 1 1 10rem; min-width: 0; }

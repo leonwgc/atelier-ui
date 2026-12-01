@@ -280,25 +280,25 @@ export const dataEntryPages: DataEntryPageMeta[] = [
     id: 'switch', title: 'Switch 开关', icon: '◐', group: '数据录入', badge: 'Switch',
     description: '用于立即生效的二元设置。',
     examples: [{ title: '开启产品更新', preview: <SwitchPreview />, code: switchCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
-    rows: [['checked / defaultChecked', 'boolean', '—'], ['checkedChildren / unCheckedChildren', 'ReactNode', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—'], ['disabled', 'boolean', 'false']],
+    rows: [["loading", "boolean", "false"], ['checked / defaultChecked', 'boolean', '—'], ['checkedChildren / unCheckedChildren', 'ReactNode', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—'], ['disabled', 'boolean', 'false']],
   },
   {
     id: 'textarea', title: 'Textarea 多行输入', icon: '▤', group: '数据录入', badge: 'Textarea',
     description: '适合备注、描述等较长内容。',
     examples: [{ title: '项目简介', preview: <TextareaPreview />, code: textareaCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
-    rows: [['label / hint / error', 'string', '—'], ['value / defaultValue', 'string', '—'], ['rows', 'number', '2'], ['onChange', 'ChangeEventHandler<HTMLTextAreaElement>', '—'], ['maxLength', 'number', '—'], ['disabled / readOnly', 'boolean', 'false']],
+    rows: [["autoSize", "boolean | { minRows?, maxRows? }", "false"], ["showCount", "boolean", "false"], ['label / hint / error', 'string', '—'], ['value / defaultValue', 'string', '—'], ['rows', 'number', '2'], ['onChange', 'ChangeEventHandler<HTMLTextAreaElement>', '—'], ['maxLength', 'number', '—'], ['disabled / readOnly', 'boolean', 'false']],
   },
   {
     id: 'inputSearch', title: 'InputSearch 搜索框', icon: '⌕', group: '数据录入', badge: 'InputSearch',
     description: '输入关键词，点击搜索按钮或按回车查看结果。',
     examples: [{ title: '搜索组件', preview: <InputSearchPreview />, code: inputSearchCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
-    rows: [['onSearch', '(query: string) => void', '—'], ['buttonLabel', 'string', '搜索图标'], ['loading', 'boolean', 'false'], ['value / defaultValue', 'InputProps["value"]', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—']],
+    rows: [["variant", "InputProps[\"variant\"]", "outlined"], ["showCount", "boolean", "false"], ['onSearch', '(query: string) => void', '—'], ['buttonLabel', 'string', '搜索图标'], ['loading', 'boolean', 'false'], ['value / defaultValue', 'InputProps["value"]', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—']],
   },
   {
     id: 'inputPassword', title: 'InputPassword 密码框', icon: '∗', group: '数据录入', badge: 'InputPassword',
     description: '默认遮蔽输入内容，可切换密码可见性。',
     examples: [{ title: '密码可见性', preview: <InputPasswordPreview />, code: inputPasswordCode.replaceAll('../../src/entries/', 'atelier-ui/') }],
-    rows: [['visible / defaultVisible', 'boolean', '— / false'], ['onVisibleChange', '(visible: boolean) => void', '—'], ['value / defaultValue', 'InputProps["value"]', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—']],
+    rows: [["variant", "InputProps[\"variant\"]", "outlined"], ["showCount", "boolean", "false"], ['visible / defaultVisible', 'boolean', '— / false'], ['onVisibleChange', '(visible: boolean) => void', '—'], ['value / defaultValue', 'InputProps["value"]', '—'], ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—']],
   },
   {
     id: 'select', title: 'Select 选择器', icon: '⌄', group: '数据录入', badge: 'Select', description: '自绘的下拉选择器，支持搜索、多选、分组、自定义选项与弹层内容。',
@@ -375,7 +375,7 @@ export function GroupedRoles() {
   );
 }` },
     ],
-    rows: [['options', 'Array<SelectOption | SelectOptionGroup>', 'required'], ['value / defaultValue', 'string | string[]', '—'], ['onChange', '(value, option) => void', '—'], ['multiple / searchable', 'boolean', 'false'], ['allowClear', 'boolean', 'false'], ['maxTagCount', 'number', '—'], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['status', "'error' | 'warning'", '—'], ['label / hint / error', 'string', '—'], ['placeholder', 'string', "'请选择…'"], ['notFoundContent', 'ReactNode', "'暂无匹配选项'"], ['open / onOpenChange', 'boolean / (open) => void', '—'], ['placement', 'PopupPlacement', "'bottom-start'"], ['popupClassName / popupStyle', 'string / CSSProperties', '—'], ['popupMatchSelectWidth', 'boolean', 'true'], ['popupRender', '(menu) => ReactNode', '—'], ['optionRender', '(option, { active, selected, query }) => ReactNode', '—'], ['labelRender', '(option) => ReactNode', '—']],
+    rows: [['allowCreate', 'boolean', 'false'], ['maxCount', 'number', '—'], ['options', 'Array<SelectOption | SelectOptionGroup>', 'required'], ['value / defaultValue', 'string | string[]', '—'], ['onChange', '(value, option) => void', '—'], ['multiple / searchable', 'boolean', 'false'], ['allowClear', 'boolean', 'false'], ['maxTagCount', 'number', '—'], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['status', "'error' | 'warning'", '—'], ['label / hint / error', 'string', '—'], ['placeholder', 'string', "'请选择…'"], ['notFoundContent', 'ReactNode', "'暂无匹配选项'"], ['open / onOpenChange', 'boolean / (open) => void', '—'], ['placement', 'PopupPlacement', "'bottom-start'"], ['popupClassName / popupStyle', 'string / CSSProperties', '—'], ['popupMatchSelectWidth', 'boolean', 'true'], ['popupRender', '(menu) => ReactNode', '—'], ['optionRender', '(option, { active, selected, query }) => ReactNode', '—'], ['labelRender', '(option) => ReactNode', '—']],
   },
   {
     id: 'autoComplete', title: 'AutoComplete 自动完成', icon: '⌕', group: '数据录入', badge: 'AutoComplete', description: '输入时提供匹配建议，弹层完全自绘，可自由定制风格与内容。',
@@ -530,7 +530,7 @@ export function MeetingTime() {
   );
 }` },
     ],
-    rows: [['value / defaultValue', 'string | null', '— / null'], ['onChange', '(value: string | null, parts) => void', '—'], ['format', "'HH:mm' | 'HH:mm:ss'", "'HH:mm'"], ['hourStep / minuteStep / secondStep', 'number', '1'], ['minTime / maxTime', "string ('HH:mm')", '—'], ['disabledHours / disabledMinutes / disabledSeconds', '() => number[] 等', '—'], ['showNow', 'boolean', 'true'], ['allowClear', 'boolean', 'true'], ['placeholder', 'string', "'选择时间'"], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['status', "'error' | 'warning'", '—'], ['label / hint / error', 'string', '—'], ['open / onOpenChange', 'boolean / (open) => void', '—'], ['popupClassName / popupStyle', 'string / CSSProperties', '—']],
+    rows: [['needConfirm', 'boolean', 'false'], ['TimePicker.RangePicker.value / defaultValue', '[string | null, string | null]', '[null, null]'], ['TimePicker.RangePicker.onChange', '(range: TimeRange) => void', '—'], ['TimePicker.RangePicker.labels', '[string, string]', '—'], ['value / defaultValue', 'string | null', '— / null'], ['onChange', '(value: string | null, parts) => void', '—'], ['format', "'HH:mm' | 'HH:mm:ss'", "'HH:mm'"], ['hourStep / minuteStep / secondStep', 'number', '1'], ['minTime / maxTime', "string ('HH:mm')", '—'], ['disabledHours / disabledMinutes / disabledSeconds', '() => number[] 等', '—'], ['showNow', 'boolean', 'true'], ['allowClear', 'boolean', 'true'], ['placeholder', 'string', "'选择时间'"], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['status', "'error' | 'warning'", '—'], ['label / hint / error', 'string', '—'], ['open / onOpenChange', 'boolean / (open) => void', '—'], ['popupClassName / popupStyle', 'string / CSSProperties', '—']],
   },
   {
     id: 'colorPicker', title: 'ColorPicker 颜色选择器', icon: '◉', group: '数据录入', badge: 'ColorPicker', description: '自绘的 HSV 取色面板，支持透明度、多种格式、预设色板与手动输入。',
@@ -549,7 +549,7 @@ export function BrandColor() {
   );
 }` },
     ],
-    rows: [['value / defaultValue', 'string', "— / '#685cf6'"], ['onChange', '(hex, color: ColorValue) => void', '—'], ['onChangeComplete', '(hex, color) => void', '—'], ['format', "'hex' | 'rgb' | 'hsl'", "'hex'"], ['showAlpha', 'boolean', 'false'], ['showText', 'boolean', 'true'], ['presets', 'string[] | Array<{ label, colors }>', '—'], ['allowClear', 'boolean', 'false'], ['disabled', 'boolean', 'false'], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['label / hint / error', 'string', '—'], ['open / onOpenChange', 'boolean / (open) => void', '—'], ['popupClassName / popupStyle', 'string / CSSProperties', '—']],
+    rows: [['ColorPicker.Gradient.value / defaultValue', 'GradientColor', '—'], ['ColorPicker.Gradient.onChange', '(gradient: GradientColor) => void', '—'], ['ColorPicker.Gradient.label / disabled', 'string / boolean', '— / false'], ['value / defaultValue', 'string', "— / '#685cf6'"], ['onChange', '(hex, color: ColorValue) => void', '—'], ['onChangeComplete', '(hex, color) => void', '—'], ['format', "'hex' | 'rgb' | 'hsl'", "'hex'"], ['showAlpha', 'boolean', 'false'], ['showText', 'boolean', 'true'], ['presets', 'string[] | Array<{ label, colors }>', '—'], ['allowClear', 'boolean', 'false'], ['disabled', 'boolean', 'false'], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['label / hint / error', 'string', '—'], ['open / onOpenChange', 'boolean / (open) => void', '—'], ['popupClassName / popupStyle', 'string / CSSProperties', '—']],
   },
   {
     id: 'mentions', title: 'Mentions 提及', icon: '@', group: '数据录入', badge: 'Mentions', description: '在多行文本中输入触发符后弹出候选成员，弹层跟随光标位置。',
@@ -598,7 +598,7 @@ export function RegionPicker() {
   );
 }` },
     ],
-    rows: [['options', 'CascaderOption[]', 'required'], ['value / defaultValue', 'string[]', '— / []'], ['onChange', '(path, selectedOptions) => void', '—'], ['expandTrigger', "'click' | 'hover'", "'click'"], ['changeOnSelect', 'boolean', 'false'], ['showSearch', 'boolean', 'false'], ['displayRender', '(labels, selectedOptions) => ReactNode', "labels.join(' / ')"], ['allowClear', 'boolean', 'true'], ['notFoundContent', 'ReactNode', "'暂无匹配选项'"], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['status', "'error' | 'warning'", '—'], ['label / hint / error', 'string', '—'], ['disabled', 'boolean', 'false'], ['open / onOpenChange', 'boolean / (open) => void', '—'], ['popupClassName / popupStyle', 'string / CSSProperties', '—']],
+    rows: [['multiple', 'boolean (value: string[][])', 'false'], ['options', 'CascaderOption[]', 'required'], ['value / defaultValue', 'string[]', '— / []'], ['onChange', '(path, selectedOptions) => void', '—'], ['expandTrigger', "'click' | 'hover'", "'click'"], ['changeOnSelect', 'boolean', 'false'], ['showSearch', 'boolean', 'false'], ['displayRender', '(labels, selectedOptions) => ReactNode', "labels.join(' / ')"], ['allowClear', 'boolean', 'true'], ['notFoundContent', 'ReactNode', "'暂无匹配选项'"], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['status', "'error' | 'warning'", '—'], ['label / hint / error', 'string', '—'], ['disabled', 'boolean', 'false'], ['open / onOpenChange', 'boolean / (open) => void', '—'], ['popupClassName / popupStyle', 'string / CSSProperties', '—']],
   },
   {
     id: 'treeSelect', title: 'TreeSelect 树选择', icon: '⌥', group: '数据录入', badge: 'TreeSelect', description: '以树形面板从层级数据中选择，支持搜索、单选 / 多选与级联勾选。',
@@ -625,7 +625,7 @@ export function TeamSelect() {
   );
 }` },
     ],
-    rows: [['treeData', 'TreeSelectNode[]', 'required'], ['value / defaultValue', 'string | string[]', '—'], ['onChange', '(value, nodes) => void', '—'], ['multiple', 'boolean', 'false'], ['treeCheckable', 'boolean', 'false'], ['showSearch', 'boolean', 'false'], ['treeDefaultExpandAll', 'boolean', 'false'], ['treeDefaultExpandedKeys', 'string[]', '—'], ['maxTagCount', 'number', '—'], ['allowClear', 'boolean', 'true'], ['notFoundContent', 'ReactNode', "'暂无匹配选项'"], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['status', "'error' | 'warning'", '—'], ['label / hint / error', 'string', '—'], ['disabled', 'boolean', 'false'], ['popupClassName / popupStyle', 'string / CSSProperties', '—'], ['popupMatchSelectWidth', 'boolean', 'true']],
+    rows: [['virtual', 'boolean | { height, itemHeight? }', 'false'], ['treeData', 'TreeSelectNode[]', 'required'], ['value / defaultValue', 'string | string[]', '—'], ['onChange', '(value, nodes) => void', '—'], ['multiple', 'boolean', 'false'], ['treeCheckable', 'boolean', 'false'], ['showSearch', 'boolean', 'false'], ['treeDefaultExpandAll', 'boolean', 'false'], ['treeDefaultExpandedKeys', 'string[]', '—'], ['maxTagCount', 'number', '—'], ['allowClear', 'boolean', 'true'], ['notFoundContent', 'ReactNode', "'暂无匹配选项'"], ['size', "'sm' | 'md' | 'lg'", "'md'"], ['status', "'error' | 'warning'", '—'], ['label / hint / error', 'string', '—'], ['disabled', 'boolean', 'false'], ['popupClassName / popupStyle', 'string / CSSProperties', '—'], ['popupMatchSelectWidth', 'boolean', 'true']],
   },
   {
     id: 'transfer', title: 'Transfer 穿梭框', icon: '⇄', group: '数据录入', badge: 'Transfer', description: '在两个列表间批量移动条目，支持全选、搜索、单向模式与自定义渲染。',

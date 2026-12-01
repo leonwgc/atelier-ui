@@ -12,14 +12,17 @@ const projects = [
 const columns = [{ key: 'title', title: 'Project', dataIndex: 'title', sorter: true }];
 
 export function ColumnsExample() {
-  return (
-    <Table
-      dataSource={projects}
-      columns={[...columns, { key: 'id', title: 'ID', dataIndex: 'key' }]}
-      rowKey="key"
-      pageSize={2}
-    />
-  );
+  const rows = [
+    { key: 'aurora', team: 'Design', project: 'Aurora' },
+    { key: 'vega', team: 'Design', project: 'Vega' },
+    { key: 'orion', team: 'Engineering', project: 'Orion' },
+  ];
+  return <Table rowKey="key" dataSource={rows} columns={[{
+    key: 'workspace', title: 'Workspace', children: [
+      { key: 'team', title: 'Team', dataIndex: 'team', onCell: (_, i) => ({ rowSpan: [2, 0, 1][i] }) },
+      { key: 'project', title: 'Project', dataIndex: 'project' },
+    ],
+  }]} />;
 }
 
 export function DataSourceExample() {
@@ -162,4 +165,15 @@ export function ClassNameExample() {
       <Table dataSource={projects} columns={columns} rowKey="key" pageSize={2} className="studio-accent" />
     </>
   );
+}
+
+export function ScrollHeightExample() {
+  const rows = Array.from({ length: 20 }, (_, i) => ({ key: String(i), title: 'Project ' + (i + 1) }));
+  return <Table columns={columns} dataSource={rows} rowKey="key" pageSize={20} scrollHeight={160} />;
+}
+
+export function VirtualExample() {
+  const rows = Array.from({ length: 2000 }, (_, index) => ({ key: String(index), title: 'Project ' + (index + 1) }));
+  return <Table columns={columns} rowKey="key" dataSource={rows} virtual={{ rowHeight: 40 }}
+    scrollHeight={240} pageSize={2000} pageSizeOptions={[2000]} />;
 }

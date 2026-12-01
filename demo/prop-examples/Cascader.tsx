@@ -229,3 +229,11 @@ export function PopupClassNameExample() {
 export function PopupStyleExample() {
   return <Cascader options={branches} popupStyle={{ border: '2px solid rebeccapurple' }} />;
 }
+
+export function MultipleExample() {
+  const [paths, setPaths] = useState<string[][]>([]);
+  return <>
+    <Cascader multiple showSearch options={branches} value={paths} onChange={setPaths} label="Project locations" />
+    <output aria-live="polite">{paths.map(path => path.join(' / ')).join(', ') || '—'}</output>
+  </>;
+}

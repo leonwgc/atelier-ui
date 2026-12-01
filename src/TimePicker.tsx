@@ -34,6 +34,7 @@ export interface TimePickerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
   disabled?: boolean;
   allowClear?: boolean;
   showNow?: boolean;
+  needConfirm?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   placement?: PopupPlacement;
@@ -58,10 +59,10 @@ export function formatTime(parts: TimeParts, format: TimeFormat = 'HH:mm') {
 
 const range = (count: number, step: number) => Array.from({ length: Math.ceil(count / step) }, (_, index) => index * step);
 
-export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function TimePicker(
+const TimePickerField = forwardRef<HTMLDivElement, TimePickerProps>(function TimePicker(
   {
     value, defaultValue = null, onChange, format = 'HH:mm', hourStep = 1, minuteStep = 1, secondStep = 1, disabledHours, disabledMinutes, disabledSeconds, minTime, maxTime,
-    placeholder: placeholderProp, size = 'md', status, label, hint, error, disabled = false, allowClear = true, showNow = true,
+    placeholder: placeholderProp, size = 'md', status, label, hint, error, disabled = false, allowClear = true, showNow = true, needConfirm = false,
     open: openProp, onOpenChange, placement = 'bottom-start', popupClassName, popupStyle, className, id, onKeyDown, ...rest
   }, ref,
 ) {
@@ -87,7 +88,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
   const outOfBounds = (p: TimeParts) => (bounds.min && toSeconds(p) < toSeconds(bounds.min)) || (bounds.max && toSeconds(p) > toSeconds(bounds.max));
 
   const isHourDisabled = (hour: number) => disabledHours?.().includes(hour) || Boolean((bounds.min && hour < bounds.min.hour) || (bounds.max && hour > bounds.max.hour));
-  const isMinuteDisabled = (hour: number, minute: number) => disabledMinutes?.(hour).includes(minute) || Boolean(outOfBounds({ hour, minute, second: 0 }) && outOfBounds({ hour, minute, second: 59 }));
+  const isMinuteDisabled = (hour: number, minute: number) => disabledMinutes?.(hour).includes(minute) || Boolean((bounds.max && toSeconds({ hour, minute, second: 0 }) > toSeconds(bounds.max)) || (bounds.min && toSeconds({ hour, minute, second: 59 }) < toSeconds(bounds.min)));
   const isSecondDisabled = (hour: number, minute: number, second: number) => disabledSeconds?.(hour, minute).includes(second) || Boolean(outOfBounds({ hour, minute, second }));
 
   useEffect(() => {
@@ -102,6 +103,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
 
   const commit = (next: TimeParts, close = false) => {
     setDraft(next);
+    if ((!close && needConfirm) || isHourDisabled(next.hour) || isMinuteDisabled(next.hour, next.minute) || isSecondDisabled(next.hour, next.minute, next.second)) return;
     setCurrent(formatTime(next, format));
     if (close) { setOpen(false); triggerRef.current?.focus(); }
   };
@@ -194,3 +196,33 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
     </Popup>
   </FieldShell>;
 });
+
+export type TimeRange = [start: string | null, end: string | null];
+
+export interface TimeRangePickerProps extends Pick<TimePickerProps, 'format' | 'disabled' | 'minTime' | 'maxTime'> {
+  value?: TimeRange;
+  defaultValue?: TimeRange;
+  onChange?: (range: TimeRange) => void;
+  labels?: [string, string];
+}
+
+function RangePicker({ value, defaultValue, onChange, labels, minTime, maxTime, ...props }: TimeRangePickerProps) {
+  const { t } = useLocale();
+  const [[start, end], setRange] = useControllableState<TimeRange>(value, defaultValue ?? [null, null], onChange);
+  const bounds = (a: string | null, b: string | undefined, earlier: boolean) => {
+    const first = parseTime(a);
+    const second = parseTime(b);
+    if (!first) return b;
+    if (!second) return a ?? undefined;
+    const before = formatTime(first, 'HH:mm:ss') < formatTime(second, 'HH:mm:ss');
+    return before === earlier ? a ?? undefined : b;
+  };
+  return <div className="at-time-range">
+    <TimePickerField {...props} label={labels?.[0] ?? t('timeRange.start')} minTime={minTime} maxTime={bounds(end, maxTime, true)}
+      value={start} onChange={time => setRange([time, end])} />
+    <TimePickerField {...props} label={labels?.[1] ?? t('timeRange.end')} minTime={bounds(start, minTime, false)} maxTime={maxTime}
+      value={end} onChange={time => setRange([start, time])} />
+  </div>;
+}
+
+export const TimePicker = Object.assign(TimePickerField, { RangePicker });

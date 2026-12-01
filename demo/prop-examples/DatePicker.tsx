@@ -1,3 +1,4 @@
+import { Select } from '../../src/entries/select';
 import { useState } from 'react';
 import { DatePicker } from '../../src/entries/date-picker';
 
@@ -42,4 +43,15 @@ export function MaxExample() {
 
 export function DisabledExample() {
   return <DatePicker label="Project" disabled />;
+}
+
+export function PickerExample() {
+  const choices = ["month", "date", "week", "datetime-local"] as const;
+  const [index, setIndex] = useState(0);
+  return <>
+    <Select label="picker" className="prop-demo__choice" size="sm"
+      options={choices.map((item, i) => ({ value: String(i), label: item }))}
+      value={String(index)} onChange={value => setIndex(Number(value))} />
+    <DatePicker key={choices[index]} label="Release date" picker={choices[index]} />
+  </>;
 }

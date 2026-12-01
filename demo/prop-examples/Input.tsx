@@ -91,3 +91,18 @@ export function MaxLengthExample() {
 export function TypeExample() {
   return <Input label="Project" type="password" />;
 }
+
+export function VariantExample() {
+  const choices = ["outlined", "filled", "borderless", "underlined"] as const;
+  const [index, setIndex] = useState(0);
+  return <>
+    <Select label="variant" className="prop-demo__choice" size="sm"
+      options={choices.map((item, i) => ({ value: String(i), label: item }))}
+      value={String(index)} onChange={value => setIndex(Number(value))} />
+    <Input label="Project name" variant={choices[index]} />
+  </>;
+}
+
+export function ShowCountExample() {
+  return <Input label="Project name" showCount maxLength={32} />;
+}

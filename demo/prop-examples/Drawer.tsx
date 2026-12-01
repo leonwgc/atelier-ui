@@ -57,7 +57,7 @@ export function OnCloseExample() {
 
 export function PlacementExample() {
   const [open, setOpen] = useState(false);
-  const choices = ['left', 'right'] as const;
+  const choices = ['left', 'right', 'top', 'bottom'] as const;
   const [choice, setChoice] = useState(0);
   return (
     <>
@@ -141,4 +141,12 @@ export function ChildrenExample() {
       </Drawer>
     </>
   );
+}
+
+export function HeightExample() {
+  const [open, setOpen] = useState(false);
+  return <>
+    <Button onClick={() => setOpen(true)}>Review details</Button>
+    <Drawer title="Review" placement="bottom" height={240} open={open} onClose={() => setOpen(false)}>Project details</Drawer>
+  </>;
 }

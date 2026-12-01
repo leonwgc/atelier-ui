@@ -1,4 +1,6 @@
 import { useDemoLocale, translateDemoValue } from './locale';
+import WorkspaceFeedback from './examples/App';
+import appCode from './examples/App.tsx?example';
 import ConfigProviderDemo from './ConfigProviderDemo';
 import { useState, type ReactNode } from 'react';
 import { CodeBlock, PageHeading } from './shared';
@@ -9,7 +11,7 @@ import {
 export type AdditionalPageId =
  | 'flex' | 'grid' | 'icon' | 'inputOTP' | 'layout' | 'result'
   | 'space' | 'message' | 'notification'
-  | 'configProvider';
+  | 'configProvider' | 'app';
 
 type ApiRow = [string, string, string];
 interface ComponentPageMeta {
@@ -26,13 +28,18 @@ interface ComponentPageMeta {
 
 export const additionalComponents: ComponentPageMeta[] = [
   {
+    id: 'app', title: 'App 应用上下文', icon: '▣', group: '通用组件', description: '在子组件中使用当前语言和主题打开消息、通知和确认框。',
+    code: appCode.replaceAll('../../src/entries/', 'atelier-ui/'), preview: <WorkspaceFeedback />,
+    rows: [['children', 'ReactNode', '—'], ['component', "'div' | false", "'div'"], ['message', '{ duration?: number }', '4000 ms'], ['notification', '{ duration?, placement? }', '4500 ms · top-right'], ['App.useApp()', '{ message, notification, modal }', '—']],
+  },
+  {
     id: 'icon', title: 'Icon 图标', icon: '✦', group: '基础组件', description: '使用轻量的内联 SVG 图标表达清晰、可访问的操作含义。',
     code: `import { Icon } from 'atelier-ui/icon';
 
 export function ActionIcons() {
   return <div><Icon name="search" title="搜索" /><Icon name="plus" size={24} /></div>;
 }`,
-    rows: [['name', "'plus' | 'search' | 'check' | 'close' | 'arrow-right' | 'info' | 'more' | 'edit' | 'copy' | 'trash' | 'home' | 'folder' | 'users' | 'settings' | 'chat' | 'help'", 'required'], ['size', 'number', '20'], ['title', 'string', '—']],
+    rows: [['children', 'SVG elements (custom icon)', '—'], ['name', "'plus' | 'search' | 'check' | 'close' | 'arrow-right' | 'info' | 'more' | 'edit' | 'copy' | 'trash' | 'home' | 'folder' | 'users' | 'settings' | 'chat' | 'help'", '—'], ['size', 'number', '20'], ['title', 'string', '—']],
     preview: <div className="additional-icon-preview"><Icon name="search" title="搜索" /><Icon name="plus" size={24} /><Icon name="check" size={24} /><Icon name="arrow-right" size={24} /></div>,
   },
   {
@@ -61,7 +68,7 @@ import { Space } from 'atelier-ui/space';
 export function Actions() {
   return <Space size={12}><Button>保存草稿</Button><Button variant="primary">发布</Button></Space>;
 }`,
-    rows: [['size', 'number | string', '12'], ['direction', "'horizontal' | 'vertical'", 'horizontal'], ['wrap', 'boolean', 'false'], ['children', 'ReactNode', 'required']],
+    rows: [['separator', 'ReactNode', '—'], ['size', 'number | string', '12'], ['direction', "'horizontal' | 'vertical'", 'horizontal'], ['wrap', 'boolean', 'false'], ['children', 'ReactNode', 'required']],
     preview: <Space wrap><Button>保存草稿</Button><Button variant="primary">发布</Button><Button variant="tertiary">更多</Button></Space>,
   },
   {
@@ -96,7 +103,7 @@ export function ProjectGrid() {
     </Grid>
   );
 }`,
-    rows: [['Grid.columns', 'number', '24'], ['Grid.gap', 'number | string', '16'], ['GridCol.span', 'number', '12']],
+    rows: [['Grid.columns', 'number | { xs?, sm?, md?, lg? }', '24'], ['Grid.gap', 'number | string', '16'], ['GridCol.span', 'number | { xs?, sm?, md?, lg? }', '12']],
     preview: <Grid columns={24}><GridCol span={12}>项目名称</GridCol><GridCol span={12}>负责人</GridCol><GridCol span={24}>最近更新 · 今天</GridCol></Grid>,
   },
   {

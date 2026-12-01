@@ -44,6 +44,8 @@ Modal restores focus to the trigger when it remains mounted. The documentation's
 
 ## Component Catalog
 
+[Ant Design component coverage (Chinese)](./COMPONENT_COVERAGE.zh-CN.md)
+
 This catalog follows the public exports in `src/index.ts`.
 
 ### Foundations and Layout
@@ -55,6 +57,7 @@ This catalog follows the public exports in `src/index.ts`.
 | Flex | Arrange content using Flexbox properties |
 | FloatButton | Viewport shortcuts, including `FloatButtonGroup` and `BackTop` |
 | Grid | Column-based grid layout, including `GridCol` |
+| App | Access messages, notifications and confirmation dialogs within the application context |
 | Icon | Lightweight inline SVG icons |
 | Layout | Compose `LayoutHeader`, `LayoutSider`, `LayoutContent`, and `LayoutFooter` |
 | Space | Apply consistent spacing between adjacent elements |
@@ -81,8 +84,8 @@ This catalog follows the public exports in `src/index.ts`.
 | AutoComplete | Suggest matching options while typing |
 | Cascader | Select a path through hierarchical options |
 | Checkbox | Individual checkboxes and `CheckboxGroup` |
-| ColorPicker | Select and read color values |
-| DatePicker | Select a date |
+| ColorPicker | Edit solid colors, opacity and linear gradient stops |
+| DatePicker | Choose one or more dates, date ranges, months, weeks or local date and time |
 | Input | Single-line text input |
 | InputPassword | Mask a password and toggle its visibility |
 | InputSearch | Submit a search by button or Enter |
@@ -96,10 +99,10 @@ This catalog follows the public exports in `src/index.ts`.
 | Slider | Select values within a numeric range |
 | Switch | Toggle between two states |
 | Textarea | Multiline text input |
-| TimePicker | Select a local time |
+| TimePicker | Choose a time or range with steps and optional confirmation |
 | Transfer | Move items between two lists |
 | TreeSelect | Select from hierarchical options |
-| Upload | Select, drag and drop, and remove files |
+| Upload | Select, paste, preview and transfer files with progress, cancellation and retry |
 
 ### Data Display
 
@@ -172,6 +175,8 @@ This catalog follows the public exports in `src/index.ts`.
 | Wobble | Add a gentle wobble effect |
 
 ### Global Configuration and Utilities
+
+The application wrapper in `atelier-ui/app` exposes feedback through `App.useApp()`. Place `App` inside `ConfigProvider` to use its language and color scheme.
 
 `ConfigProvider` configures component prefixes, direction, size, locale, and theme variables; `useConfig` reads the configuration. Public utilities include `formatTime`, `parseTime`, `formatCountdown`, `formatStatistic`, `hsvToRgb`, `parseColor`, `rgbToHsv`, and `toHex`.
 

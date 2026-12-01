@@ -19,7 +19,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
       if (indeterminate) event.currentTarget.indeterminate = true;
       onChange?.(event);
     }} />
-    <span className="at-check__box" aria-hidden="true">✓</span>
+    <span className="at-check__box" aria-hidden="true" />
     {children && <span>{children}</span>}
   </label>;
 });
