@@ -5,7 +5,7 @@
   gap: 6px;
   min-width: 0;
   border: 1px solid var(--at-color-border);
-  border-radius: var(--at-radius-md);
+  border-radius: var(--at-radius-sm);
   background: var(--at-color-surface);
   color: var(--at-color-text);
   cursor: pointer;
@@ -45,7 +45,7 @@
 .at-selector__tags { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
 .at-selector__tag {
   display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
-  padding: 2px 6px; border-radius: var(--at-radius-sm);
+  padding: 2px 6px 2px 9px; border-radius: 999px;
   background: var(--at-color-primary-soft); color: var(--at-color-primary);
   font-size: .86em; font-weight: 500; line-height: 1.5;
   animation: at-motion-enter var(--at-motion-fast) var(--at-ease-emphasized) both;

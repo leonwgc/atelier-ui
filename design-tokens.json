@@ -6,134 +6,134 @@
       "primary": {
         "cssVariable": "--at-color-primary",
         "type": "color",
-        "value": "#00131c",
-        "darkValue": "#1668dc"
+        "value": "#685cf6",
+        "darkValue": "#9a8cff"
       },
       "primaryHover": {
         "cssVariable": "--at-color-primary-hover",
         "type": "color",
-        "value": "#49565d",
-        "darkValue": "#3c89e8"
+        "value": "#5749e5",
+        "darkValue": "#b0a5ff"
       },
       "primarySoft": {
         "cssVariable": "--at-color-primary-soft",
         "type": "color",
-        "value": "#f6f7f7",
-        "darkValue": "#15325b"
+        "value": "#f0efff",
+        "darkValue": "#302a50"
       },
       "text": {
         "cssVariable": "--at-color-text",
         "type": "color",
-        "value": "#00131c",
-        "darkValue": "#d9d9d9"
+        "value": "#222438",
+        "darkValue": "#edf0fa"
       },
       "subtle": {
         "cssVariable": "--at-color-subtle",
         "type": "color",
-        "value": "#647075",
-        "darkValue": "#a6a6a6"
+        "value": "#697087",
+        "darkValue": "#b2b9cf"
       },
       "muted": {
         "cssVariable": "--at-color-muted",
         "type": "color",
-        "value": "#929a9e",
-        "darkValue": "#808080"
+        "value": "#9298aa",
+        "darkValue": "#929cb5"
       },
       "border": {
         "cssVariable": "--at-color-border",
         "type": "color",
-        "value": "#b6bcbe",
-        "darkValue": "#424242"
+        "value": "#e4e6ef",
+        "darkValue": "#34394f"
       },
       "borderStrong": {
         "cssVariable": "--at-color-border-strong",
         "type": "color",
-        "value": "#929a9e",
-        "darkValue": "#595959"
+        "value": "#d1d4e1",
+        "darkValue": "#4b536e"
       },
       "surface": {
         "cssVariable": "--at-color-surface",
         "type": "color",
         "value": "#ffffff",
-        "darkValue": "#141414"
+        "darkValue": "#1b1e2d"
       },
       "surfaceMuted": {
         "cssVariable": "--at-color-surface-muted",
         "type": "color",
-        "value": "#f6f7f7",
-        "darkValue": "#1f1f1f"
+        "value": "#f7f8fb",
+        "darkValue": "#232737"
       },
       "danger": {
         "cssVariable": "--at-color-danger",
         "type": "color",
-        "value": "#e23a3a",
-        "darkValue": "#dc4446"
+        "value": "#d94d64",
+        "darkValue": "#ff8299"
       },
       "success": {
         "cssVariable": "--at-color-success",
         "type": "color",
-        "value": "#2abd13",
-        "darkValue": "#49aa19"
+        "value": "#2f9472",
+        "darkValue": "#6bcea4"
       },
       "warning": {
         "cssVariable": "--at-color-warning",
         "type": "color",
-        "value": "#efa610",
-        "darkValue": "#d89614"
+        "value": "#c98a29",
+        "darkValue": "#efbd70"
       },
       "info": {
         "cssVariable": "--at-color-info",
         "type": "color",
-        "value": "#0d7ee0",
-        "darkValue": "#3c89e8"
+        "value": "#42608d",
+        "darkValue": "#a4c3ff"
       },
       "onAccent": {
         "cssVariable": "--at-color-on-accent",
         "type": "color",
         "value": "#ffffff",
-        "darkValue": "#ffffff"
+        "darkValue": "#15131f"
       },
       "primary-press": {
         "cssVariable": "--at-color-primary-press",
         "type": "color",
-        "value": "#24353c",
-        "darkValue": "#1554ad"
+        "value": "#493bd3",
+        "darkValue": "#8b7df0"
       },
       "info-hover": {
         "cssVariable": "--at-color-info-hover",
         "type": "color",
-        "value": "#3d98e6",
-        "darkValue": "#65a9f3"
+        "value": "#334f79",
+        "darkValue": "#c2d7ff"
       },
       "divider": {
         "cssVariable": "--at-color-divider",
         "type": "color",
-        "value": "#d1d5d6",
-        "darkValue": "#303030"
+        "value": "#e4e6ef",
+        "darkValue": "#34394f"
       },
       "disabled": {
         "cssVariable": "--at-color-disabled",
         "type": "color",
-        "value": "#929a9e",
-        "darkValue": "#737373"
+        "value": "#9298aa",
+        "darkValue": "#929cb5"
       },
       "disabled-bg": {
         "cssVariable": "--at-color-disabled-bg",
         "type": "color",
-        "value": "#f6f7f7",
-        "darkValue": "#262626"
+        "value": "#f7f8fb",
+        "darkValue": "#232737"
       },
       "disabled-border": {
         "cssVariable": "--at-color-disabled-border",
         "type": "color",
-        "value": "#d1d5d6",
-        "darkValue": "#303030"
+        "value": "#e4e6ef",
+        "darkValue": "#34394f"
       },
       "hover": {
         "cssVariable": "--at-color-hover",
         "type": "color",
-        "value": "#efffff",
-        "darkValue": "#262626"
+        "value": "#f5f4ff",
+        "darkValue": "#2a2940"
       },
       "inverse": {
         "cssVariable": "--at-color-inverse",
@@ -143,88 +143,88 @@
       "inverse-surface": {
         "cssVariable": "--at-color-inverse-surface",
         "type": "color",
-        "value": "#00131c",
-        "darkValue": "#1f1f1f"
+        "value": "#222438",
+        "darkValue": "#34394f"
       },
       "overlay": {
         "cssVariable": "--at-color-overlay",
         "type": "color",
-        "value": "rgb(0 0 0 / 30%)",
+        "value": "rgb(25 27 47 / 42%)",
         "darkValue": "rgb(0 0 0 / 55%)"
       },
       "positive-text": {
         "cssVariable": "--at-color-positive-text",
         "type": "color",
-        "value": "#1e860d",
-        "darkValue": "#6abe39"
+        "value": "#257459",
+        "darkValue": "#6bcea4"
       },
       "notice-text": {
         "cssVariable": "--at-color-notice-text",
         "type": "color",
-        "value": "#835b09",
-        "darkValue": "#e8b339"
+        "value": "#885c18",
+        "darkValue": "#efbd70"
       }
     },
     "radius": {
       "small": {
         "cssVariable": "--at-radius-sm",
         "type": "dimension",
-        "value": "4px"
+        "value": "8px"
       },
       "medium": {
         "cssVariable": "--at-radius-md",
         "type": "dimension",
-        "value": "6px"
+        "value": "11px"
       },
       "large": {
         "cssVariable": "--at-radius-lg",
         "type": "dimension",
-        "value": "6px"
+        "value": "16px"
       }
     },
     "shadow": {
       "small": {
         "cssVariable": "--at-shadow-sm",
         "type": "shadow",
-        "value": "0 0.3px 1.8px 0 rgb(0 0 0 / 10%), 0 1.6px 7.2px 0 rgb(0 0 0 / 13%)",
+        "value": "0 2px 8px rgb(38 42 75 / 5%)",
         "darkValue": "0 2px 8px rgb(0 0 0 / 24%)"
       },
       "modal": {
         "cssVariable": "--at-shadow-modal",
         "type": "shadow",
-        "value": "0 1.2px 7.2px 0 rgb(0 0 0 / 10%), 0 6.4px 28.8px 0 rgb(0 0 0 / 13%)",
-        "darkValue": "0 12px 32px rgb(0 0 0 / 45%)"
+        "value": "0 24px 80px rgb(28 30 57 / 22%)",
+        "darkValue": "0 24px 80px rgb(0 0 0 / 55%)"
       }
     },
     "typography": {
       "font": {
         "cssVariable": "--at-font",
         "type": "fontFamily",
-        "value": "Inter, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif"
+        "value": "'DM Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
       }
     },
     "motion": {
       "durationFast": {
         "cssVariable": "--at-motion-fast",
         "type": "duration",
-        "value": "110ms"
+        "value": "140ms"
       },
       "durationBase": {
         "cssVariable": "--at-motion-base",
         "type": "duration",
-        "value": "150ms"
+        "value": "200ms"
       },
       "durationSlow": {
         "cssVariable": "--at-motion-slow",
         "type": "duration",
-        "value": "240ms"
+        "value": "280ms"
       },
       "easingStandard": {
         "cssVariable": "--at-ease-standard",
         "type": "cubicBezier",
         "value": [
-          0.4,
-          0.0,
+          0.2,
+          0.7,
           0.2,
           1.0
         ]
@@ -233,9 +233,9 @@
         "cssVariable": "--at-ease-emphasized",
         "type": "cubicBezier",
         "value": [
-          0.0,
-          0.0,
           0.2,
+          0.85,
+          0.25,
           1.0
         ]
       },

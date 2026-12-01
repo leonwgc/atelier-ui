@@ -1,4 +1,4 @@
-.at-input-wrap { position: relative; display: flex; align-items: center; min-width: 0; border: 1px solid var(--at-color-border); background: var(--at-color-surface); border-radius: var(--at-radius-md); transition: border var(--at-transition), box-shadow var(--at-transition); }
+.at-input-wrap { position: relative; display: flex; align-items: center; min-width: 0; border: 1px solid var(--at-color-border); background: var(--at-color-surface); border-radius: var(--at-radius-sm); transition: border var(--at-transition), box-shadow var(--at-transition); }
 .at-input-wrap:focus-within { border-color: var(--at-color-primary); box-shadow: var(--at-focus-ring); }
 .at-input-wrap--error { border-color: var(--at-color-danger); }
 .at-input-wrap--disabled { background: var(--at-color-surface-muted); }

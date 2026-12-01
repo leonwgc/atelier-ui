@@ -165,7 +165,13 @@ function App() {
       <div className="sidebar__bottom"><div className="sidebar-note"><span className="sidebar-note__spark">✳</span><div><strong>{dt("精心打磨每个细节")}</strong><span>{dt("为产品界面而生的组件")}</span></div></div><div className="sidebar__copyright">Made for thoughtful interfaces <span>✦</span></div></div>
     </aside>
     <main className="main-area" id="top">
-      <header className="topbar"><button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? dt("展开侧边栏") : dt("收起侧边栏")} title={sidebarCollapsed ? dt("展开侧边栏") : dt("收起侧边栏")} onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}><span aria-hidden="true">{sidebarCollapsed ? '›' : '‹'}</span></button><button className="mobile-menu" type="button" aria-expanded={mobileMenu} aria-label={mobileMenu ? dt("关闭导航") : dt("打开导航")} onClick={() => { setSidebarCollapsed(false); setMobileMenu((open) => !open); }}>☰</button><div className="breadcrumbs"><span>{dt("组件手册")}</span><span className="crumb-separator">/</span><strong>{currentPage.title}</strong></div><div className="topbar__right"><div className="language-switch" role="group" aria-label={locale === 'zh-CN' ? '文档语言' : 'Documentation language'}>
+      <header className="topbar">
+        <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? dt("展开侧边栏") : dt("收起侧边栏")} title={sidebarCollapsed ? dt("展开侧边栏") : dt("收起侧边栏")} onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+            <path d={sidebarCollapsed ? 'M6 4l4 4-4 4' : 'M10 4L6 8l4 4'} />
+          </svg>
+        </button>
+        <button className="mobile-menu" type="button" aria-expanded={mobileMenu} aria-label={mobileMenu ? dt("关闭导航") : dt("打开导航")} onClick={() => { setSidebarCollapsed(false); setMobileMenu((open) => !open); }}>☰</button><div className="breadcrumbs"><span>{dt("组件手册")}</span><span className="crumb-separator">/</span><strong>{currentPage.title}</strong></div><div className="topbar__right"><div className="language-switch" role="group" aria-label={locale === 'zh-CN' ? '文档语言' : 'Documentation language'}>
         <button type="button" lang="zh-CN" aria-pressed={locale === 'zh-CN'} onClick={() => setLocale('zh-CN')}>中文</button>
         <button type="button" lang="en-US" aria-pressed={locale === 'en-US'} onClick={() => setLocale('en-US')}>English</button>
       </div><ThemeToggle /><button ref={searchButtonRef} className="search-trigger" type="button" onClick={() => { searchOriginRef.current = searchButtonRef.current; setSearchQuery(''); setActiveResult(0); setSearchOpen(true); }} aria-label={dt("全局搜索，Command 加 K")}><span aria-hidden="true">⌕</span><kbd>⌘ K</kbd></button></div></header>

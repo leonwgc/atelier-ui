@@ -28,7 +28,7 @@ Atelier UI 是一个从零实现的 React 组件库与配套 Demo 站点。项�
 
 ## 设计与文档体验
 
-Atelier UI 使用中性表面、近黑色主要操作和语义状态色，间距、字体与焦点状态共用设计 token。浅色和深色主题使用相同的组件 API。运行时 token 以 `src/styles/theme.css` 为准，`design-tokens.json` 同步记录这些数值。
+Atelier UI 使用中性表面、紫色主要操作和语义状态色，间距、字体与焦点状态共用设计 token。浅色和深色主题使用相同的组件 API。运行时 token 以 `src/styles/theme.css` 为准，`design-tokens.json` 同步记录这些数值。
 
 文档站提供：
 

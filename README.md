@@ -28,7 +28,7 @@ The project uses a single npm package without npm workspaces:
 
 ## Design and documentation
 
-Atelier UI uses neutral surfaces, near-black primary actions, semantic status colors, and shared tokens for spacing, typography, and focus states. Light and dark themes use the same component APIs. The runtime token source is `src/styles/theme.css`; `design-tokens.json` mirrors those values.
+Atelier UI uses neutral surfaces, violet primary actions, semantic status colors, and shared tokens for spacing, typography, and focus states. Light and dark themes use the same component APIs. The runtime token source is `src/styles/theme.css`; `design-tokens.json` mirrors those values.
 
 The documentation site provides:
 

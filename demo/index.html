@@ -3,20 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f7f7" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Atelier UI · 组件实验室</title>
     <script>
       (() => {
-        let saved;
-        try { saved = localStorage.getItem('atelier-ui-docs-theme'); } catch {}
-        const dark = saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        let savedTheme;
+        let savedLocale;
+        try {
+          savedTheme = localStorage.getItem('atelier-ui-docs-theme');
+          savedLocale = localStorage.getItem('atelier-ui-docs-locale');
+        } catch { /* Use the document defaults when storage is unavailable. */ }
+        if (savedLocale === 'en-US') {
+          document.documentElement.lang = 'en-US';
+          document.title = 'Atelier UI · Component Guide';
+        }
+        const dark = savedTheme === 'dark' || (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.atTheme = dark ? 'dark' : 'light';
+        if (dark) document.querySelector('meta[name="theme-color"]').content = '#11131d';
       })();
     </script>
     <meta name="description" content="Atelier UI — 为产品界面精心打磨的 React 组件。" />
-    <title>Atelier UI · 组件实验室</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
