@@ -1,0 +1,102 @@
+import { lazy, Suspense, useState, type ComponentType } from 'react';
+import { useDemoLocale } from './locale';
+import { CodeBlock } from './shared';
+import { ChevronDown } from '../src/internal/icons';
+
+interface PropExample {
+  prop: string;
+  Demo: ComponentType;
+  code: string;
+}
+
+const modules = import.meta.glob<PropExample[]>('./prop-examples/*.tsx', { query: '?prop-examples', import: 'default' });
+
+const groupedPages: Record<string, string[]> = {
+  form: ['Controller', 'FormProvider'],
+  buttons: ['Button'],
+  inputs: ['Input', 'Textarea'],
+  selection: ['Checkbox', 'CheckboxGroup', 'Radio', 'RadioGroup', 'Switch'],
+  feedback: ['Modal'],
+  floatButton: ['FloatButton', 'FloatButtonGroup', 'BackTop'],
+  grid: ['Grid', 'GridCol'],
+  layout: ['Layout', 'LayoutHeader', 'LayoutSider', 'LayoutContent', 'LayoutFooter'],
+  typography: ['Typography', 'Title', 'Text', 'Paragraph', 'Link'],
+  statistic: ['Statistic', 'Countdown'],
+  image: ['Image', 'ImagePreviewGroup'],
+  list: ['List', 'ListItem', 'ListItemMeta'],
+  splitter: ['Splitter', 'SplitterPanel'],
+  qrcode: ['QRCode'],
+};
+
+function Preview({ example }: { example: PropExample }) {
+  const { t } = useDemoLocale();
+  const [revision, setRevision] = useState(0);
+  const [showCode, setShowCode] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('');
+  const { Demo, code } = example;
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopyStatus('已复制');
+    } catch {
+      setShowCode(true);
+      setCopyStatus('请选择源码并复制');
+    }
+  }
+  return <>
+    <div className="example-card__preview prop-demo__preview"><Demo key={revision} /></div>
+    <div className="prop-demo__actions">
+      <button type="button" className="code-toggle" onClick={() => setRevision(value => value + 1)}>{t('重新运行')}</button>
+      <button type="button" className="code-toggle" aria-expanded={showCode} onClick={() => setShowCode(value => !value)}>{t(showCode ? '收起代码' : '查看完整代码')}</button>
+      <button type="button" className="code-toggle" onClick={copy}>{t('复制代码')}</button>
+      <span role="status">{t(copyStatus)}</span>
+    </div>
+    {showCode && <CodeBlock code={code} translate={false} />}
+  </>;
+}
+
+interface ComponentExamples { name: string; examples: PropExample[] }
+
+function Explorer({ groups }: { groups: ComponentExamples[] }) {
+  const { t } = useDemoLocale();
+  const [selection, setSelection] = useState('');
+  const [component, prop] = selection.split('.');
+  const example = groups.find(group => group.name === component)?.examples.find(item => item.prop === prop);
+  return <section className="example-card prop-demo">
+    <label className="prop-demo__picker">
+      <strong>{t('属性示例')}</strong>
+      <span className="prop-demo__select">
+        <select value={selection} onChange={event => setSelection(event.target.value)}>
+          <option value="">{t('选择属性')}</option>
+          {groups.map(group => <optgroup key={group.name} label={group.name}>
+            {group.examples.map(({ prop: name }) => <option key={name} value={group.name + '.' + name}>{group.name}.{name}</option>)}
+          </optgroup>)}
+        </select>
+        <ChevronDown size={16} />
+      </span>
+    </label>
+    {example && <Preview key={selection} example={example} />}
+  </section>;
+}
+
+function loadPage(names: string[]) {
+  return lazy(async () => {
+    const groups = await Promise.all(names.map(async name => ({
+      name, examples: await modules[`./prop-examples/${name}.tsx`](),
+    })));
+    return { default: () => <Explorer groups={groups} /> };
+  });
+}
+
+const pages = new Map<string, ReturnType<typeof loadPage>>();
+
+export function PropExamples({ page }: { page: string }) {
+  const { t } = useDemoLocale();
+  if (page === 'overview') return null;
+  let Page = pages.get(page);
+  if (!Page) {
+    Page = loadPage(groupedPages[page] ?? [page.charAt(0).toUpperCase() + page.slice(1)]);
+    pages.set(page, Page);
+  }
+  return <Suspense fallback={<p role="status">{t('正在加载属性示例')}</p>}><Page /></Suspense>;
+}

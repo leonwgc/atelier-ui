@@ -1,14 +1,17 @@
 import { useDemoLocale } from './locale';
-import { useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 
-export function CodeBlock({ code, language = 'tsx' }: { code: string; language?: 'tsx' | 'css' }) {
+export function CodeBlock({ code, language = 'tsx', translate = true }: { code: string; language?: 'tsx' | 'css'; translate?: boolean }) {
   const { t: dt } = useDemoLocale();
-  return <pre className="code-panel"><code className={`language-${language}`} dangerouslySetInnerHTML={{ __html: highlightCode(language === 'css' ? code : dt(code), language) }} /></pre>;
+  return <pre className="code-panel"><code className={`language-${language}`} dangerouslySetInnerHTML={{ __html: highlightCode(language === 'tsx' && translate ? dt(code) : code, language) }} /></pre>;
 }
+
+export const PropExamplesSlot = createContext<ReactNode>(null);
 
 export function PageHeading({ eyebrow, title, description, badge }: { eyebrow: string; title: string; description: string; badge?: string }) {
   const { t: dt } = useDemoLocale();
-  return <div className="page-heading"><div className="eyebrow"><span className="eyebrow__dot" />{dt(eyebrow)}</div><div className="page-heading__row"><div><h1>{dt(title)}</h1><p>{dt(description)}</p></div>{badge && <span className="heading-badge">{badge}</span>}</div></div>;
+  const propExamples = useContext(PropExamplesSlot);
+  return <><div className="page-heading"><div className="eyebrow"><span className="eyebrow__dot" />{dt(eyebrow)}</div><div className="page-heading__row"><div><h1>{dt(title)}</h1><p>{dt(description)}</p></div>{badge && <span className="heading-badge">{badge}</span>}</div></div>{propExamples}</>;
 }
 
 export function ExampleCard({ title, description, code, children, className }: { title: string; description?: string; code?: string; children: ReactNode; className?: string }) {

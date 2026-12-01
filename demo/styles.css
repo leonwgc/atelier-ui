@@ -351,3 +351,46 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--at-color-primar
 @media (max-width: 520px) {
   .topbar { padding-inline: 12px; }
 }
+
+.prop-demo__picker, .prop-demo__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 18px;
+}
+.prop-demo__select {
+  position: relative;
+  display: inline-grid;
+  min-width: 0;
+  max-width: 100%;
+}
+.prop-demo__select select {
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 8px;
+  padding-inline-end: 36px;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--at-radius-sm);
+  background: var(--demo-surface);
+  color: var(--demo-text);
+}
+.prop-demo__select > svg {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--demo-subtle);
+  pointer-events: none;
+}
+.prop-demo__preview > label:not([class]):has(> input[type='checkbox']) {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: var(--at-space-2);
+  margin-bottom: var(--at-space-2);
+}
+.prop-demo__preview > label:not([class]) > input[type='checkbox'] { margin: 0; }
+.prop-demo__preview > output { display: block; margin-top: 8px; color: var(--demo-subtle); }
+.prop-demo__actions { color: var(--demo-subtle); font-size: 12px; }

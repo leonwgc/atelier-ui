@@ -1,4 +1,11 @@
 {
+  "请选择源码并复制": "Select and copy the source",
+  "已复制": "Copied",
+  "复制代码": "Copy code",
+  "重新运行": "Run again",
+  "正在加载属性示例": "Loading prop examples",
+  "选择属性": "Choose a prop",
+  "属性示例": "Prop examples",
   "Icon 图标": "Icon",
   "基础组件": "Foundations",
   "使用轻量的内联 SVG 图标表达清晰、可访问的操作含义。": "Lightweight inline SVG icons for clear, accessible actions.",

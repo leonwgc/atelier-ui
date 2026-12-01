@@ -12,7 +12,8 @@ import { dataEntryPages, DataEntryPage, isDataEntryPageId, type DataEntryPageId 
 import { navigationPages, NavigationPage, isNavigationPageId, type NavigationPageId } from './NavigationPages';
 import { dataDisplayPages, DataDisplayPage, isDataDisplayPageId, type DataDisplayPageId } from './DataDisplayPages';
 import { animationPages, AnimationPage, isAnimationPageId, type AnimationPageId } from './AnimationPages';
-import { ApiTable, ExampleCard, PageHeading } from './shared';
+import { PropExamples } from './PropExamples';
+import { ApiTable, ExampleCard, PageHeading, PropExamplesSlot } from './shared';
 import './styles.css';
 
 type PageId = 'overview' | 'form' | 'buttons' | 'inputs' | 'selection' | 'feedback' | 'table' | 'alert' | 'tag' | 'avatar' | 'tooltip' | 'badge' | 'breadcrumb' | 'divider' | 'empty' | 'pagination' | 'progress' | 'skeleton' | 'spin' | 'tabs' | 'card' | 'descriptions' | 'steps' | 'timeline' | 'collapse' | 'datePicker' | 'upload' | 'drawer' | DataEntryPageId | NavigationPageId | DataDisplayPageId | AdditionalPageId | AnimationPageId;
@@ -176,6 +177,7 @@ function App() {
         <button type="button" lang="en-US" aria-pressed={locale === 'en-US'} onClick={() => setLocale('en-US')}>English</button>
       </div><ThemeToggle /><button ref={searchButtonRef} className="search-trigger" type="button" onClick={() => { searchOriginRef.current = searchButtonRef.current; setSearchQuery(''); setActiveResult(0); setSearchOpen(true); }} aria-label={dt("全局搜索，Command 加 K")}><span aria-hidden="true">⌕</span><kbd>⌘ K</kbd></button></div></header>
       <div className="content-wrap" ref={contentRef}>
+        <PropExamplesSlot.Provider value={<PropExamples page={page} />}>
         {page === 'overview' && <Overview onNavigate={navigatePage} />}
         {page === 'form' && <FormPage />}
         {page === 'buttons' && <ButtonPage />}
@@ -209,6 +211,7 @@ function App() {
         {isDataDisplayPageId(page) && <DataDisplayPage id={page} />}
         {isAdditionalPageId(page) && <AdditionalComponentPage id={page} />}
         {isAnimationPageId(page) && <AnimationPage id={page} />}
+        </PropExamplesSlot.Provider>
         <footer className="site-footer"><span>{dt("Atelier UI · 让界面细节自然发生")}</span><span>React 18 · TypeScript</span></footer>
       </div>
     </main>
