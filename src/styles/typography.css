@@ -32,5 +32,5 @@
 .at-typography__action:hover { background: var(--at-color-primary-soft); opacity: 1; }
 .at-typography__action--done { color: var(--at-color-success); opacity: 1; animation: at-typography-pop var(--at-motion-base) var(--at-ease-emphasized); }
 .at-typography--editing { display: block; }
-.at-typography__editor { display: block; width: 100%; min-height: 1.6em; padding: 4px 8px; border: 1px solid var(--at-color-primary); border-radius: var(--at-radius-sm); background: var(--at-color-surface); color: inherit; font: inherit; line-height: inherit; outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-color-primary) 12%, transparent); resize: none; }
+.at-typography__editor .at-textarea { min-height: 1.6em; padding: var(--at-space-1) var(--at-space-2); font: inherit; line-height: var(--at-line-height); }
 @keyframes at-typography-pop { 50% { transform: scale(1.25); } }

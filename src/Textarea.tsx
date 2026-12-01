@@ -80,13 +80,13 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   }, [autosizing, showCount, sync, props.form]);
 
   return (
-    <div className={cx('at-field', className)}>
+    <span className={cx('at-field', className)}>
       {label && <label className="at-field__label" htmlFor={textareaId}>{label}</label>}
       <textarea {...props} id={textareaId} ref={setRef} className={cx('at-textarea', error && 'at-textarea--error', autosizing && 'at-textarea--auto')}
         onChange={event => { if (props.value == null) sync(); onChange?.(event); }}
-        aria-invalid={Boolean(error) || undefined} aria-describedby={describedBy} />
+        aria-invalid={error ? true : props['aria-invalid']} aria-describedby={describedBy} />
       {showCount && <span id={countId} className="at-field__count">{length}{props.maxLength != null && ` / ${props.maxLength}`}</span>}
       {error ? <span id={descriptionId} className="at-field__error" role="alert">{error}</span> : hint ? <span id={descriptionId} className="at-field__hint">{hint}</span> : null}
-    </div>
+    </span>
   );
 });

@@ -1,4 +1,5 @@
 import { useLocale } from './locale';
+import { Segmented } from './Segmented';
 import { useEffect, useId, useMemo, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import './styles/theme.css';
 import './styles/calendar.css';
@@ -128,9 +129,8 @@ export function Calendar({
     </div>
     <div className="at-calendar__actions">
       {showToday && <button type="button" className="at-calendar__today" onClick={() => { select(today, 'today'); changePanel(today, 'month'); }}>{t('calendar.today')}</button>}
-      <div className="at-calendar__mode" role="radiogroup" aria-label={t('calendar.view')}>
-        {(['month', 'year'] as CalendarMode[]).map((item) => <button key={item} type="button" role="radio" aria-checked={mode === item} className={cx('at-calendar__mode-option', mode === item && 'at-calendar__mode-option--active')} onClick={() => changePanel(viewing, item)}>{t(item === 'month' ? 'calendar.month' : 'calendar.year')}</button>)}
-      </div>
+      <Segmented<CalendarMode> size="sm" label={t('calendar.view')} value={mode} onChange={next => changePanel(viewing, next)}
+        options={[{ value: 'month', label: t('calendar.month') }, { value: 'year', label: t('calendar.year') }]} />
     </div>
   </header>;
 

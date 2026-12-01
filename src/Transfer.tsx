@@ -3,6 +3,9 @@ import { useId, useMemo, useState, type CSSProperties, type HTMLAttributes, type
 import './styles/theme.css';
 import './styles/transfer.css';
 import { ChevronLeft, ChevronRight, Close, Search } from './internal/icons';
+import { Checkbox } from './Checkbox';
+import { Input } from './Input';
+import { Button } from './Button';
 import { cx, useControllableState } from './utils';
 
 export interface TransferItem { key: string; title: string; description?: ReactNode; disabled?: boolean }
@@ -87,21 +90,23 @@ export function Transfer({
     const canRemoveInline = oneWay && direction === 'right';
     return <section className={cx('at-transfer__panel', disabled && 'at-transfer__panel--disabled')} style={listStyle} aria-labelledby={`${panelId}-title`}>
       <header className="at-transfer__header">
-        {showSelectAll && !canRemoveInline && <input type="checkbox" className="at-transfer__checkbox" aria-label={t('transfer.selectAll', { title: typeof title === 'string' ? title : '' })} checked={allChecked} disabled={disabled || !selectable.length} ref={(node) => { if (node) node.indeterminate = indeterminate; }} onChange={(event) => updateSelected(event.target.checked ? [...new Set([...selected, ...selectable.map((item) => item.key)])] : selected.filter((key) => !selectable.some((item) => item.key === key)))} />}
+        {showSelectAll && !canRemoveInline && <Checkbox aria-label={t('transfer.selectAll', { title: typeof title === 'string' ? title : '' })} checked={allChecked} disabled={disabled || !selectable.length} indeterminate={indeterminate} onChange={(event) => updateSelected(event.target.checked ? [...new Set([...selected, ...selectable.map((item) => item.key)])] : selected.filter((key) => !selectable.some((item) => item.key === key)))} />}
         <strong id={`${panelId}-title`}>{title}</strong>
         <span className="at-transfer__count">{selectedHere.length ? `${selectedHere.length}/${all.length}` : all.length} {t('transfer.items')}</span>
       </header>
-      {showSearch && <label className="at-transfer__search"><Search size={14} /><input value={queries[direction]} placeholder={searchPlaceholder} aria-label={t('transfer.search', { title: typeof title === 'string' ? title : '' })} disabled={disabled} onChange={(event) => setQueries((current) => ({ ...current, [direction]: event.target.value }))} />{queries[direction] && <button type="button" aria-label={t('common.clearSearch')} onClick={() => setQueries((current) => ({ ...current, [direction]: '' }))}><Close size={10} /></button>}</label>}
+      {showSearch && <Input className="at-transfer__search" size="sm" prefix={<Search size={16} />} clearable
+        aria-label={t('transfer.search', { title: typeof title === 'string' ? title : '' })} placeholder={searchPlaceholder}
+        value={queries[direction]} disabled={disabled}
+        onChange={({ target: { value } }) => setQueries(current => ({ ...current, [direction]: value }))} />}
       <ul className="at-transfer__list" role="list">
         {visible.length === 0 && <li className="at-transfer__empty">{notFoundContent}</li>}
         {visible.map((item) => {
           const checked = selected.includes(item.key);
-          const content = render ? render(item) : item.title;
+          const content = <span className="at-transfer__text">{render ? render(item) : item.title}{item.description && <small>{item.description}</small>}</span>;
           return <li key={item.key} className={cx('at-transfer__item', checked && 'at-transfer__item--checked', item.disabled && 'at-transfer__item--disabled')}>
-            <label className="at-transfer__option">
-              {!canRemoveInline && <input type="checkbox" className="at-transfer__checkbox" checked={checked} disabled={disabled || item.disabled} onChange={(event) => updateSelected(event.target.checked ? [...selected, item.key] : selected.filter((key) => key !== item.key))} />}
-              <span className="at-transfer__text">{content}{item.description && <small>{item.description}</small>}</span>
-            </label>
+            {canRemoveInline ? <div className="at-transfer__option">{content}</div> :
+              <Checkbox className="at-transfer__option" checked={checked} disabled={disabled || item.disabled}
+                onChange={(event) => updateSelected(event.target.checked ? [...selected, item.key] : selected.filter((key) => key !== item.key))}>{content}</Checkbox>}
             {canRemoveInline && <button type="button" className="at-transfer__remove" aria-label={t('common.removeItem', { name: item.title })} disabled={disabled || item.disabled} onClick={() => move('left', [item.key])}><Close size={12} /></button>}
           </li>;
         })}
@@ -113,8 +118,8 @@ export function Transfer({
   return <div {...props} className={cx('at-transfer', oneWay && 'at-transfer--one-way', className)}>
     {renderPanel('left', titles[0])}
     <div className="at-transfer__actions">
-      <button type="button" className="at-transfer__move" disabled={disabled || !leftSelected.length} onClick={() => move('right', leftSelected)} aria-label={operations[0]}><ChevronRight size={16} />{leftSelected.length > 0 && <span className="at-transfer__move-count">{leftSelected.length}</span>}</button>
-      {!oneWay && <button type="button" className="at-transfer__move" disabled={disabled || !rightSelected.length} onClick={() => move('left', rightSelected)} aria-label={operations[1]}><ChevronLeft size={16} />{rightSelected.length > 0 && <span className="at-transfer__move-count">{rightSelected.length}</span>}</button>}
+      <Button size="sm" variant="primary" className="at-transfer__move" disabled={disabled || !leftSelected.length} onClick={() => move('right', leftSelected)} aria-label={operations[0]}><ChevronRight size={16} />{leftSelected.length > 0 && <span className="at-transfer__move-count">{leftSelected.length}</span>}</Button>
+      {!oneWay && <Button size="sm" variant="primary" className="at-transfer__move" disabled={disabled || !rightSelected.length} onClick={() => move('left', rightSelected)} aria-label={operations[1]}><ChevronLeft size={16} />{rightSelected.length > 0 && <span className="at-transfer__move-count">{rightSelected.length}</span>}</Button>}
     </div>
     {renderPanel('right', titles[1])}
   </div>;

@@ -84,7 +84,8 @@ describe('status and display components', () => {
 describe('layout and configuration', () => {
   it('composes semantic layout regions, grid spans and spacing props', () => {
     const { container } = render(<Layout><LayoutHeader>Header</LayoutHeader><LayoutSider width={180}>Side</LayoutSider><LayoutContent><Grid columns={12}><GridCol span={6}><Flex vertical gap={8} wrap data-testid="flex"><Space direction="vertical" size={4}>Content</Space></Flex></GridCol></Grid></LayoutContent><LayoutFooter>Footer</LayoutFooter></Layout>);
-    expect(screen.getByRole('main')).toHaveTextContent('Content'); expect(screen.getByRole('complementary')).toHaveStyle({ width: '180px' }); expect(screen.getByTestId('flex')).toHaveStyle({ flexDirection: 'column', gap: '8px', flexWrap: 'wrap' }); expect(container.querySelector('.at-grid__col')).toHaveStyle({ gridColumn: 'span 6' });
+    expect(screen.getByRole('main')).toHaveTextContent('Content'); expect(screen.getByRole('complementary')).toHaveStyle({ width: '180px' }); expect(screen.getByTestId('flex')).toHaveStyle({ flexDirection: 'column', gap: '8px', flexWrap: 'wrap' });
+    expect(container.querySelector('.at-grid__col')).toHaveStyle({ '--at-grid-span-xs': '1', '--at-grid-span-sm': '6', '--at-grid-span-md': '6', '--at-grid-span-lg': '6' });
   });
   it.each<IconName>(['plus', 'search', 'check', 'close', 'arrow-right', 'info', 'more'])('provides an accessible title for %s icons', (name) => {
     const { rerender, container } = render(<Icon name={name} title="Action" size={24} />); expect(screen.getByRole('img', { name: 'Action' })).toHaveAttribute('width', '24');

@@ -1,30 +1,18 @@
 import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 
-function attachExtractedCss() {
+function attachExtractedCss(): Plugin {
   return {
     name: 'atelier-attach-extracted-css',
-    generateBundle(outputOptions: { format?: string }, bundle: Record<string, unknown>) {
-      for (const item of Object.values(bundle)) {
-        if (!item || typeof item !== 'object' || !('type' in item) || item.type !== 'chunk') continue;
-        const chunk = item as unknown as {
-          code: string;
-          fileName: string;
-          modules: Record<string, unknown>;
-          viteMetadata?: { importedCss?: Set<string> };
-        };
-        const cssFiles = chunk.viteMetadata?.importedCss;
-        if (!cssFiles?.size) continue;
-        const moduleIds = Object.keys(chunk.modules);
-        if (!moduleIds.some((id) => /\.tsx?($|\?)/.test(id))) continue;
-        const imports = new Set([...cssFiles].map((file) => `./${file}`));
-        imports.add('./theme.css');
-        if (moduleIds.some((id) => /[/\\]src[/\\](Input|Textarea|Select)\.tsx($|\?)/.test(id))) {
-          imports.add('./field.css');
-        }
+    // Vite finishes collecting CSS shared between entry points in its build plugins.
+    enforce: 'post',
+    generateBundle(outputOptions, bundle) {
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== 'chunk' || !chunk.viteMetadata?.importedCss.size) continue;
+        const imports = [...chunk.viteMetadata.importedCss].map(file => `./${file}`);
         chunk.code = outputOptions.format === 'es'
-          ? `${[...imports].map((file) => `import ${JSON.stringify(file)};`).join('\n')}\n${chunk.code}`
-          : `if(typeof document!=="undefined"&&!(typeof process!=="undefined"&&process.versions?.node)){${[...imports].map((file) => `require(${JSON.stringify(file)});`).join('')}}\n${chunk.code}`;
+          ? `${imports.map((file) => `import ${JSON.stringify(file)};`).join('\n')}\n${chunk.code}`
+          : `if(typeof document!=="undefined"&&!(typeof process!=="undefined"&&process.versions?.node)){${imports.map((file) => `require(${JSON.stringify(file)});`).join('')}}\n${chunk.code}`;
       }
     },
   };

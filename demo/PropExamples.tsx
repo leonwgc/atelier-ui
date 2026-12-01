@@ -1,3 +1,4 @@
+import { Button } from '../src/entries/button';
 import { lazy, Suspense, useState, type ComponentType } from 'react';
 import { useDemoLocale } from './locale';
 import { Select } from '../src/entries/select';
@@ -51,9 +52,9 @@ function Preview({ example }: { example: PropExample }) {
   return <>
     <div className="example-card__preview prop-demo__preview"><Demo key={revision} /></div>
     <div className="prop-demo__actions">
-      <button type="button" className="code-toggle" onClick={() => setRevision(value => value + 1)}>{t('重新运行')}</button>
-      <button type="button" className="code-toggle" aria-expanded={showCode} onClick={() => setShowCode(value => !value)}>{t(showCode ? '收起代码' : '查看完整代码')}</button>
-      <button type="button" className="code-toggle" onClick={copy}>{t('复制代码')}</button>
+      <Button size="sm" className="code-toggle" onClick={() => setRevision(value => value + 1)}>{t('重新运行')}</Button>
+      <Button size="sm" className="code-toggle" aria-expanded={showCode} onClick={() => setShowCode(value => !value)}>{t(showCode ? '收起代码' : '查看完整代码')}</Button>
+      <Button size="sm" className="code-toggle" onClick={copy}>{t('复制代码')}</Button>
       <span role="status">{t(copyStatus)}</span>
     </div>
     {showCode && <CodeBlock code={code} translate={false} />}

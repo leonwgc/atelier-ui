@@ -1,4 +1,5 @@
 import { InputNumber } from './InputNumber';
+import { Input } from './Input';
 import { Button } from './Button';
 import { useLocale } from './locale';
 import { forwardRef, useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes, type PointerEvent as ReactPointerEvent } from 'react';
@@ -242,7 +243,7 @@ const SolidPicker = forwardRef<HTMLDivElement, ColorPickerProps>(function ColorP
       </div>
       <div className="at-color-picker__inputs">
         <span className="at-color-picker__format">{format.toUpperCase()}</span>
-        <input className="at-color-picker__input" value={text} aria-label={t('color.value')} spellCheck={false} onChange={(event) => setText(event.target.value)} onBlur={commitText} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); commitText(); } }} />
+        <Input className="at-color-picker__input" size="sm" value={text} aria-label={t('color.value')} spellCheck={false} onChange={(event) => setText(event.target.value)} onBlur={commitText} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); commitText(); } }} />
         {showAlpha && <span className="at-color-picker__alpha-text">{Math.round(hsv.a * 100)}%</span>}
       </div>
       {presetGroups.map((group) => <div key={group.label} className="at-color-picker__presets">

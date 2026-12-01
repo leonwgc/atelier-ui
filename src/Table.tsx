@@ -4,6 +4,9 @@ import { Fragment, useEffect, useId, useMemo, useRef, useState, type CSSProperti
 import './styles/theme.css';
 import './styles/table.css';
 import { Checkbox } from './Checkbox';
+import { Button } from './Button';
+import { Select } from './Select';
+import { PageSizeSelect } from './internal/PageSizeSelect';
 import { cx, useControllableState } from './utils';
 
 export interface TableFilterOption { label: string; value: string }
@@ -178,7 +181,21 @@ export function Table<T extends Record<string, unknown>>({
           ? <th key={column.key} scope="colgroup" colSpan={span} style={{ textAlign: column.align }}>{column.title}</th>
           : <th key={column.key} scope="col" rowSpan={headers.length - depth} className={fixedClass(column, columnIndex)} style={{ width: column.width, textAlign: column.align, ...fixedStyle(column) }}>
           <div className="at-table__heading"><span>{column.title}</span>{column.sorter && <button type="button" className="at-table__sort" aria-label={t('table.sort', { title: String(column.title) })} onClick={() => { const direction = sort?.key === column.key && sort.direction === 'asc' ? 'desc' : 'asc'; const next = { key: column.key, direction } as const; setSort(next); setInternalPage(1); onChange?.({ page: 1, pageSize: activeSize, sort: next, filters }); }}>↕</button>}
-            {column.filters?.length ? <select className="at-table__filter" aria-label={t('table.filter', { title: String(column.title) })} value={filters[column.key] ?? ''} onChange={(event) => { const next = { ...filters, [column.key]: event.target.value }; setFilters(next); setInternalPage(1); onChange?.({ page: 1, pageSize: activeSize, sort, filters: next }); }}><option value="">{t('table.all')}</option>{column.filters.map((filter) => <option key={filter.value} value={filter.value}>{filter.label}</option>)}</select> : null}
+            {column.filters?.length ? <Select
+              className="at-table__filter"
+              size="sm"
+              aria-label={t('table.filter', { title: String(column.title) })}
+              options={[{ label: t('table.all'), value: '' }, ...column.filters.filter(option => option.value !== '')]}
+              value={filters[column.key] ?? ''}
+              popupMatchSelectWidth={false}
+              onChange={value => {
+                if (typeof value !== 'string') return;
+                const next = { ...filters, [column.key]: value };
+                setFilters(next);
+                setInternalPage(1);
+                onChange?.({ page: 1, pageSize: activeSize, sort, filters: next });
+              }}
+            /> : null}
           </div>
         </th>)}
       </tr>)}</thead>
@@ -213,6 +230,16 @@ export function Table<T extends Record<string, unknown>>({
         {spacer(visibleRows.length - lastRow)}
       </tbody>
     </table></div>
-    <div className="at-table__pagination"><span>{t('pagination.total', { total: totalRows })}</span><div className="at-table__page-controls"><label>{t('pagination.perPage')}<select aria-label={t('pagination.pageSize')} value={activeSize} onChange={(event) => { const nextSize = Number(event.target.value); setActiveSize(nextSize); changePage(1, nextSize); }}>{pageSizeOptions.map((size) => <option key={size} value={size}>{size}</option>)}</select> {t('pagination.items')}</label><button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)}>{t('common.previous')}</button><span className="at-table__page">{page} / {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => changePage(page + 1)}>{t('common.next')}</button></div></div>
+    <div className="at-table__pagination">
+      <span>{t('pagination.total', { total: totalRows })}</span>
+      <div className="at-table__page-controls">
+        <PageSizeSelect value={activeSize} options={pageSizeOptions} onChange={size => { setActiveSize(size); changePage(1, size); }} />
+        <div className="at-table__page-links">
+          <Button size="sm" disabled={page <= 1} onClick={() => changePage(page - 1)}>{t('common.previous')}</Button>
+          <span className="at-table__page">{page} / {totalPages}</span>
+          <Button size="sm" disabled={page >= totalPages} onClick={() => changePage(page + 1)}>{t('common.next')}</Button>
+        </div>
+      </div>
+    </div>
   </div>;
 }

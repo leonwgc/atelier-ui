@@ -2,6 +2,7 @@ import { useLocale } from './locale';
 import { useEffect, useLayoutEffect, useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import './styles/theme.css';
 import './styles/typography.css';
+import { Textarea } from './Textarea';
 import { Check } from './internal/icons';
 import { cx } from './utils';
 
@@ -78,16 +79,14 @@ function Editor({ value, config, onDone }: { value: string; config: EditableConf
     if (!area) return;
     area.focus();
     area.setSelectionRange(area.value.length, area.value.length);
-    area.style.height = 'auto';
-    area.style.height = `${area.scrollHeight}px`;
-  }, [draft]);
+  }, []);
   const commit = () => { config.onChange?.(draft); config.onEnd?.(); onDone(); };
   const cancel = () => { config.onCancel?.(); config.onEnd?.(); onDone(); };
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); commit(); }
     if (event.key === 'Escape') { event.preventDefault(); cancel(); }
   };
-  return <textarea ref={ref} className="at-typography__editor" value={draft} maxLength={config.maxLength} rows={1} aria-label={t('typography.editText')} onChange={(event) => setDraft(event.target.value)} onKeyDown={onKeyDown} onBlur={commit} />;
+  return <Textarea ref={ref} autoSize className="at-typography__editor" value={draft} maxLength={config.maxLength} rows={1} aria-label={t('typography.editText')} onChange={(event) => setDraft(event.target.value)} onKeyDown={onKeyDown} onBlur={commit} />;
 }
 
 const BASE_KEYS = new Set(['type', 'strong', 'italic', 'underline', 'delete', 'code', 'mark', 'keyboard', 'disabled', 'copyable', 'editable', 'ellipsis', 'children', 'className', 'style']);

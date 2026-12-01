@@ -1,5 +1,6 @@
+import { Textarea } from './Textarea';
 import { useLocale } from './locale';
-import { forwardRef, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import { forwardRef, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import './styles/theme.css';
 import './styles/field.css';
 import './styles/mentions.css';
@@ -151,29 +152,16 @@ export const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(function 
     }
   };
 
-  const resize = () => {
-    const textarea = textareaRef.current;
-    if (!textarea || !autoSize) return;
-    const { minRows = rows, maxRows } = typeof autoSize === 'object' ? autoSize : {};
-    const lineHeight = parseFloat(window.getComputedStyle(textarea).lineHeight) || 22;
-    textarea.style.height = 'auto';
-    const padding = textarea.offsetHeight - textarea.clientHeight;
-    const min = minRows * lineHeight + padding;
-    const max = maxRows ? maxRows * lineHeight + padding : Number.POSITIVE_INFINITY;
-    textarea.style.height = `${Math.min(Math.max(textarea.scrollHeight, min), max)}px`;
-  };
-  useLayoutEffect(resize, [current, autoSize, rows]);
-
   const resolvedStatus = status ?? (error ? 'error' : undefined);
   const query = trigger?.query ?? '';
 
   return <FieldShell label={label} hint={hint} error={error} htmlFor={inputId} className={className}>
     <div className={cx('at-mentions', `at-mentions--${size}`, resolvedStatus && `at-mentions--${resolvedStatus}`, disabled && 'at-mentions--disabled', showPopup && 'at-mentions--open')}>
-      <textarea
+      <Textarea
         {...textareaProps}
         id={inputId}
         ref={(node) => { textareaRef.current = node; assignRef(ref, node); }}
-        className="at-mentions__input"
+        autoSize={autoSize}
         rows={rows}
         disabled={disabled}
         placeholder={placeholder}

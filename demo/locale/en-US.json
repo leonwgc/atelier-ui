@@ -1068,7 +1068,7 @@
   "点击行首复选框，选择需要批量操作的项目": "Select rows for bulk actions using the checkboxes",
   "服务端分页模式": "Server pagination",
   "通过受控模式将分页和筛选交给业务请求。": "Use controlled state to connect pagination and filters to your requests.",
-  "服务端数据模拟 · 每页 4 条": "Simulated server data · 4 items per page",
+  "服务端数据模拟 · 每页 {0} 条": "Simulated server data · {0} items per page",
   "当前请求页：": "Requested page:",
   "相册图片 {0}": "Gallery image {0}",
   "幻灯片 {0}": "Slide {0}",

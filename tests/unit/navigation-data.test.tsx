@@ -32,7 +32,9 @@ describe('navigation', () => {
   it('clamps pagination, disables boundaries and resets page on size change', async () => {
     const change = vi.fn(); const { rerender } = render(<Pagination current={0} pageSize={10} total={100} showSizeChanger onChange={change} />);
     expect(screen.getByLabelText('上一页')).toBeDisabled(); await userEvent.click(screen.getByLabelText('下一页')); expect(change).toHaveBeenLastCalledWith(2, 10);
-    await userEvent.selectOptions(screen.getByLabelText('每页条数'), '20'); expect(change).toHaveBeenLastCalledWith(1, 20);
+    await userEvent.click(screen.getByRole('combobox', { name: '每页条数' }));
+    await userEvent.click(screen.getByRole('option', { name: '20' }));
+    expect(change).toHaveBeenLastCalledWith(1, 20);
     rerender(<Pagination current={999} pageSize={10} total={100} onChange={change} />); expect(screen.getByLabelText('下一页')).toBeDisabled(); expect(screen.getByLabelText('第 10 页')).toHaveAttribute('aria-current', 'page');
   });
   it('selects menu entries and expands inline submenus', async () => {
@@ -61,8 +63,21 @@ describe('Table and lists', () => {
   it('sorts, filters and paginates client data without mutating the source', async () => {
     const change = vi.fn(); render(<Table columns={columns} dataSource={rows} rowKey="id" pageSize={2} pageSizeOptions={[2, 4]} onChange={change} />);
     await userEvent.click(screen.getByLabelText('按Name排序')); expect(screen.getAllByRole('row')[1]).toHaveTextContent('Ada'); expect(rows[0].name).toBe('Zed');
-    await userEvent.selectOptions(screen.getByLabelText('筛选Category'), 'a'); expect(screen.queryByText('Ada')).toBeNull(); expect(screen.getByText('Grace')).toBeInTheDocument();
+    const filter = screen.getByRole('combobox', { name: '筛选Category' });
+    await userEvent.click(filter);
+    expect(screen.getByRole('option', { name: '全部', selected: true })).toBeVisible();
+    await userEvent.click(screen.getByRole('option', { name: 'A' }));
+    expect(screen.queryByText('Ada')).toBeNull(); expect(screen.getByText('Grace')).toBeInTheDocument();
     expect(change).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, filters: { category: 'a' } }));
+    await userEvent.keyboard('{ArrowDown}{Home}{Enter}');
+    expect(filter).toHaveTextContent('全部');
+    expect(screen.getByText('Ada')).toBeInTheDocument();
+    expect(change).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, filters: { category: '' } }));
+    await userEvent.click(screen.getByRole('button', { name: '下一页' }));
+    await userEvent.click(screen.getByRole('combobox', { name: '每页条数' }));
+    await userEvent.click(screen.getByRole('option', { name: '4' }));
+    expect(change).toHaveBeenLastCalledWith(expect.objectContaining({ page: 1, pageSize: 4 }));
+    expect(screen.getAllByRole('row')).toHaveLength(rows.length + 1);
   });
   it('reports row and page selection with selected records', async () => {
     const selection = vi.fn(); render(<Table columns={columns} dataSource={rows} rowKey={(row) => row.id} rowSelection={{ selectedRowKeys: [], onChange: selection }} />);

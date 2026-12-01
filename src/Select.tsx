@@ -91,6 +91,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     return Array.isArray(next) ? next.map(selectedOption).filter((item): item is SelectOption => Boolean(item)) : selectedOption(next);
   }
   const selectedValues = useMemo(() => (Array.isArray(current) ? current : current ? [current] : []), [current]);
+  const isSelected = (option: SelectOption) => Array.isArray(current) ? current.includes(option.value) : current === option.value;
   const atLimit = multiple && maxCount != null && selectedValues.length >= maxCount;
   const unavailable = (option: SelectOption) => option.disabled || (atLimit && !selectedValues.includes(option.value));
   const matches = (option: SelectOption) => {
@@ -126,7 +127,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
 
   useEffect(() => {
     if (!showPopup) { setQuery(''); setActiveIndex(-1); return; }
-    const firstSelected = visibleOptions.findIndex((option) => selectedValues.includes(option.value));
+    const firstSelected = visibleOptions.findIndex(isSelected);
     setActiveIndex(firstSelected >= 0 ? firstSelected : visibleOptions.findIndex((option) => !unavailable(option)));
     if (searchable) requestAnimationFrame(() => searchRef.current?.focus());
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -203,13 +204,13 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       : <span className={cx('at-selector__value', !option && 'at-selector__placeholder')}>{option ? <>{option.icon && <span className="at-select__option-icon">{option.icon}</span>}{renderLabel(option)}</> : placeholder}</span>;
   }
 
-  const menu = <ul ref={listRef} id={listId} className="at-popup__list at-select__list" role="listbox" aria-multiselectable={multiple || undefined} aria-labelledby={labelId}>
+  const menu = <ul ref={listRef} id={listId} className="at-popup__list at-select__list" role="listbox" aria-multiselectable={multiple || undefined} aria-label={rest['aria-label']} aria-labelledby={labelId ?? rest['aria-labelledby']}>
     {visibleOptions.length === 0 && <li className="at-popup__empty">{notFoundContent}</li>}
     {items.map((item) => {
       if (item.kind === 'group') return <li key={`group-${item.label}`} className="at-popup__group" role="presentation">{item.label}</li>;
       const { option, index } = item;
       const active = index === activeIndex;
-      const selected = selectedValues.includes(option.value);
+      const selected = isSelected(option);
       return <li
         key={option.value}
         id={`${listId}-${index}`}
@@ -249,7 +250,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       aria-haspopup="listbox"
       aria-expanded={showPopup}
       aria-controls={showPopup ? listId : undefined}
-      aria-labelledby={labelId}
+      aria-labelledby={labelId ?? rest['aria-labelledby']}
       aria-activedescendant={showPopup && activeIndex >= 0 && !searchable ? `${listId}-${activeIndex}` : undefined}
       aria-invalid={Boolean(error) || status === 'error' || undefined}
       onClick={event => { if (!disabled && event.target !== searchRef.current) setOpen(!open); }}

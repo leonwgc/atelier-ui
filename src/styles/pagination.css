@@ -1,9 +1,4 @@
 .at-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--at-color-muted); font-size: 13px; }
 .at-pagination__total { margin-right: auto; }
-.at-pagination button, .at-pagination select { min-height: 32px; border: 1px solid var(--at-color-border); border-radius: var(--at-radius-md); padding: 0 9px; color: var(--at-color-subtle); background: var(--at-color-surface); font: inherit; }
-.at-pagination button { cursor: pointer; }
-.at-pagination button:hover:not(:disabled) { border-color: var(--at-color-border); color: var(--at-color-primary); }
-.at-pagination button:disabled { color: var(--at-color-muted); cursor: not-allowed; background: var(--at-color-surface); }
-.at-pagination button.at-pagination__page--active { border-color: var(--at-color-primary); color: var(--at-color-primary); background: var(--at-color-surface-muted); }
-.at-pagination__size { display: flex; align-items: center; gap: 6px; }
-.at-pagination select { cursor: pointer; }
+.at-pagination .at-button { min-inline-size: var(--at-control-height-sm); padding-inline: var(--at-space-2); font: inherit; }
+.at-pagination .at-pagination__page--active { border-color: var(--at-color-primary); color: var(--at-color-primary); background: var(--at-color-primary-soft); }

@@ -63,6 +63,7 @@ test('every component navigation item opens its documentation page', async ({ pa
     await item.click();
     await expect(page.locator('.page-heading h1')).toContainText(title ?? '');
     await expect(page.locator('.example-card').first()).toBeVisible();
+    await expect(page.locator('.example-card select:visible')).toHaveCount(0);
   }
 });
 

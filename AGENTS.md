@@ -7,6 +7,7 @@
 
 ## Component changes
 
+- Compose existing Atelier controls in composite components and documentation. Check table headers, pagination footers, dialogs and toolbars for repeated selectors, fields and actions. Verify each shared control at narrow widths, including its open menu, keyboard selection and reset behavior.
 - Implement components as typed React function components. Reuse the existing CSS variables and `cx` helper, and keep each component's styles in `src/styles/<component>.css`.
 - Import a component's CSS from its source module so consuming that component loads its styles automatically. Keep the shared theme in `src/styles/theme.css`.
 - For each new public component, update `src/index.ts`, add a dedicated `src/entries/<component>.ts`, add its ESM/CJS/type subpath to `package.json`, and register the entry in `vite.lib.config.ts`. Keep the package entry and generated CSS independently loadable.

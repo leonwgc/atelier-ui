@@ -1,3 +1,4 @@
+import { Button } from '../src/entries/button';
 import { useDemoLocale } from './locale';
 import { createContext, useContext, useState, type ReactNode } from 'react';
 
@@ -18,7 +19,7 @@ export function ExampleCard({ title, description, code, children, className }: {
   const { t: dt } = useDemoLocale();
 
   const [showCode, setShowCode] = useState(false);
-  return <section className={`example-card ${className ?? ''}`}><div className="example-card__heading"><div><h3>{dt(title)}</h3>{description && <p>{dt(description)}</p>}</div>{code && <button type="button" className={`code-toggle ${showCode ? 'code-toggle--active' : ''}`} onClick={() => setShowCode((show) => !show)}><span>{`</>`}</span>{showCode ? dt("收起代码") : dt("查看完整代码")}</button>}</div><div className="example-card__preview">{children}</div>{showCode && <CodeBlock code={code ?? ''} />}</section>;
+  return <section className={`example-card ${className ?? ''}`}><div className="example-card__heading"><div><h3>{dt(title)}</h3>{description && <p>{dt(description)}</p>}</div>{code && <Button size="sm" className={`code-toggle ${showCode ? 'code-toggle--active' : ''}`} onClick={() => setShowCode((show) => !show)}><span>{`</>`}</span>{showCode ? dt("收起代码") : dt("查看完整代码")}</Button>}</div><div className="example-card__preview">{children}</div>{showCode && <CodeBlock code={code ?? ''} />}</section>;
 }
 
 export function ApiTable({ rows, title: titleProp }: { rows: string[][]; title?: string }) {

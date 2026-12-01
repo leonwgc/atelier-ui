@@ -2,8 +2,8 @@ import { useDemoLocale, translateDemoValue } from './locale';
 import WorkspaceFeedback from './examples/App';
 import appCode from './examples/App.tsx?example';
 import ConfigProviderDemo from './ConfigProviderDemo';
-import { useState, type ReactNode } from 'react';
-import { CodeBlock, PageHeading } from './shared';
+import { type ReactNode } from 'react';
+import { ApiTable, ExampleCard, PageHeading } from './shared';
 import {
   Button, Tag, Flex, Grid, GridCol, Icon, InputOTP, Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSider, useMessage, useNotification, Result, Space,
 } from '../src';
@@ -206,10 +206,13 @@ export function AdditionalComponentPage({ id }: { id: AdditionalPageId }) {
   const { t: dt } = useDemoLocale();
   const localizedAdditionalComponents = translateDemoValue(additionalComponents, dt);
 
-  const [showCode, setShowCode] = useState(false);
   const item = localizedAdditionalComponents.find((component) => component.id === id);
   if (!item) return null;
-  return <><PageHeading eyebrow={item.group.toLocaleUpperCase()} title={item.title} description={item.description} badge={item.title.split(' ')[0]} /><section className="example-card"><div className="example-card__heading"><div><h3>{dt("交互示例")}</h3><p>{dt("在下方体验组件，再展开查看可直接使用的 TypeScript 示例。")}</p></div><button type="button" className={`code-toggle ${showCode ? 'code-toggle--active' : ''}`} onClick={() => setShowCode((visible) => !visible)}><span>{`</>`}</span>{showCode ? dt("收起代码") : dt("查看完整代码")}</button></div><div className="example-card__preview">{item.preview}</div>{showCode && <CodeBlock code={item.code} />}</section><section className="api-table-section"><div className="eyebrow"><span className="eyebrow__dot" /> API REFERENCE</div><h2>{dt("组件属性")}</h2><div className="api-table-wrap"><table className="api-table"><thead><tr><th>{dt("属性")}</th><th>{dt("类型")}</th><th>{dt("默认值")}</th></tr></thead><tbody>{item.rows.map(([prop, type, fallback]) => <tr key={prop}><td><code>{prop}</code></td><td>{type}</td><td>{fallback}</td></tr>)}</tbody></table></div></section></>;
+  return <>
+    <PageHeading eyebrow={item.group.toLocaleUpperCase()} title={item.title} description={item.description} badge={item.title.split(' ')[0]} />
+    <ExampleCard title={dt("交互示例")} description={dt("在下方体验组件，再展开查看可直接使用的 TypeScript 示例。")} code={item.code}>{item.preview}</ExampleCard>
+    <ApiTable rows={item.rows} />
+  </>;
 }
 
 function MessageDemo() {

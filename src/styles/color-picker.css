@@ -30,8 +30,8 @@
 .at-color-picker__slider-handle { position: absolute; top: 50%; width: 16px; height: 16px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 20%), 0 2px 6px rgb(0 0 0 / 25%); transform: translate(-50%, -50%); }
 .at-color-picker__inputs { display: flex; align-items: center; gap: 8px; }
 .at-color-picker__format { flex: 0 0 auto; padding: 3px 7px; border-radius: 6px; background: var(--at-color-surface-muted); color: var(--at-color-subtle); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
-.at-color-picker__input { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--at-color-border); border-radius: var(--at-radius-md); color: var(--at-color-text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
-.at-color-picker__input:focus { border-color: var(--at-color-primary); outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-color-primary) 12%, transparent); }
+.at-color-picker__input { flex: 1; }
+.at-color-picker__input .at-input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .at-color-picker__alpha-text { flex: 0 0 auto; min-width: 36px; color: var(--at-color-subtle); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
 .at-color-picker__presets .at-popup__group { padding: 0 0 6px; }
 .at-color-picker__preset-grid { display: flex; flex-wrap: wrap; gap: 6px; }

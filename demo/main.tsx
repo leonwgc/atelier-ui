@@ -5,8 +5,8 @@ import * as formExports from '../src/entries/form';
 import { createRoot } from 'react-dom/client';
 import {
   Alert, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, CheckboxGroup, Collapse, Controller, DatePicker, Descriptions, Divider, Drawer, Empty, Icon, Input, Modal, Pagination, Progress, RadioGroup,
-  Select, Skeleton, Spin, Steps, Switch, Table, Tabs, Tag, Textarea, Timeline, Tooltip, Upload, useFieldArray, useForm, useWatch,
-  useModal, type TableColumn,
+  Select, Skeleton, Spin, Steps, Switch, Tabs, Tag, Textarea, Timeline, Tooltip, Upload, useFieldArray, useForm, useWatch,
+  useModal,
 } from '../src';
 import { additionalComponents, AdditionalComponentPage, isAdditionalPageId, type AdditionalPageId } from './AdditionalPages';
 import { dataEntryPages, DataEntryPage, isDataEntryPageId, type DataEntryPageId } from './DataEntryPages';
@@ -14,6 +14,13 @@ import { navigationPages, NavigationPage, isNavigationPageId, type NavigationPag
 import { dataDisplayPages, DataDisplayPage, isDataDisplayPageId, type DataDisplayPageId } from './DataDisplayPages';
 import { animationPages, AnimationPage, isAnimationPageId, type AnimationPageId } from './AnimationPages';
 import { PropExamples } from './PropExamples';
+import ProjectTable from './examples/ProjectTable';
+import projectTableCode from './examples/ProjectTable.tsx?example';
+import FixedTable from './examples/FixedTable';
+import fixedTableCode from './examples/FixedTable.tsx?example';
+import projectDataCode from './examples/ProjectTableData.tsx?example';
+import ServerProjectTable from './examples/ServerTable';
+import serverTableCode from './examples/ServerTable.tsx?example';
 import { NavigationIcon } from './NavigationIcon';
 import { ChevronDown } from '../src/internal/icons';
 import { ApiTable, ExampleCard, PageHeading, PropExamplesSlot } from './shared';
@@ -225,11 +232,11 @@ function App() {
         if (event.key === 'Tab') { event.preventDefault(); searchInputRef.current?.focus(); }
       }}>
         <h2 id="global-search-title" className="sr-only">{dt("搜索组件")}</h2>
-        <div className="global-search__input-wrap"><Icon name="search" /><input role="combobox" aria-expanded="true" aria-autocomplete="list" ref={searchInputRef} value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setActiveResult(0); }} onKeyDown={(event) => {
+        <Input className="global-search__input-wrap" variant="borderless" prefix={<Icon name="search" />} suffix={<kbd>ESC</kbd>} role="combobox" aria-expanded="true" aria-autocomplete="list" ref={searchInputRef} value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setActiveResult(0); }} onKeyDown={(event) => {
           if (event.key === 'ArrowDown' && searchResults.length) { event.preventDefault(); setActiveResult((index) => Math.min(index + 1, searchResults.length - 1)); }
           if (event.key === 'ArrowUp' && searchResults.length) { event.preventDefault(); setActiveResult((index) => Math.max(index - 1, 0)); }
           if (event.key === 'Enter' && searchResults[activeResult]) { event.preventDefault(); navigateTo(searchResults[activeResult]); }
-        }} placeholder={dt("搜索组件或分类…")} aria-label={dt("搜索组件或分类")} aria-controls="global-search-results" aria-activedescendant={searchResults[activeResult] ? `search-result-${searchResults[activeResult].id}` : undefined} autoComplete="off" /><kbd>ESC</kbd></div>
+        }} placeholder={dt("搜索组件或分类…")} aria-label={dt("搜索组件或分类")} aria-controls="global-search-results" aria-activedescendant={searchResults[activeResult] ? `search-result-${searchResults[activeResult].id}` : undefined} autoComplete="off" />
         <div className="global-search__results" id="global-search-results" role="listbox" aria-label={dt("搜索结果")}>
           {searchResults.length ? searchResults.map((item, index) => <button type="button" tabIndex={-1} role="option" aria-selected={activeResult === index} id={`search-result-${item.id}`} key={item.id} className={`global-search__result ${activeResult === index ? 'global-search__result--active' : ''}`} onMouseEnter={() => setActiveResult(index)} onClick={() => navigateTo(item)}><span className="global-search__result-icon"><NavigationIcon glyph={item.icon} /></span><span className="global-search__result-copy"><strong>{item.title}</strong><small>{item.group}</small></span><kbd>↵</kbd></button>) : <p className="global-search__empty">{dt("没有找到匹配的组件")}</p>}
         </div>
@@ -563,124 +570,6 @@ export function DeleteProjectButton() {
   }
 
   return <Button variant="danger" onClick={confirmDelete}>删除项目</Button>;
-}`,
-  table: `import { useState } from 'react';
-import type { Key } from 'react';
-import { Table, type TableColumn } from 'atelier-ui/table';
-
-type Project = {
-  id: string;
-  name: string;
-  owner: string;
-  status: string;
-  members: number;
-};
-
-const projects: Project[] = [
-  { id: 'p-01', name: '品牌视觉升级', owner: '林知夏', status: '进行中', members: 8 },
-  { id: 'p-02', name: '移动端体验优化', owner: '陈一川', status: '评审中', members: 5 },
-  { id: 'p-03', name: '秋季产品发布', owner: '周禾', status: '已完成', members: 12 },
-];
-
-const columns: TableColumn<Project>[] = [
-  { key: 'name', title: '项目名称', dataIndex: 'name', sorter: true },
-  { key: 'owner', title: '负责人', dataIndex: 'owner' },
-  { key: 'status', title: '状态', dataIndex: 'status' },
-  { key: 'members', title: '成员', dataIndex: 'members', align: 'center' },
-];
-
-export function ProjectTable() {
-  const [selectedRowKeys, setSelectedRowKeys] = useState<Key[]>([]);
-
-  return (
-    <Table<Project>
-      rowKey="id"
-      columns={columns}
-      dataSource={projects}
-      rowSelection={{ selectedRowKeys, onChange: setSelectedRowKeys }}
-      onChange={(change) => console.log('Table change:', change)}
-    />
-  );
-}`,
-  tableFixedExpand: `import { Table, type TableColumn } from 'atelier-ui/table';
-
-type Project = { id: string; name: string; owner: string; status: string; members: number; updated: string };
-
-const projects: Project[] = [
-  { id: 'p-01', name: '品牌视觉升级', owner: '林知夏', status: '进行中', members: 8, updated: '2026-10-28' },
-  { id: 'p-02', name: '移动端体验优化', owner: '陈一川', status: '评审中', members: 5, updated: '2026-10-30' },
-];
-
-const columns: TableColumn<Project>[] = [
-  { key: 'name', title: '项目名称', dataIndex: 'name', width: 180, fixed: 'left' },
-  { key: 'owner', title: '负责人', dataIndex: 'owner', width: 240 },
-  { key: 'status', title: '状态', dataIndex: 'status', width: 240 },
-  { key: 'updated', title: '更新时间', dataIndex: 'updated', width: 240 },
-  { key: 'members', title: '成员', dataIndex: 'members', width: 100, align: 'center', fixed: 'right' },
-];
-
-export function FixedExpandableTable() {
-  return (
-    <Table<Project>
-      rowKey="id"
-      columns={columns}
-      dataSource={projects}
-      expandable={{ expandedRowRender: (record) => record.name + ' 由 ' + record.owner + ' 负责，共 ' + record.members + ' 位成员。' }}
-    />
-  );
-}`,
-  serverTable: `import { useState } from 'react';
-import { Table, type TableChange, type TableColumn } from 'atelier-ui/table';
-
-type Project = { id: string; name: string; owner: string; status: string };
-
-const allProjects: Project[] = Array.from({ length: 42 }, (_, index) => ({
-  id: String(index + 1),
-  name: '项目 ' + (index + 1),
-  owner: index % 2 === 0 ? '林知夏' : '陈一川',
-  status: index % 2 === 0 ? '进行中' : '已完成',
-}));
-
-async function requestProjects(change: TableChange) {
-  await new Promise((resolve) => window.setTimeout(resolve, 250));
-  const start = (change.page - 1) * change.pageSize;
-  return allProjects.slice(start, start + change.pageSize);
-}
-
-const columns: TableColumn<Project>[] = [
-  { key: 'name', title: '项目名称', dataIndex: 'name', sorter: true },
-  { key: 'owner', title: '负责人', dataIndex: 'owner' },
-  { key: 'status', title: '状态', dataIndex: 'status' },
-];
-
-export function ServerProjectTable() {
-  const [page, setPage] = useState(1);
-  const [pageData, setPageData] = useState(allProjects.slice(0, 10));
-  const [loading, setLoading] = useState(false);
-
-  async function handleTableChange(change: TableChange) {
-    setLoading(true);
-    setPage(change.page);
-    try {
-      setPageData(await requestProjects(change));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <Table<Project>
-      mode="server"
-      rowKey="id"
-      columns={columns}
-      dataSource={pageData}
-      currentPage={page}
-      total={allProjects.length}
-      pageSize={10}
-      loading={loading}
-      onChange={handleTableChange}
-    />
-  );
 }`,
   alert: `import { Alert } from 'atelier-ui/alert';
 
@@ -1434,40 +1323,17 @@ function DrawerPage() {
   </>;
 }
 
-type Project = { id: string; name: string; owner: string; status: string; updated: string; members: number };
-const projects: Project[] = [
-  { id: 'p-01', name: '品牌视觉升级', owner: '林知夏', status: '进行中', updated: '3 分钟前', members: 8 },
-  { id: 'p-02', name: '移动端体验优化', owner: '陈一川', status: '评审中', updated: '28 分钟前', members: 5 },
-  { id: 'p-03', name: '秋季产品发布', owner: '周禾', status: '已完成', updated: '昨天', members: 12 },
-  { id: 'p-04', name: '客户洞察研究', owner: '许安然', status: '进行中', updated: '昨天', members: 4 },
-  { id: 'p-05', name: '设计系统 2.0', owner: '顾清', status: '评审中', updated: '2 天前', members: 9 },
-  { id: 'p-06', name: '增长落地页', owner: '沈星野', status: '已完成', updated: '3 天前', members: 3 },
-  { id: 'p-07', name: '合作伙伴门户', owner: '白予', status: '进行中', updated: '4 天前', members: 7 },
-  { id: 'p-08', name: '数据看板改版', owner: '叶知秋', status: '已完成', updated: '上周', members: 6 },
-  { id: 'p-09', name: '帮助中心重构', owner: '唐木', status: '评审中', updated: '上周', members: 4 },
-];
-const projectColumns: TableColumn<Project>[] = [
-  { key: 'name', title: '项目名称', dataIndex: 'name', sorter: true, render: (value) => <span className="project-cell"><i className="project-cell__icon">✳</i><b>{String(value)}</b></span> },
-  { key: 'owner', title: '负责人', dataIndex: 'owner' },
-  { key: 'status', title: '状态', dataIndex: 'status', filters: [{ label: '进行中', value: '进行中' }, { label: '评审中', value: '评审中' }, { label: '已完成', value: '已完成' }], onFilter: (value, record) => record.status === value, render: (value) => <span className={`status-pill status-pill--${value === '进行中' ? 'active' : value === '评审中' ? 'review' : 'done'}`}><i />{String(value)}</span> },
-  { key: 'members', title: '成员', dataIndex: 'members', align: 'center' },
-  { key: 'updated', title: '最近更新', dataIndex: 'updated', sorter: true },
-];
+function tableExampleCode(source: string) {
+  return source.replace("import { useProjectTableData } from './ProjectTableData';", () => projectDataCode)
+    .replaceAll('../../src/entries/', 'atelier-ui/');
+}
 
 function TablePage() {
   const { t: dt } = useDemoLocale();
-  const localizedProjects = translateDemoValue(projects, dt);
-  const localizedProjectColumns = translateDemoValue(projectColumns, dt);
-
-  const [selected, setSelected] = useState<import('react').Key[]>([]);
-  const [serverPage, setServerPage] = useState(1);
-  const [loading, setLoading] = useState(false);
-  const serverData = useMemo(() => localizedProjects.slice((serverPage - 1) * 4, serverPage * 4), [serverPage]);
-  const fixedColumns = localizedProjectColumns.map((column, index, all) => ({ ...column, width: index === 0 ? 180 : 220, fixed: index === 0 ? 'left' as const : index === all.length - 1 ? 'right' as const : undefined }));
   return <><PageHeading eyebrow="DATA DISPLAY" title={dt("Table 表格")} description={dt("结构化呈现数据，并将排序、筛选和选择等操作保持在用户视线之内。")} badge="Table" />
-    <ExampleCard title={dt("项目列表")} description={dt("本地分页、排序、筛选与行选择。")} code={codeSamples.table}><div className="table-toolbar"><div><strong>{dt("所有项目")}</strong><span>{dt("共 9 个项目")}</span></div><div><Button onClick={() => { setLoading(true); window.setTimeout(() => setLoading(false), 850); }}>{dt("↻ 刷新数据")}</Button><Button variant="primary">{dt("＋ 新建项目")}</Button></div></div><Table<Project> rowKey="id" columns={localizedProjectColumns} dataSource={localizedProjects} rowSelection={{ selectedRowKeys: selected, onChange: setSelected }} loading={loading} onChange={(change) => console.info('Table change', change)} /><div className="table-selection-note">{selected.length ? dt("已选择 {0} 个项目", { 0: selected.length }) : dt("点击行首复选框，选择需要批量操作的项目")}</div></ExampleCard>
-    <ExampleCard title={dt("服务端分页模式")} description={dt("通过受控模式将分页和筛选交给业务请求。")} code={codeSamples.serverTable}><div className="server-table-toolbar"><span>{dt("服务端数据模拟 · 每页 4 条")}</span><span>{dt("当前请求页：")}<b>{serverPage}</b></span></div><Table<Project> mode="server" rowKey="id" columns={localizedProjectColumns} dataSource={serverData} currentPage={serverPage} total={localizedProjects.length} pageSize={4} pageSizeOptions={[4]} onChange={(change) => { setServerPage(change.page); }} /></ExampleCard>
-    <ExampleCard title={dt("固定列与展开行")} description={dt("横向滚动时固定首尾列，并在行内展开详情。")} code={codeSamples.tableFixedExpand}><Table<Project> rowKey="id" columns={fixedColumns} dataSource={localizedProjects.slice(0, 3)} expandable={{ expandedRowRender: (record) => dt("{0} 由 {1} 负责，共 {2} 位成员。", { 0: record.name, 1: record.owner, 2: record.members }) }} /></ExampleCard>
+    <ExampleCard title={dt("项目列表")} description={dt("本地分页、排序、筛选与行选择。")} code={tableExampleCode(projectTableCode)}><ProjectTable /></ExampleCard>
+    <ExampleCard title={dt("服务端分页模式")} description={dt("通过受控模式将分页和筛选交给业务请求。")} code={tableExampleCode(serverTableCode)}><ServerProjectTable /></ExampleCard>
+    <ExampleCard title={dt("固定列与展开行")} description={dt("横向滚动时固定首尾列，并在行内展开详情。")} code={tableExampleCode(fixedTableCode)}><FixedTable /></ExampleCard>
     <ApiTable rows={[["scrollHeight", "number | string", "—"], ["virtual", "boolean | { rowHeight: number }", "false"], ["columns[].children", "TableColumn[]", "—"], ["columns[].onCell", "(record, index) => TdHTMLAttributes", "—"], ["columns[].fixed", "'left' | 'right'", "-"], ["expandable.expandedRowRender", "(record, index) => ReactNode", "required"], ["expandable.rowExpandable", "(record) => boolean", "-"], ["expandable.expandedRowKeys", "Key[]", "-"], ["expandable.defaultExpandedRowKeys", "Key[]", "[]"], ["expandable.onExpandedRowsChange", "(keys: Key[]) => void", "-"]]} />
   </>;
 }
