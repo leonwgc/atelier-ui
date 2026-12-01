@@ -1,5 +1,13 @@
 import { useDemoLocale } from './locale';
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode, type SelectHTMLAttributes } from 'react';
+import { ChevronDown } from '../src/internal/icons';
+
+export function DemoSelect(props: SelectHTMLAttributes<HTMLSelectElement>) {
+  return <span className="demo-select">
+    <select {...props} />
+    <ChevronDown size={16} />
+  </span>;
+}
 
 export function CodeBlock({ code, language = 'tsx', translate = true }: { code: string; language?: 'tsx' | 'css'; translate?: boolean }) {
   const { t: dt } = useDemoLocale();

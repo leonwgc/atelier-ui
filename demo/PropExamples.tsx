@@ -1,7 +1,6 @@
 import { lazy, Suspense, useState, type ComponentType } from 'react';
 import { useDemoLocale } from './locale';
-import { CodeBlock } from './shared';
-import { ChevronDown } from '../src/internal/icons';
+import { CodeBlock, DemoSelect } from './shared';
 
 interface PropExample {
   prop: string;
@@ -65,15 +64,12 @@ function Explorer({ groups }: { groups: ComponentExamples[] }) {
   return <section className="example-card prop-demo">
     <label className="prop-demo__picker">
       <strong>{t('属性示例')}</strong>
-      <span className="prop-demo__select">
-        <select value={selection} onChange={event => setSelection(event.target.value)}>
-          <option value="">{t('选择属性')}</option>
-          {groups.map(group => <optgroup key={group.name} label={group.name}>
-            {group.examples.map(({ prop: name }) => <option key={name} value={group.name + '.' + name}>{group.name}.{name}</option>)}
-          </optgroup>)}
-        </select>
-        <ChevronDown size={16} />
-      </span>
+      <DemoSelect value={selection} onChange={event => setSelection(event.target.value)}>
+        <option value="">{t('选择属性')}</option>
+        {groups.map(group => <optgroup key={group.name} label={group.name}>
+          {group.examples.map(({ prop: name }) => <option key={name} value={group.name + '.' + name}>{group.name}.{name}</option>)}
+        </optgroup>)}
+      </DemoSelect>
     </label>
     {example && <Preview key={selection} example={example} />}
   </section>;

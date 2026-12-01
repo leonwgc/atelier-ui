@@ -1,4 +1,5 @@
 import { useDemoLocale } from './locale';
+import { DemoSelect } from './shared';
 import { useState } from 'react';
 import { ConfigProvider } from '../src/ConfigProvider';
 import { createLocale, enUS, useLocale } from '../src/locale';
@@ -54,10 +55,10 @@ export default function ConfigProviderDemo() {
   const [override, setLocale] = useState<string>();
   const locale = override ?? siteLocale;
   return <div className="config-locale-demo">
-    <label>{dt('组件语言 / Component language')}{' '}
-      <select aria-label={dt('组件语言 / Component language')} value={locale} onChange={(event) => setLocale(event.target.value)}>
+    <label className="config-locale-demo__picker">{dt('组件语言 / Component language')}
+      <DemoSelect aria-label={dt('组件语言 / Component language')} value={locale} onChange={(event) => setLocale(event.target.value)}>
         <option value="zh-CN">简体中文</option><option value="en-US">English</option><option value="ja-JP">日本語 · Custom pack</option>
-      </select>
+      </DemoSelect>
     </label>
     <ConfigProvider locale={locale} locales={{ 'ja-JP': japanese }}>
       <LocalizedControls />

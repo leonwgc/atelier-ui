@@ -13,6 +13,7 @@ import { navigationPages, NavigationPage, isNavigationPageId, type NavigationPag
 import { dataDisplayPages, DataDisplayPage, isDataDisplayPageId, type DataDisplayPageId } from './DataDisplayPages';
 import { animationPages, AnimationPage, isAnimationPageId, type AnimationPageId } from './AnimationPages';
 import { PropExamples } from './PropExamples';
+import { ChevronDown } from '../src/internal/icons';
 import { ApiTable, ExampleCard, PageHeading, PropExamplesSlot } from './shared';
 import './styles.css';
 
@@ -155,7 +156,8 @@ function App() {
           const groupId = `nav-group-${groupIndex}`;
           return <div className="side-nav__group" key={group}>
           <button type="button" className="side-nav__label" aria-label={dt("{0} 分类", { 0: group })} aria-expanded={!isCollapsed} aria-controls={groupId} title={sidebarCollapsed ? group : undefined} onClick={() => setCollapsedGroups((current) => isCollapsed ? current.filter((item) => item !== group) : [...current, group])}>
-            <span>{sidebarCollapsed ? group.slice(0, 1) : group}</span><span className={`side-nav__chevron ${isCollapsed ? 'side-nav__chevron--collapsed' : ''}`} aria-hidden="true">⌄</span>
+            <span>{sidebarCollapsed ? group.slice(0, 1) : group}</span>
+            <ChevronDown className="side-nav__chevron" size={16} />
           </button>
           <div className="side-nav__items" id={groupId} hidden={isCollapsed}>
             {localizedNavigation.filter((item) => item.group === group).map((item) => <button type="button" key={item.id} title={sidebarCollapsed ? item.title : undefined} aria-label={item.title} aria-current={page === item.id ? 'page' : undefined} className={`side-nav__item ${page === item.id ? 'side-nav__item--active' : ''}`} onClick={() => navigateTo(item)}><span className="side-nav__icon">{item.icon}</span><span className="side-nav__item-label">{item.title}</span>{item.id === 'form' && <span className="nav-tag">NEW</span>}</button>)}
